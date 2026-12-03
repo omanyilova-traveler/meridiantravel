@@ -8,15 +8,15 @@
     :root {
       --obsidian: #0A0A0C;
       --graphite: #151519;
-      --card-bg: rgba(24, 24, 30, 0.92);
+      --card-bg: rgba(24, 24, 30, 0.94);
       --gold: #D4AF37;
       --gold-light: #F3E5AB;
       --platinum: #D4D4D8;
       --white: #FFFFFF;
       --emerald: #34D399;
       --rose: #FB7185;
-      --border: rgba(255, 255, 255, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.5);
+      --border: rgba(255, 255, 255, 0.15);
+      --gold-border: rgba(212, 175, 55, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,8 +58,6 @@
 
     .glass {
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
     }
 
@@ -81,8 +79,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(10, 10, 12, 0.94);
-      backdrop-filter: blur(18px);
+      background: #0A0A0C;
       border-bottom: 1px solid var(--border);
     }
 
@@ -120,7 +117,7 @@
     .input-box {
       display: flex;
       align-items: center;
-      background: rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.08);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
       padding: 6px 14px;
@@ -141,11 +138,11 @@
       background: var(--gold);
       color: var(--obsidian);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1rem;
       padding: 16px;
       border-radius: 16px;
       text-align: center;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .home-screen { padding: 20px 16px 32px; flex: 1; display: flex; flex-direction: column; }
@@ -189,8 +186,8 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      background: linear-gradient(135deg, #231F17 0%, #14141A 100%);
-      border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(135deg, #282218 0%, #14141A 100%);
+      border: 1px solid rgba(255,255,255,0.2);
     }
 
     .country-card img {
@@ -199,37 +196,34 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.72;
-      transition: transform 0.4s ease;
+      opacity: 0.75;
     }
-
-    .country-card:hover img { transform: scale(1.04); }
 
     .country-card-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(10,10,12,0.94) 0%, rgba(10,10,12,0.3) 60%, rgba(10,10,12,0.15) 100%);
+      background: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.3) 60%, rgba(10,10,12,0.15) 100%);
     }
 
     .card-top, .card-bottom { position: relative; z-index: 2; }
     .card-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
     .visa-mini-pill {
-      background: rgba(0,0,0,0.78);
+      background: rgba(0,0,0,0.8);
       color: var(--gold-light);
       padding: 3px 8px;
       border-radius: 999px;
       font-size: 0.68rem;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.2);
     }
 
     .hero-gallery {
       position: relative;
-      min-height: 490px;
+      min-height: 480px;
       padding: 18px 16px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: radial-gradient(circle at center, #262015 0%, #121216 100%);
+      background: radial-gradient(circle at center, #2B2315 0%, #121216 100%);
       overflow: hidden;
     }
 
@@ -258,7 +252,7 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: rgba(212,175,55,0.14);
+      background: rgba(212,175,55,0.15);
       border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
@@ -272,15 +266,15 @@
     .card-text { font-size: 0.95rem; color: var(--platinum); line-height: 1.58; }
 
     .temp-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
-    .temp-box { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .temp-box { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
 
     .months-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; text-align: center; margin-top: 8px; }
     .month-cellBar { height: 10px; border-radius: 3px; background: rgba(255,255,255,0.15); margin-bottom: 4px; }
-    .month-cellBar.best { background: var(--gold); box-shadow: 0 0 8px rgba(212,175,55,0.6); }
+    .month-cellBar.best { background: var(--gold); }
 
     .list-item-box {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 14px;
       padding: 12px 14px;
       margin-top: 8px;
@@ -289,7 +283,7 @@
     .verdict-card {
       border-radius: 22px;
       padding: 20px;
-      background: linear-gradient(135deg, #1E1910 0%, #141417 60%, #0A0A0C 100%);
+      background: linear-gradient(135deg, #211B11 0%, #141417 60%, #0A0A0C 100%);
       border: 1px solid var(--gold-border);
     }
 
@@ -310,7 +304,7 @@
       max-width: 460px;
       z-index: 35;
       padding: 12px 16px;
-      background: rgba(10,10,12,0.95);
+      background: #0A0A0C;
       border-top: 1px solid var(--border);
       display: flex;
       gap: 10px;
@@ -352,14 +346,14 @@
 
   <div class="app-shell">
 
-    <!-- ЭКРАН ЗАКРЫТОГО ДОСТУПА -->
+    <!-- ЭКРАН ПРИВЕТСТВИЯ И КЛЮЧА -->
     <div id="screen-gate" class="gate-screen">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div class="brand-row">
           <div class="gold-dot"></div>
           <span class="brand-name">MERIDIAN</span>
         </div>
-        <button onclick="toggleLanguage()" id="gate-lang-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">RUS</button>
+        <button type="button" onclick="toggleLanguage()" id="gate-lang-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">RUS</button>
       </div>
 
       <div style="margin: auto 0;">
@@ -368,15 +362,15 @@
           Закрытый показ <br><span style="color:var(--gold-light); font-weight:400;">Private Travel Concierge</span>
         </h1>
         <p id="ui-gate-desc" class="card-text" style="margin-bottom:20px;">
-          Авторский прототип. Доступ возможен по персональному ключу (например: <strong style="color:var(--gold);">VIP-01</strong> или <strong style="color:var(--gold);">FOUNDER</strong>).
+          Авторский прототип. Введите персональный ключ (например: <strong style="color:var(--gold);">VIP-01</strong> или <strong style="color:var(--gold);">FOUNDER</strong>) или нажмите кнопку входа.
         </p>
 
         <div class="input-box">
           <span style="color:var(--gold); margin-right:8px;">🔑</span>
-          <input id="invite-input" type="text" placeholder="Введите ключ (VIP-01)...">
+          <input id="invite-input" type="text" value="VIP-01" placeholder="Введите ключ (VIP-01)...">
         </div>
         <p id="invite-error" class="hidden" style="color:var(--rose); font-size:0.85rem; margin-top:8px;">Неверный ключ. Введите VIP-01 или FOUNDER.</p>
-        <button onclick="unlockApp()" id="ui-gate-btn" class="primary-action-btn">Войти в приложение →</button>
+        <button type="button" onclick="unlockApp()" id="ui-gate-btn" class="primary-action-btn">Войти в приложение →</button>
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:14px; font-size:0.8rem; color:var(--platinum);">
@@ -388,19 +382,19 @@
     <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="app-header">
       <div class="brand-row">
-        <button id="top-back-btn" onclick="showHome()" class="hidden pill-btn btn-gold" style="margin-right:4px;">
+        <button type="button" id="top-back-btn" onclick="showHome()" class="hidden pill-btn btn-gold" style="margin-right:4px;">
           ← <span id="ui-back-top">Все страны</span>
         </button>
-        <button onclick="showHome()" class="brand-row">
+        <button type="button" onclick="showHome()" class="brand-row">
           <div class="gold-dot"></div>
           <span class="brand-name">MERIDIAN</span>
         </button>
       </div>
 
       <div class="header-controls">
-        <button onclick="toggleFontSize()" id="font-size-btn" class="pill-btn glass">Аа+</button>
-        <button onclick="toggleLanguage()" id="lang-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">RUS</button>
-        <button onclick="openCompareModal()" class="pill-btn glass" style="position:relative;">
+        <button type="button" onclick="toggleFontSize()" id="font-size-btn" class="pill-btn glass">Аа+</button>
+        <button type="button" onclick="toggleLanguage()" id="lang-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">RUS</button>
+        <button type="button" onclick="openCompareModal()" class="pill-btn glass" style="position:relative;">
           ★ <span id="fav-badge" style="color:var(--gold);">3</span>
         </button>
       </div>
@@ -422,7 +416,7 @@
           <div class="input-box">
             <span style="color:var(--gold); margin-right:8px;">🔍</span>
             <input id="search-input" type="text" placeholder="Любая страна или город (Франция, Египет, Сочи, Вьетнам)..." autocomplete="off">
-            <button id="clear-search" onclick="clearSearch()" class="hidden" style="padding:4px 8px; color:var(--platinum);">✕</button>
+            <button type="button" id="clear-search" onclick="clearSearch()" class="hidden" style="padding:4px 8px; color:var(--platinum);">✕</button>
           </div>
           <div id="search-dropdown" class="dropdown-list hidden"></div>
         </div>
@@ -447,13 +441,13 @@
         <div class="hero-gradient"></div>
 
         <div class="hero-content">
-          <button onclick="showHome()" class="pill-btn glass gold-outline" style="padding:8px 14px; font-size:0.85rem;">
+          <button type="button" onclick="showHome()" class="pill-btn glass gold-outline" style="padding:8px 14px; font-size:0.85rem;">
             ← <span id="ui-back-photo">Назад к списку стран</span>
           </button>
         </div>
 
-        <div class="hero-content" style="margin-top:155px;">
-          <div style="display:inline-block; background:rgba(0,0,0,0.8); border:1px solid var(--border); padding:6px 12px; border-radius:10px; font-size:0.82rem; color:var(--gold-light); margin-bottom:10px;">
+        <div class="hero-content" style="margin-top:150px;">
+          <div style="display:inline-block; background:rgba(0,0,0,0.82); border:1px solid var(--border); padding:6px 12px; border-radius:10px; font-size:0.82rem; color:var(--gold-light); margin-bottom:10px;">
             📍 <span id="photo-caption">Локация</span>
           </div>
 
@@ -590,7 +584,7 @@
           <p id="concierge-verdict" class="verdict-text"></p>
         </div>
 
-        <button onclick="showHome()" class="glass gold-outline" style="width:100%; padding:16px; border-radius:16px; font-weight:700; color:var(--gold); font-size:0.95rem;">
+        <button type="button" onclick="showHome()" class="glass gold-outline" style="width:100%; padding:16px; border-radius:16px; font-weight:700; color:var(--gold); font-size:0.95rem;">
           ← <span id="ui-back-bottom">Вернуться к выбору другой страны или города</span>
         </button>
 
@@ -600,10 +594,10 @@
       </section>
 
       <div class="sticky-footer">
-        <button id="fav-btn" onclick="toggleFavorite()" class="btn-gold" style="flex:1; padding:14px; border-radius:14px; font-size:0.9rem;">
+        <button type="button" id="fav-btn" onclick="toggleFavorite()" class="btn-gold" style="flex:1; padding:14px; border-radius:14px; font-size:0.9rem;">
           ★ <span id="fav-btn-text">В шорт-лист для сравнения</span>
         </button>
-        <button onclick="shareCountry()" class="glass" style="width:50px; border-radius:14px; font-size:1.1rem;">🔗</button>
+        <button type="button" onclick="shareCountry()" class="glass" style="width:50px; border-radius:14px; font-size:1.1rem;">🔗</button>
       </div>
     </main>
 
@@ -615,7 +609,7 @@
             <div style="font-size:0.72rem; text-transform:uppercase; color:var(--gold);">Private Travel Concierge</div>
             <h3 id="ui-shortlist-title" class="serif-title" style="font-size:1.5rem;">Шорт-лист направлений</h3>
           </div>
-          <button onclick="closeCompareModal()" class="pill-btn glass">✕</button>
+          <button type="button" onclick="closeCompareModal()" class="pill-btn glass">✕</button>
         </div>
         <div id="compare-list"></div>
       </div>
@@ -625,4 +619,1625 @@
   </div>
 
   <script>
-    const VALID_INVITE_CODES = ['FOUNDER', 'VIP-01', 'VIP-02', 'VIP-03
+    let currentLang = 'ru';
+    let isLargeText = false;
+
+    function tr(obj, field) {
+      if (!obj) return '';
+      if (currentLang === 'en' && obj[field + 'En']) return obj[field + 'En'];
+      return obj[field] || '';
+    }
+
+    function unlockApp() {
+      document.getElementById('screen-gate').classList.add('hidden');
+    }
+
+    function scrollToDossier() {
+      const el = document.getElementById('bento-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleFontSize() {
+      isLargeText = !isLargeText;
+      document.body.classList.toggle('large-text', isLargeText);
+      showToast(currentLang === 'en' ? (isLargeText ? 'Large font ON' : 'Standard font') : (isLargeText ? 'Крупный шрифт включен' : 'Стандартный шрифт'));
+    }
+
+    // Прямые быстрые ссылки на 1 самое узнаваемое фото из Wikimedia Commons
+    const wm = (file) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=900';
+
+    const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#282012"/><stop offset="50%" stop-color="#151620"/><stop offset="100%" stop-color="#0A0A0C"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="620" cy="150" r="55" fill="#D4AF37" opacity="0.3"/><path d="M0 440 L220 260 L410 390 L590 220 L800 410 L800 600 L0 600 Z" fill="#1B1B24"/><path d="M0 490 L160 360 L370 460 L540 310 L800 470 L800 600 L0 600 Z" fill="#0F0F14"/></svg>');
+
+    const UI_TEXT = {
+      ru: {
+        langCode: 'RUS',
+        gateTitle: 'Закрытый показ <br><span style="color:var(--gold-light); font-weight:400;">Private Travel Concierge</span>',
+        gateDesc: 'Авторский прототип. Введите персональный ключ (например: <strong style="color:var(--gold);">VIP-01</strong> или <strong style="color:var(--gold);">FOUNDER</strong>) или нажмите кнопку входа.',
+        gatePlaceholder: 'Введите ключ (VIP-01)...',
+        gateBtn: 'Войти в приложение →',
+        gateCopy: '© 2026 MERIDIAN — Private Travel Concierge. Все права защищены.',
+        gateOwner: 'Создатель и правообладатель: Olga Manuilova',
+        backTop: 'Все страны',
+        heroTitle: 'Куда отправимся <br><span style="color:var(--gold-light); font-weight:400;">в этот раз?</span>',
+        heroDesc: 'Перелеты, климат, визовый режим, официальная валюта, ориентировочные цены и главные локации по России и миру за 10 секунд.',
+        searchPlaceholder: 'Любая страна или город (Франция, Египет, Сочи, Вьетнам)...',
+        backPhoto: 'Назад к списку стран',
+        chooseCity: 'Выберите город или регион:',
+        dossierBtnTitle: 'Раскрыть подробное досье ↓',
+        dossierBtnSub: 'Перелеты, погода, цены на отели и питание, виза и официальная валюта',
+        summaryHeading: 'Ключевые показатели',
+        budgetLabel: 'Ориентир бюджета поездки:',
+        flightTitle: 'Как добраться и перелеты',
+        climateTitle: 'Лучшие сезоны и климат',
+        comfortMap: 'Годовая карта комфорта',
+        bestMonths: '■ Лучшие месяцы',
+        costsTitle: 'Ориентировочные цены: отели и питание',
+        costsDisclaimer: 'Все цены являются ориентировочными и зависят от сезона, категории и времени бронирования',
+        financeTitle: 'Официальная валюта и оплата',
+        visaTitle: 'Правила въезда и виза (для граждан РФ)',
+        passportReq: 'Требование к документу:',
+        prioritiesTitle: 'Национальные приоритеты',
+        prioritiesSub: 'Культурный код, безопасность и важные нюансы',
+        verdictLabel: 'Итоговая рекомендация консьержа',
+        backBottom: 'Вернуться к выбору другой страны или города',
+        shortlistTitle: 'Шорт-лист направлений',
+        footerOwner: '© 2026 Создатель и правообладатель: Olga Manuilova',
+        footerCount: '195 направлений',
+        tabs: [
+          { key: 'all', label: 'Топ-18 стран' },
+          { key: 'russia', label: '🇷🇺 Россия и Города' },
+          { key: 'asia', label: 'Азия и Острова' },
+          { key: 'europe', label: 'Европа и Турция' },
+          { key: 'latam', label: 'Латинская Америка' },
+          { key: 'mena', label: 'Восток и Африка' }
+        ]
+      },
+      en: {
+        langCode: 'ENG',
+        gateTitle: 'Private Preview <br><span style="color:var(--gold-light); font-weight:400;">Private Travel Concierge</span>',
+        gateDesc: 'Proprietary prototype. Enter your personal invitation key (e.g. <strong style="color:var(--gold);">VIP-01</strong> or <strong style="color:var(--gold);">FOUNDER</strong>).',
+        gatePlaceholder: 'Enter key (VIP-01)...',
+        gateBtn: 'Enter Application →',
+        gateCopy: '© 2026 MERIDIAN — Private Travel Concierge. All rights reserved.',
+        gateOwner: 'Creator & Copyright Holder: Olga Manuilova',
+        backTop: 'All Countries',
+        heroTitle: 'Where shall we go <br><span style="color:var(--gold-light); font-weight:400;">this time?</span>',
+        heroDesc: 'Flights, best seasons, visa rules, official currency & estimated hotel/dining costs across Russia and 195 countries.',
+        searchPlaceholder: 'Any country or city (France, Egypt, Sochi, Vietnam)...',
+        backPhoto: 'Back to catalog',
+        chooseCity: 'Select city or region:',
+        dossierBtnTitle: 'Scroll to Full Dossier ↓',
+        dossierBtnSub: 'Flights, climate, hotel & dining costs, visa & official currency',
+        summaryHeading: 'Executive Summary',
+        budgetLabel: 'Estimated Trip Budget:',
+        flightTitle: 'How to Get There & Flights',
+        climateTitle: 'Best Seasons & Climate',
+        comfortMap: 'Annual Comfort Map',
+        bestMonths: '■ Best Months',
+        costsTitle: 'Estimated Costs: Hotels & Dining',
+        costsDisclaimer: 'Indicative price ranges depending on season, category and booking window',
+        financeTitle: 'Official Currency & Payment Rules',
+        visaTitle: 'Entry Rules & Visa',
+        passportReq: 'Document validity:',
+        prioritiesTitle: 'National Priorities & Code',
+        prioritiesSub: 'Safety, etiquette and essential insights',
+        verdictLabel: 'Private Travel Concierge Verdict',
+        backBottom: 'Back to all countries and cities',
+        shortlistTitle: 'Comparison Shortlist',
+        footerOwner: '© 2026 Creator & Copyright Holder: Olga Manuilova',
+        footerCount: '195 destinations',
+        tabs: [
+          { key: 'all', label: 'Top 18' },
+          { key: 'russia', label: '🇷🇺 Russia & Cities' },
+          { key: 'asia', label: 'Asia & Islands' },
+          { key: 'europe', label: 'Europe & Turkey' },
+          { key: 'latam', label: 'Latin America' },
+          { key: 'mena', label: 'Middle East & Africa' }
+        ]
+      }
+    };
+
+    const COUNTRIES = {
+      russia: {
+        id: 'russia', region: 'russia', name: 'Россия', nameEn: 'Russia', flag: '🇷🇺',
+        photo: wm('Moscow-City_and_Moscow_River_(2022).jpg'),
+        photoCaption: 'Москва • Исторический ансамбль Кремля и набережная Москвы-реки',
+        photoCaptionEn: 'Moscow • The Moscow Kremlin & embankment',
+        priceLevel: 'Средний / Премиум (на выбор)', priceLevelEn: 'Moderate to Luxury',
+        flightStatus: 'Прямые рейсы и скоростные поезда', flightStatusEn: 'Direct Flights & High-Speed Trains',
+        flightDetails: 'Ежедневные прямые рейсы из Москвы, Санкт-Петербурга и региональных центров во все ключевые города страны, а также скоростные поезда Сапсан в Санкт-Петербург (4 часа в пути).',
+        flightDetailsEn: 'Daily direct flights connecting Moscow, Saint Petersburg and all regional capitals, plus high-speed Sapsan trains (4h).',
+        tagline: 'От имперских дворцов Петербурга и гастрономии Москвы до льдов Байкала, курортов Сочи и вулканов Камчатки',
+        taglineEn: 'From Imperial palaces of Saint Petersburg and Moscow fine dining to Lake Baikal ice, Sochi resorts & Kamchatka volcanoes',
+        seasonSummary: 'Май–Сентябрь (Центр, СПб, Алтай, Калининград), Декабрь–Март (Горные лыжи Сочи и зимний лед Байкала)',
+        seasonSummaryEn: 'May–September (Moscow, St. Petersburg, Altai, Baltic), December–March (Sochi ski resorts & Baikal winter ice)',
+        seasonBadge: '7 регионов РФ', seasonBadgeEn: '7 Regions & Cities',
+        bestMonths: [1, 2, 3, 5, 6, 7, 8, 9, 12],
+        temps: [
+          { region: 'Москва / Санкт-Петербург', regionEn: 'Moscow / St. Petersburg', value: 'Лето +23°C • Зима -7°C', valueEn: 'Summer +23°C • Winter -7°C' },
+          { region: 'Сочи / Красная Поляна', regionEn: 'Sochi / Rosa Khutor', value: 'Лето +28°C • Зима +10°C (Горы -3°C)', valueEn: 'Summer +28°C • Winter +10°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ (Комфорт / Бутик)', itemEn: '4★ Boutique & Comfort Hotels', val: '~ 9 000 – 18 000 ₽ / ночь', valEn: '~ 9,000 – 18,000 RUB / night' },
+          { item: 'Отели 5★ и Премиум-курорты', itemEn: '5★ Luxury Hotels & Resorts', val: '~ 22 000 – 55 000+ ₽ / ночь', valEn: '~ 22,000 – 55,000+ RUB / night' },
+          { item: 'Питание (кафе / ресторан на 1 чел.)', itemEn: 'Dining (cafe / restaurant per person)', val: '~ 1 200 – 4 500 ₽ за визит', valEn: '~ 1,200 – 4,500 RUB per meal' }
+        ],
+        visaStatus: 'Внутренний паспорт РФ (Без виз)', visaStatusEn: 'Domestic ID / E-Visa (16 days)',
+        visaDetails: 'Для граждан РФ свободное перемещение по внутреннему паспорту. Для иностранных гостей действует единая электронная виза (E-Visa) онлайн на 16 дней.',
+        visaDetailsEn: 'Visa-free domestic travel for Russian citizens. International visitors can obtain a 16-day E-Visa online.',
+        visaPassport: 'Внутренний паспорт гражданина РФ', visaPassportEn: 'Valid ID or Passport',
+        currencyName: 'Российский рубль (RUB, ₽) — единственное законное платежное средство', currencyNameEn: 'Russian Ruble (RUB, ₽) — sole legal tender',
+        currencyRate: 'Оплата строго в рублях (₽)', currencyRateEn: 'All payments in RUB (₽)',
+        payments: [
+          { label: 'Официальная валюта расчетов на кассах: только Российский рубль (₽)', labelEn: 'Official currency for all payments: Russian Ruble (RUB)', status: 'Иностранная валюта к оплате не принимается', statusEn: 'Sole legal tender', ok: true },
+          { label: 'Карты «Мир», Visa и Mastercard банков РФ, а также оплата по СБП (QR)', labelEn: 'Russian Mir, Visa, Mastercard & SBP QR payments', status: 'Принимают абсолютно везде', statusEn: 'Accepted everywhere', ok: true },
+          { label: 'Карты иностранных банков (выпущенные за пределами РФ)', labelEn: 'Foreign-issued Visa & Mastercard cards', status: 'В РФ не работают (нужен обмен наличных в банке)', statusEn: 'Not accepted in Russia', ok: false }
+        ],
+        priorities: [
+          { title: 'Гастрономический и отельный бум', titleEn: 'Fine Dining & Boutique Hospitality', desc: 'Москва, Санкт-Петербург, Сочи и Алтай предлагают рестораны мирового уровня и пятизвездочные спа-отели.', descEn: 'Moscow, St. Petersburg, Sochi and Altai feature Michelin-caliber dining and 5-star resorts.' },
+          { title: 'Цифровой комфорт 24/7', titleEn: '24/7 Digital Convenience', desc: 'Банковские сервисы, доставка и Яндекс Go работают быстрее, чем в большинстве столиц мира.', descEn: 'Banking apps, instant delivery and ride-hailing operate seamlessly 24/7.' },
+          { title: 'Интерактивный выбор города', titleEn: 'Interactive City Selector', desc: 'Нажмите на любой город или регион на плашке выше, чтобы увидеть его точный климат, перелет и ориентировочные цены.', descEn: 'Tap any city button above to view its specific flights, climate and estimated prices.' }
+        ],
+        verdict: 'Огромная коллекция впечатлений внутри одной страны без языкового барьера, обмена валют и визовых границ.',
+        verdictEn: 'A vast collection of world-class experiences across one country — from imperial heritage to untouched nature.',
+        cities: {
+          moscow: {
+            name: 'Москва', nameEn: 'Moscow', photo: wm('Moscow-City_and_Moscow_River_(2022).jpg'),
+            caption: 'Москва • Кремль, Красная площадь и Зарядье', captionEn: 'Moscow • The Kremlin & Red Square',
+            flight: 'Крупнейший авиаузел страны: прямые рейсы из всех регионов РФ (Шереметьево, Домодедово, Внуково) и скоростные поезда.',
+            flightEn: 'Primary aviation hub with direct flights from all Russian regions.',
+            tagline: 'Мегаполис мирового класса: мишленовская гастрономия, театры, парки и сервис 24/7',
+            taglineEn: 'World-class metropolis: fine dining, Bolshoi Theatre and lush parks',
+            season: 'Май–Сентябрь (Летние веранды) и Декабрь–Январь (Новогодняя сказка)', seasonEn: 'May–September & December–January',
+            temps: [{ region: 'Весна / Лето', regionEn: 'Spring / Summer', value: '+20°C...+26°C • Комфорт', valueEn: '+20°C...+26°C' }, { region: 'Осень / Зима', regionEn: 'Autumn / Winter', value: '+8°C...-8°C • Культурный сезон', valueEn: '+8°C...-8°C' }],
+            costs: [
+              { item: 'Отели 4★ в центре Москвы', itemEn: '4★ Central Moscow Hotels', val: '~ 11 000 – 20 000 ₽ / ночь', valEn: '~ 11,000 – 20,000 RUB / night' },
+              { item: 'Отели 5★ Люкс', itemEn: '5★ Luxury Hotels', val: '~ 28 000 – 65 000+ ₽ / ночь', valEn: '~ 28,000 – 65,000+ RUB / night' },
+              { item: 'Рестораны и гастробистро (на 1 чел.)', itemEn: 'Dining (bistro / fine restaurant)', val: '~ 1 800 – 5 500 ₽ за визит', valEn: '~ 1,800 – 5,500 RUB per meal' }
+            ]
+          },
+          spb: {
+            name: 'Санкт-Петербург', nameEn: 'Saint Petersburg', photo: wm('Palace_Bridge_SPB_(img2).jpg'),
+            caption: 'Санкт-Петербург • Зимний дворец (Эрмитаж) и Дворцовая набережная', captionEn: 'Saint Petersburg • Winter Palace & Hermitage',
+            flight: 'Прямые рейсы в аэропорт Пулково (1.5 часа из Москвы) или высокоскоростной поезд Сапсан (4 часа в пути).',
+            flightEn: 'Direct flights to Pulkovo (1.5h) or Sapsan high-speed train (4h).',
+            tagline: 'Имперская столица искусств: Эрмитаж, фонтаны Петергофа, Белые ночи и авторские рестораны',
+            taglineEn: 'Imperial capital of arts: The Hermitage, Peterhof & White Nights',
+            season: 'Май–Июль (Сезон Белых ночей) и Сентябрь (Золотая осень в парках)', seasonEn: 'May–July (White Nights) & September',
+            temps: [{ region: 'Май — Август', regionEn: 'May — August', value: '+19°C...+24°C • Белые ночи', valueEn: '+19°C...+24°C' }, { region: 'Сентябрь — Октябрь', regionEn: 'Sep — Oct', value: '+10°C...+15°C • Музеи и театры', valueEn: '+10°C...+15°C' }],
+            costs: [
+              { item: 'Отели 4★ (Золотой треугольник)', itemEn: '4★ Historic Center Hotels', val: '~ 9 000 – 17 000 ₽ / ночь', valEn: '~ 9,000 – 17,000 RUB / night' },
+              { item: 'Гранд-отели 5★', itemEn: '5★ Grand Hotels', val: '~ 22 000 – 50 000+ ₽ / ночь', valEn: '~ 22,000 – 50,000+ RUB / night' },
+              { item: 'Авторские кафе и рестораны (на 1 чел.)', itemEn: 'Dining per person', val: '~ 1 400 – 4 200 ₽ за визит', valEn: '~ 1,400 – 4,200 RUB per meal' }
+            ]
+          },
+          sochi: {
+            name: 'Сочи и Красная Поляна', nameEn: 'Sochi & Rosa Khutor', photo: wm('Rosa_Khutor_Alpine_Resort_01.jpg'),
+            caption: 'Сочи • Горный курорт Роза Хутор в Красной Поляне', captionEn: 'Sochi • Rosa Khutor Alpine Resort',
+            flight: 'Ежедневные прямые рейсы в аэропорт Сочи (около 3.5 часов из Москвы). До горного курорта Роза Хутор — 40 минут по скоростной трассе или на Ласточке.',
+            flightEn: 'Daily direct flights to Sochi Airport (3.5h from Moscow). 40 mins to Rosa Khutor.',
+            tagline: 'Субтропическое побережье Черного моря и главный горнолыжный курорт страны Роза Хутор',
+            taglineEn: 'Black Sea Riviera & Rosa Khutor alpine mountain resort',
+            season: 'Май–Октябрь (Море и яхтинг), Декабрь–Март (Горные лыжи в Красной Поляне)', seasonEn: 'May–Oct (Sea), Dec–Mar (Ski)',
+            temps: [{ region: 'Побережье Сочи', regionEn: 'Sochi Coast', value: 'Лето +27°C (Море +26°C) • Зима +11°C', valueEn: 'Summer +27°C • Winter +11°C' }, { region: 'Красная Поляна (Горы)', regionEn: 'Rosa Khutor', value: 'Лето +22°C • Зима -3°C (Снег)', valueEn: 'Summer +22°C • Winter -3°C' }],
+            costs: [
+              { item: 'Отели 4★ (Побережье и Горы)', itemEn: '4★ Coast & Mountain Hotels', val: '~ 10 000 – 19 000 ₽ / ночь', valEn: '~ 10,000 – 19,000 RUB / night' },
+              { item: 'Курорты 5★ со спа', itemEn: '5★ Spa Resorts', val: '~ 24 000 – 55 000+ ₽ / ночь', valEn: '~ 24,000 – 55,000+ RUB / night' },
+              { item: 'Питание в ресторанах курорта', itemEn: 'Resort dining per person', val: '~ 1 500 – 4 500 ₽ за визит', valEn: '~ 1,500 – 4,500 RUB per meal' }
+            ]
+          },
+          baikal: {
+            name: 'Озеро Байкал', nameEn: 'Lake Baikal', photo: wm('Olkhon_Shamanka.jpg'),
+            caption: 'Озеро Байкал • Мыс Бурхан (Скала Шаманка) на острове Ольхон', captionEn: 'Lake Baikal • Olkhon Island',
+            flight: 'Прямые ежедневные рейсы в Иркутск или Улан-Удэ из Москвы (около 5.5 часов) и крупных городов Сибири.',
+            flightEn: 'Direct flights to Irkutsk or Ulan-Ude (5.5h from Moscow).',
+            tagline: 'Самое глубокое озеро планеты: зеркальный голубой лед зимой и круизы по Ольхону летом',
+            taglineEn: 'Deepest lake on Earth: blue winter ice & summer cruises',
+            season: 'Февраль–Март (Прозрачный лед и гроты) и Июль–Август (Летние экспедиции)', seasonEn: 'Feb–Mar (Ice) & Jul–Aug (Summer)',
+            temps: [{ region: 'Февраль — Март (Лед)', regionEn: 'Feb — Mar (Ice)', value: '-10°C...-15°C • Солнечно', valueEn: '-10°C...-15°C' }, { region: 'Июль — Август (Лето)', regionEn: 'Jul — Aug', value: '+22°C...+25°C • Круизы', valueEn: '+22°C...+25°C' }],
+            costs: [
+              { item: 'Комфорт-отели и шале 4★', itemEn: '4★ Comfort Chalets & Hotels', val: '~ 8 500 – 16 000 ₽ / ночь', valEn: '~ 8,500 – 16,000 RUB / night' },
+              { item: 'Премиум парк-отели 5★', itemEn: '5★ Boutique Park Hotels', val: '~ 18 000 – 38 000 ₽ / ночь', valEn: '~ 18,000 – 38,000 RUB / night' },
+              { item: 'Локальная кухня (омуль, буузы)', itemEn: 'Local Baikal cuisine per person', val: '~ 1 000 – 2 800 ₽ за визит', valEn: '~ 1,000 – 2,800 RUB per meal' }
+            ]
+          },
+          altai: {
+            name: 'Горный Алтай', nameEn: 'Altai Mountains', photo: wm('Altai_Mountains.jpg'),
+            caption: 'Горный Алтай • Бирюзовая Катунь и вершины Алтая', captionEn: 'Altai Mountains • Katun Valley',
+            flight: 'Прямые рейсы в аэропорт Горно-Алтайска из Москвы (около 4.5 часов) и других городов РФ. Курорт Манжерок — в 30 минутах от аэропорта.',
+            flightEn: 'Direct flights to Gorno-Altaysk Airport (4.5h from Moscow).',
+            tagline: 'Место силы: бирюзовая река Катунь, Чуйский тракт, Телецкое озеро и премиальные эко-отели',
+            taglineEn: 'Turquoise Katun River, Chuysky Trakt & luxury eco-lodges',
+            season: 'Май (Цветение маральника) и Июнь–Сентябрь (Теплое лето и золотая осень)', seasonEn: 'May–September',
+            temps: [{ region: 'Июнь — Август', regionEn: 'June — August', value: '+23°C...+27°C днем', valueEn: '+23°C...+27°C' }, { region: 'Май и Сентябрь', regionEn: 'May & Sep', value: '+15°C...+19°C • Золотая осень', valueEn: '+15°C...+19°C' }],
+            costs: [
+              { item: 'Эко-шале и базы комфорта 4★', itemEn: '4★ Eco-Chalets', val: '~ 10 000 – 20 000 ₽ / ночь', valEn: '~ 10,000 – 20,000 RUB / night' },
+              { item: 'Премиальные курортные комплексы 5★', itemEn: '5★ Luxury Mountain Resorts', val: '~ 25 000 – 60 000+ ₽ / ночь', valEn: '~ 25,000 – 60,000+ RUB / night' },
+              { item: 'Питание в ресторанах отелей', itemEn: 'Restaurant dining per person', val: '~ 1 400 – 3 800 ₽ за визит', valEn: '~ 1,400 – 3,800 RUB per meal' }
+            ]
+          },
+          kaliningrad: {
+            name: 'Калининград', nameEn: 'Kaliningrad', photo: wm('Curonian_Spit_dunes.jpg'),
+            caption: 'Калининград • Песчаные дюны Куршской косы и Балтийское море', captionEn: 'Kaliningrad • Curonian Spit dunes',
+            flight: 'Прямые ежедневные рейсы в аэропорт Храброво из Москвы (2.5 часа) и Санкт-Петербурга по внутреннему паспорту РФ.',
+            flightEn: 'Direct daily flights to Khrabrovo Airport (2.5h from Moscow).',
+            tagline: 'Европейский шарм Балтики: песчаные дюны Куршской косы, Зеленоградск и курортный Светлогорск',
+            taglineEn: 'Baltic charm: Curonian Spit dunes, Zelenogradsk & Svetlogorsk',
+            season: 'Май–Сентябрь (Пляжи Балтики, янтарный берег и сосновые променады)', seasonEn: 'May–September',
+            temps: [{ region: 'Июнь — Август', regionEn: 'June — August', value: '+22°C...+25°C • Море +20°C', valueEn: '+22°C...+25°C' }, { region: 'Весна и Осень', regionEn: 'Spring & Autumn', value: '+15°C...+19°C • Мягкий климат', valueEn: '+15°C...+19°C' }],
+            costs: [
+              { item: 'Отели 4★ (Зеленоградск / Светлогорск)', itemEn: '4★ Baltic Coast Hotels', val: '~ 8 000 – 15 000 ₽ / ночь', valEn: '~ 8,000 – 15,000 RUB / night' },
+              { item: 'Бутик-отели 5★ у моря', itemEn: '5★ Boutique Spa Hotels', val: '~ 18 000 – 35 000 ₽ / ночь', valEn: '~ 18,000 – 35,000 RUB / night' },
+              { item: 'Балтийская кухня и рестораны', itemEn: 'Baltic dining per person', val: '~ 1 100 – 3 000 ₽ за визит', valEn: '~ 1,100 – 3,000 RUB per meal' }
+            ]
+          },
+          kamchatka: {
+            name: 'Камчатка', nameEn: 'Kamchatka', photo: wm('Koryaksky_volcano_from_Petropavlovsk-Kamchatsky,_Kamchatka_Oct_2007.jpg'),
+            caption: 'Камчатка • Панорама Корякского вулкана и Тихого океана', captionEn: 'Kamchatka • Koryaksky Volcano',
+            flight: 'Прямые регулярные рейсы в аэропорт Петропавловска-Камчатского (Елизово) из Москвы (8.5 часов), Новосибирска и Владивостока.',
+            flightEn: 'Direct flights to Petropavlovsk-Kamchatsky (8.5h from Moscow).',
+            tagline: 'Край действующих вулканов, гейзеров, медведей, Тихого океана и вертолетных экспедиций',
+            taglineEn: 'Land of active volcanoes, geysers, bears & Pacific expeditions',
+            season: 'Июль–Сентябрь (Восхождения на вулканы и океанские круизы)', seasonEn: 'July–September',
+            temps: [{ region: 'Июль — Сентябрь', regionEn: 'July — September', value: '+16°C...+21°C • Экспедиции', valueEn: '+16°C...+21°C' }],
+            costs: [
+              { item: 'Термальные и загородные отели 4★', itemEn: '4★ Thermal & Nature Lodges', val: '~ 12 000 – 22 000 ₽ / ночь', valEn: '~ 12,000 – 22,000 RUB / night' },
+              { item: 'Премиум экспедиционные лоджи 5★', itemEn: '5★ Expedition Luxury Lodges', val: '~ 28 000 – 60 000 ₽ / ночь', valEn: '~ 28,000 – 60,000 RUB / night' },
+              { item: 'Рестораны и тихоокеанские морепродукты', itemEn: 'Seafood & dining per person', val: '~ 1 600 – 4 500 ₽ за визит', valEn: '~ 1,600 – 4,500 RUB per meal' }
+            ]
+          }
+        }
+      },
+
+      vietnam: {
+        id: 'vietnam', region: 'asia', name: 'Вьетнам', nameEn: 'Vietnam', flag: '🇻🇳',
+        photo: wm('Ha_Long_Bay,_Vietnam.jpg'),
+        photoCaption: 'Бухта Халонг • Изумрудные воды и тысячи карстовых островов (ЮНЕСКО)',
+        photoCaptionEn: 'Ha Long Bay • Emerald waters and limestone islands (UNESCO)',
+        priceLevel: 'Доступный / Люкс-резорты по выгодной цене', priceLevelEn: 'Great Value / Affordable Luxury',
+        flightStatus: 'Прямые рейсы и удобные стыковки', flightStatusEn: 'Direct & 1-Stop Flights',
+        flightDetails: 'Доступны прямые рейсы из Москвы и Иркутска в Хошимин и Ханой (около 9–10 часов), чартерные программы на остров Фукуок и в Нячанг (Камрань), а также перелеты с 1 пересадкой через Китай или ОАЭ.',
+        flightDetailsEn: 'Direct flights to Ho Chi Minh City, Hanoi and Phu Quoc (9–10h), plus 1-stop flights via China or UAE.',
+        tagline: 'Изумрудные скалы бухты Халонг, пляжные виллы Фукуока и французский шарм Индокитая',
+        taglineEn: 'Emerald karst cliffs of Ha Long Bay, Phu Quoc beach villas and Indochina charm',
+        seasonSummary: 'Ноябрь–Апрель (о. Фукуок и Юг), Февраль–Август (Нячанг и Дананг)',
+        seasonSummaryEn: 'November–April (Phu Quoc & South), February–August (Nha Trang & Da Nang)',
+        seasonBadge: 'Сезон на Фукуоке', seasonBadgeEn: 'Phu Quoc Season',
+        bestMonths: [1, 2, 3, 4, 5, 11, 12],
+        temps: [
+          { region: 'о. Фукуок / Хошимин', regionEn: 'Phu Quoc / HCMC', value: '+30°C днем • Море +28°C', valueEn: '+30°C • Sea +28°C' },
+          { region: 'Нячанг / Дананг', regionEn: 'Nha Trang / Da Nang', value: '+26°C...+31°C • Вода +26°C', valueEn: '+28°C • Sea +26°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ у моря с завтраком', itemEn: '4★ Beachfront Hotels', val: '~ $45 – $95 / ночь (в пересчете на донги)', valEn: '~ $45 – $95 / night' },
+          { item: 'Резорты 5★ и виллы мировых сетей', itemEn: '5★ International Luxury Resorts', val: '~ $130 – $320 / ночь', valEn: '~ $130 – $320 / night' },
+          { item: 'Питание (морепродукты и рестораны на 1 чел.)', itemEn: 'Dining & fresh seafood per person', val: '~ $7 – $22 за визит', valEn: '~ $7 – $22 per meal' }
+        ],
+        visaStatus: 'Без визы (45 дней) / E-Visa (90 дней)', visaStatusEn: 'Visa-Free (45d) / E-Visa (90d)',
+        visaDetails: 'Бесплатный штамп в загранпаспорт по прилете на 45 дней. Для более длительного пребывания заранее оформляется электронная виза E-Visa онлайн на 90 дней ($25).',
+        visaDetailsEn: 'Free 45-day stamp on arrival, or 90-day E-Visa online ($25).',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Вьетнамский донг (VND, ₫) — единственная валюта расчетов', currencyNameEn: 'Vietnamese Dong (VND, ₫) — sole legal tender',
+        currencyRate: '1 USD ≈ 25 300 ₫ • 10 000 ₫ ≈ 39 ₽', currencyRateEn: '1 USD ≈ 25,300 VND',
+        payments: [
+          { label: 'Официальная оплата на кассах, в кафе и магазинах: строго во Вьетнамских донгах (VND)', labelEn: 'Official payment in shops & restaurants: strictly in Vietnamese Dong (VND)', status: 'Доллары напрямую к оплате не принимают', statusEn: 'VND only at checkout', ok: true },
+          { label: 'Какую валюту брать с собой для обмена: наличные Доллары США (купюры по $100 нового образца)', labelEn: 'Best currency to bring for exchange: crisp $100 USD bills', status: 'Меняют на донги в банках и ювелирных лавках', statusEn: 'Exchange to VND locally', ok: true },
+          { label: 'Карты «Мир» (снятие наличных донгов в банкоматах банка VRB) и иностранные Visa/MC', labelEn: 'VRB Bank ATMs (for Mir cards) & International Visa/MC', status: 'Работают', statusEn: 'Supported', ok: true }
+        ],
+        priorities: [
+          { title: 'Снятие наличных донгов с карт «Мир»', titleEn: 'VRB Bank ATMs', desc: 'В банкоматах совместного вьетнамско-российского банка VRB (Ханой, Хошимин, Нячанг, Дананг) можно снимать местные донги с карт «Мир».', descEn: 'VRB Bank ATMs in major resort cities support Mir cards.' },
+          { title: 'Три разные климатические зоны', titleEn: 'Regional Microclimates', desc: 'Зимой солнечная погода и штиль ждут на острове Фукуок и в Муйне, а с весны до осени — в Нячанге и Дананге.', descEn: 'Winter is ideal for Phu Quoc, while spring and summer suit Da Nang and Nha Trang.' },
+          { title: 'Безопасность и приложение Grab', titleEn: 'Grab Super-App & Safety', desc: 'Для такси и доставки используйте приложение Grab. При переходе улицы в потоке байков идите плавно — вас аккуратно объедут.', descEn: 'Use Grab for rides and cross streets at a steady pace.' }
+        ],
+        verdict: 'Пятизвездочные резорты мировых сетей (Regent, InterContinental, Six Senses) по ценам вдвое доступнее соседних стран и полные 45 дней без виз.',
+        verdictEn: 'World-class 5-star resorts at half the price of neighboring hubs, with 45 days visa-free.'
+      },
+
+      china: {
+        id: 'china', region: 'asia', name: 'Китай', nameEn: 'China', flag: '🇨🇳',
+        photo: wm('The_Great_Wall_of_China_at_Jinshanling-edit.jpg'),
+        photoCaption: 'Великая Китайская стена • Древний символ Поднебесной на рассвете',
+        photoCaptionEn: 'Great Wall of China • Iconic mountain panorama',
+        priceLevel: 'Средний / Комфортный', priceLevelEn: 'Moderate / Comfort',
+        flightStatus: 'Ежедневные прямые рейсы', flightStatusEn: 'Daily Direct Flights',
+        flightDetails: 'Большое количество прямых рейсов из Москвы и регионов РФ в Пекин, Шанхай, Гуанчжоу, Чэнду и на курортный остров Хайнань (Санья). Время в полете: 7.5–10 часов.',
+        flightDetailsEn: 'Direct daily flights to Beijing, Shanghai, Guangzhou and Hainan Island (7.5–10h).',
+        tagline: 'Цифровая сверхдержава, древние династии и неземные ландшафты',
+        taglineEn: 'Digital superpower, ancient imperial dynasties and Avatar mountain landscapes',
+        seasonSummary: 'Апрель–Май и Сентябрь–Ноябрь (Материк), Круглый год (о. Хайнань)',
+        seasonSummaryEn: 'April–May & Sep–Nov (Mainland), Year-round (Hainan)',
+        seasonBadge: 'Отличный сезон', seasonBadgeEn: 'Great Season',
+        bestMonths: [4, 5, 9, 10, 11],
+        temps: [
+          { region: 'Пекин / Шанхай', regionEn: 'Beijing / Shanghai', value: '+16°C...+24°C (Весна/Осень)', valueEn: '+16°C...+24°C' },
+          { region: 'Остров Хайнань', regionEn: 'Hainan Island', value: '+28°C • Вода +26°C', valueEn: '+28°C • Sea +26°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ (Пекин / Шанхай / Хайнань)', itemEn: '4★ Comfort Hotels', val: '~ 450 – 900 ¥ / ночь ($65 – $125)', valEn: '~ $65 – $125 / night' },
+          { item: 'Отели 5★ и Люкс-резорты бухты Ялунвань', itemEn: '5★ Luxury Hotels & Sanya Resorts', val: '~ 1 150 – 2 700 ¥ / ночь ($160 – $380)', valEn: '~ $160 – $380 / night' },
+          { item: 'Питание (традиционные рестораны на 1 чел.)', itemEn: 'Dining per person', val: '~ 70 – 220 ¥ за визит ($10 – $30)', valEn: '~ $10 – $30 per meal' }
+        ],
+        visaStatus: 'Материк — виза / о. Хайнань — без визы (30 дней)', visaStatusEn: 'Mainland Visa / Hainan 30d Visa-Free',
+        visaDetails: 'Без визы для граждан РФ: остров Хайнань (до 30 дней при прилете прямым международным рейсом), Гонконг (14 дней), Макао (30 дней) или безвизовые групповые списки. Для индивидуальной поездки на материковый Китай (Пекин, Шанхай) оформляется виза в визовом центре.',
+        visaDetailsEn: 'Visa-free for Hainan (30d), Hong Kong (14d) and Macau (30d). Mainland individual travel requires a visa.',
+        visaPassport: 'От 6 месяцев с даты выезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Китайский юань (CNY, ¥) — единственная официальная валюта', currencyNameEn: 'Chinese Yuan (CNY, ¥) — sole legal tender',
+        currencyRate: '1 USD ≈ 7.2 ¥ • 1 ¥ ≈ 13.5 ₽', currencyRateEn: '1 USD ≈ 7.2 CNY',
+        payments: [
+          { label: 'Официальная оплата внутри страны: строго в Китайских юанях (CNY, ¥)', labelEn: 'Official payment nationwide: strictly in Chinese Yuan (CNY)', status: 'Доллары и евро на кассах не принимают', statusEn: 'CNY only', ok: true },
+          { label: 'Мобильные кошельки Alipay и WeChat Pay (с балансом в юанях)', labelEn: 'Alipay & WeChat Pay mobile QR wallets', status: 'Принимают абсолютно везде по QR-коду', statusEn: 'Primary QR method everywhere', ok: true },
+          { label: 'Наличные юани (купить в банке в РФ до вылета) и карты UnionPay (РСХБ, АТБ)', labelEn: 'Cash Yuan (buy before departure) & UnionPay cards', status: 'Принимают в отелях, ТЦ и банкоматах', statusEn: 'Accepted', ok: true }
+        ],
+        priorities: [
+          { title: 'Тотальная цифровизация и QR-коды Alipay', titleEn: 'Alipay QR Ecosystem', desc: 'Даже уличная еда и такси оплачиваются по QR-коду в юанях. Кошелек Alipay легко регистрируется на загранпаспорт и пополняется перед вылетом.', descEn: 'Set up Alipay with your passport for seamless QR payments everywhere.' },
+          { title: 'Туристическая eSIM для связи', titleEn: 'Travel eSIM Required', desc: 'Для работы Telegram, WhatsApp и карт подключите туристическую eSIM или роуминг до вылета.', descEn: 'Activate a travel eSIM before departure to access Western apps and maps.' },
+          { title: 'Высочайшая безопасность 24/7', titleEn: 'Ultra-Safe Cities', desc: 'Улицы абсолютно безопасны в любое время суток. Скоростные поезда идут 350 км/ч по паспорту.', descEn: 'Cities are safe 24/7 with 350 km/h high-speed rail.' }
+        ],
+        verdict: 'Впечатляющий контраст киберпанка Шанхая, парящих гор Аватара в Чжанцзяцзе и тропических бухт острова Хайнань.',
+        verdictEn: 'A breathtaking contrast of cyberpunk Shanghai, Avatar peaks in Zhangjiajie and tropical Hainan.'
+      },
+
+      maldives: {
+        id: 'maldives', region: 'asia', name: 'Мальдивы', nameEn: 'Maldives', flag: '🇲🇻',
+        photo: wm('Landaa_Giraavaru_aerial_view.jpg'),
+        photoCaption: 'Мальдивские атоллы • Приватные острова-резорты и бирюзовые лагуны Индийского океана',
+        photoCaptionEn: 'Maldives • Private island resorts & turquoise lagoons',
+        priceLevel: 'Высокий (Приватные острова-резорты)', priceLevelEn: 'High (Luxury Island Resorts)',
+        flightStatus: 'Прямые рейсы (9 часов) и стыковки', flightStatusEn: 'Direct Flights (9h) & Connections',
+        flightDetails: 'Круглогодичные прямые рейсы из Москвы в Мале (около 8.5–9 часов в пути), а также перелеты с 1 пересадкой в Дубае, Абу-Даби или Дохе. До островов-отелей — трансфер на гидросамолете или катере.',
+        flightDetailsEn: 'Direct flights to Malé (8.5–9h) or 1-stop via Dubai/Doha, followed by seaplane or speedboat to your island.',
+        tagline: 'Приватные острова-резорты, водные виллы и эталонный океан',
+        taglineEn: 'Private island sanctuaries, overwater villas and pristine coral lagoons',
+        seasonSummary: 'Ноябрь–Апрель (Сухой солнечный муссон Ируваи)',
+        seasonSummaryEn: 'November–April (Dry sunny monsoon)',
+        seasonBadge: 'Высокий сезон', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 4, 11, 12],
+        temps: [
+          { region: 'Атоллы (Воздух)', regionEn: 'Atolls (Air)', value: '+30°C днем / +26°C ночью', valueEn: '+30°C day / +26°C night' },
+          { region: 'Индийский океан', regionEn: 'Indian Ocean', value: 'Вода +28.5°C • Прозрачность 40м', valueEn: 'Water +28.5°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ (Атоллы и бутик-острова)', itemEn: '4★ Boutique Island Hotels', val: '~ $220 – $450 / ночь', valEn: '~ $220 – $450 / night' },
+          { item: 'Приватные острова-резорты 5★ (Водные виллы)', itemEn: '5★ Private Island Resorts & Water Villas', val: '~ $650 – $2 200+ / ночь', valEn: '~ $650 – $2,200+ / night' },
+          { item: 'Питание на резортах (ужин / пакет питания)', itemEn: 'Resort dining per person', val: '~ $60 – $150 (выгоднее брать Half Board / All Inclusive)', valEn: '~ $60 – $150 (Half Board / All Inclusive recommended)' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Бесплатная туристическая виза по прилете для граждан РФ до 90 дней. За 96 часов до вылета обязательно бесплатно заполняется электронная декларация путешественника IMUGA онлайн.',
+        visaDetailsEn: 'Free 90-day entry stamp. Complete the online IMUGA declaration within 96h before arrival.',
+        visaPassport: 'От 1 месяца с даты въезда (машиночитаемый)', visaPassportEn: '1+ month validity',
+        currencyName: 'Мальдивская руфия (MVR) — нац. валюта / На резортах официально принимают USD ($)', currencyNameEn: 'Maldivian Rufiyaa (MVR) / USD ($) accepted at resorts',
+        currencyRate: '1 USD ≈ 15.4 MVR', currencyRateEn: '1 USD ≈ 15.4 MVR',
+        payments: [
+          { label: 'На частных островах-резортах: счета официально выставляются и оплачиваются в Долларах США (USD)', labelEn: 'At private island resorts: bills are officially settled in US Dollars (USD)', status: 'Строго купюры USD не старше 2013 года без дефектов', statusEn: 'Crisp post-2013 USD bills', ok: true },
+          { label: 'В столице Мале и на локальных жилых островах: расчеты в Мальдивских руфиях (MVR)', labelEn: 'In Malé & local islands: Maldivian Rufiyaa (MVR)', status: 'Обмен USD в аэропорту', statusEn: 'Exchange at airport', ok: true },
+          { label: 'Карты иностранных банков Visa, Mastercard, Amex', labelEn: 'International Visa, Mastercard & Amex', status: 'Принимают на всех резортах (карты РФ не работают)', statusEn: 'Accepted at all resorts', ok: true }
+        ],
+        priorities: [
+          { title: 'Концепция «Один остров — один отель»', titleEn: 'One Island — One Resort', desc: 'На частных островах-резортах действуют светские правила, абсолютная приватность и сервис 5 звезд.', descEn: 'Private resort islands offer complete seclusion and barefoot luxury.' },
+          { title: 'Запрет на ввоз алкоголя в багаже', titleEn: 'Alcohol Import Rule', desc: 'Ввозить алкоголь с собой (даже из Duty Free) нельзя, но на самих резортах он свободно подается в барах и ресторанах.', descEn: 'Alcohol cannot be brought in luggage, but is freely served at resort bars.' },
+          { title: 'Неприкосновенность кораллового рифа', titleEn: 'Marine Conservation', desc: 'Запрещено поднимать со дна раковины и кораллы, а также трогать морских черепах.', descEn: 'Collecting corals or shells is strictly forbidden.' }
+        ],
+        verdict: 'Безальтернативный стандарт тропического уединения с прямым перелетом и нулевой визовой волокитой.',
+        verdictEn: 'The gold standard of tropical seclusion with direct flights and visa-free entry.'
+      },
+
+      indonesia: {
+        id: 'indonesia', region: 'asia', name: 'Индонезия (Бали)', nameEn: 'Indonesia (Bali)', flag: '🇮🇩',
+        photo: wm('Pura_Ulun_Danu_Bratan,_2022.jpg'),
+        photoCaption: 'Остров Бали • Храм Улун Дану, изумрудные террасы Убуда и океан',
+        photoCaptionEn: 'Bali • Sacred temples, Ubud rice terraces & ocean cliffs',
+        priceLevel: 'Средний / Бутик-виллы', priceLevelEn: 'Moderate / Boutique Villas',
+        flightStatus: 'Прямые рейсы и удобные стыковки', flightStatusEn: 'Direct & 1-Stop Flights',
+        flightDetails: 'Доступны прямые рейсы из Москвы в Денпасар (около 12 часов), а также перелеты с 1 пересадкой через Доху, Дубай, Шанхай или Гуанчжоу.',
+        flightDetailsEn: 'Direct flights to Denpasar (Bali) or 1-stop connections via Doha, Dubai or Shanghai.',
+        tagline: 'Остров богов, океанский серфинг, джунгли Убуда и вулканы',
+        taglineEn: 'Island of the Gods, ocean surf, Ubud jungles and volcanoes',
+        seasonSummary: 'Апрель–Октябрь (Сухой сезон), круглогодичный серфинг', seasonSummaryEn: 'April–October (Dry season)',
+        seasonBadge: 'Тропическое тепло', seasonBadgeEn: 'Tropical Warmth',
+        bestMonths: [4, 5, 6, 7, 8, 9, 10],
+        temps: [
+          { region: 'Побережье (Улувату / Чангу)', regionEn: 'Coast (Uluwatu)', value: '+30°C • Вода +28°C', valueEn: '+30°C • Sea +28°C' },
+          { region: 'Убуд (Джунгли)', regionEn: 'Ubud', value: '+27°C днем / +22°C ночью', valueEn: '+27°C / +22°C' }
+        ],
+        costs: [
+          { item: 'Бутик-отели и виллы 4★ с бассейном', itemEn: '4★ Boutique Hotels & Pool Villas', val: '~ $65 – $140 / ночь (в рупиях)', valEn: '~ $65 – $140 / night' },
+          { item: 'Люкс-резорты 5★ (Нуса-Дуа / Улувату / Убуд)', itemEn: '5★ Luxury Cliff & Jungle Resorts', val: '~ $220 – $550+ / ночь', valEn: '~ $220 – $550+ / night' },
+          { item: 'Питание (стильные кафе и бич-клабы на 1 чел.)', itemEn: 'Cafes & beach clubs per person', val: '~ $10 – $30 за визит', valEn: '~ $10 – $30 per meal' }
+        ],
+        visaStatus: 'Виза по прилете (VoA, 30+30 дней)', visaStatusEn: 'Visa on Arrival (30+30d)',
+        visaDetails: 'Виза по прилете (VoA) оформляется в аэропорту Денпасара или онлайн (e-VoA) на 30 дней (стоимость 500 000 IDR / ~$35) с правом однократного продления еще на 30 дней. Дополнительно оплачивается туристический сбор Бали (150 000 IDR / ~$10) и заполняется электронная таможенная декларация.',
+        visaDetailsEn: 'Issued on arrival or online for 30 days (500,000 IDR / ~$35), extendable once for 30 days, plus Bali tourist levy (150,000 IDR).',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Индонезийская рупия (IDR, Rp) — единственная валюта расчетов', currencyNameEn: 'Indonesian Rupiah (IDR, Rp) — sole legal tender',
+        currencyRate: '1 USD ≈ 15 700 Rp', currencyRateEn: '1 USD ≈ 15,700 IDR',
+        payments: [
+          { label: 'Официальная оплата на кассах, в отелях и ресторанах: строго в Индонезийских рупиях (IDR)', labelEn: 'Official payment everywhere: strictly in Indonesian Rupiah (IDR)', status: 'Расчеты в долларах внутри страны запрещены законом', statusEn: 'IDR only by law', ok: true },
+          { label: 'Какую валюту брать с собой для обмена: наличные Доллары США (купюры по $100 от 2013 года без печатей)', labelEn: 'Currency to bring for exchange: crisp $100 USD bills or Euro', status: 'Обмен на рупии в лицензированных пунктах (BMC, Central Kuta)', statusEn: 'Exchange to IDR at official booths', ok: true },
+          { label: 'Карты иностранных банков Visa/Mastercard и карты UnionPay (РСХБ, АТБ)', labelEn: 'International Visa/MC & UnionPay cards', status: 'Принимают к оплате и в банкоматах', statusEn: 'Accepted at terminals & ATMs', ok: true }
+        ],
+        priorities: [
+          { title: 'Духовная культура Бали', titleEn: 'Balinese Heritage', desc: 'Уважайте храмовые церемонии и ежедневные цветочные подношения (чананг) на тротуарах.', descEn: 'Respect temple ceremonies and floral offerings.' },
+          { title: 'Поездки с личным водителем', titleEn: 'Private Drivers', desc: 'Для экскурсий к водопадам и храмам Убуда удобнее всего арендовать минивэн с водителем на весь день.', descEn: 'Hire a private car with driver for comfortable day trips.' }
+        ],
+        verdict: 'Мировая столица стильных бич-клабов, спа-ретритов в джунглях Убуда и океанского серфинга.',
+        verdictEn: 'Global capital of designer beach clubs, Ubud jungle wellness and ocean surf.'
+      },
+
+      south_korea: {
+        id: 'south_korea', region: 'asia', name: 'Южная Корея', nameEn: 'South Korea', flag: '🇰🇷',
+        photo: wm('Gyeongbokgung-Geunjeongjeon.jpg'),
+        photoCaption: 'Сеул • Императорский дворец Кёнбоккун на фоне современного мегаполиса',
+        photoCaptionEn: 'Seoul • Royal Gyeongbokgung Palace & skyline',
+        priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
+        flightStatus: 'Перелет с 1 пересадкой (Китай / ОАЭ)', flightStatusEn: '1-Stop Connecting Flights',
+        flightDetails: 'Ежедневные рейсы в Сеул и Пусан с одной короткой пересадкой в Пекине, Шанхае, Ташкенте или Дубае.',
+        flightDetailsEn: 'Daily flights to Seoul via Beijing, Shanghai, Tashkent or Dubai.',
+        tagline: 'Ультрасовременный Сеул, бьюти-индустрия, K-culture и древние дворцы',
+        taglineEn: 'Ultramodern Seoul, beauty clinics, K-culture and royal palaces',
+        seasonSummary: 'Апрель–Май (Весна) и Сентябрь–Ноябрь (Золотая осень)', seasonSummaryEn: 'April–May & September–November',
+        seasonBadge: 'Культурный сезон', seasonBadgeEn: 'Cultural Season',
+        bestMonths: [4, 5, 9, 10, 11],
+        temps: [
+          { region: 'Сеул / Пусан', regionEn: 'Seoul / Busan', value: '+15°C...+23°C (Весна/Осень)', valueEn: '+15°C...+23°C' },
+          { region: 'Остров Чеджу', regionEn: 'Jeju Island', value: '+18°C...+25°C • Мягкий климат', valueEn: '+18°C...+25°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ в центре Сеула (Мёндон / Каннам)', itemEn: '4★ Central Seoul Hotels', val: '~ $110 – $190 / ночь (в вонах)', valEn: '~ $110 – $190 / night' },
+          { item: 'Отели 5★ Люкс', itemEn: '5★ Luxury Hotels', val: '~ $260 – $520+ / ночь', valEn: '~ $260 – $520+ / night' },
+          { item: 'Питание (корейское барбекю и рестораны на 1 чел.)', itemEn: 'Korean BBQ & dining per person', val: '~ $15 – $40 за визит', valEn: '~ $15 – $40 per meal' }
+        ],
+        visaStatus: 'Без визы до 60 дней (с разрешением K-ETA)', visaStatusEn: 'Visa-Free (with K-ETA 60d)',
+        visaDetails: 'Безвизовый въезд для граждан РФ до 60 дней подряд (но не более 90 дней за полгода). Обязательное условие: минимум за 72 часа до вылета необходимо оформить электронное разрешение K-ETA на официальном сайте (сбор 10 000 KRW / ~$8, оплачивается иностранной картой).',
+        visaDetailsEn: 'Up to 60 days visa-free with mandatory online K-ETA authorization (~$8) prior to departure.',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Южнокорейская вона (KRW, ₩) — единственная валюта расчетов', currencyNameEn: 'South Korean Won (KRW, ₩) — sole legal tender',
+        currencyRate: '1 USD ≈ 1 380 ₩ • 1000 ₩ ≈ 70 ₽', currencyRateEn: '1 USD ≈ 1,380 KRW',
+        payments: [
+          { label: 'Официальная оплата во всех магазинах, клиниках и кафе: строго в Южнокорейских вонах (KRW)', labelEn: 'Official payment nationwide: strictly in South Korean Won (KRW)', status: 'Иностранная валюта на кассах не принимается', statusEn: 'KRW only', ok: true },
+          { label: 'Туристическая карта Wowpass (пополняется наличными долларами США в автоматах метро и выдает воны)', labelEn: 'Wowpass tourist card (load cash USD at kiosks to pay in KRW)', status: 'Идеальное решение для туристов из РФ', statusEn: 'Best tool for tourists', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard', labelEn: 'International Visa & Mastercard cards', status: 'Принимают везде', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Карты Naver Map и Kakao T', titleEn: 'Naver Map Navigation', desc: 'Используйте локальные приложения Naver Map для маршрутов и Kakao T для вызова такси.', descEn: 'Use Naver Map for navigation and Kakao T for taxis.' },
+          { title: 'Безопасность и сервис 24/7', titleEn: '24/7 Urban Safety', desc: 'Сеул абсолютно безопасен ночью. В ресторанах закуски панчхан и вода подаются бесплатно.', descEn: 'Seoul is safe 24/7; restaurant side dishes are complimentary.' }
+        ],
+        verdict: 'Идеальное направление для шопинга, чекапов красоты, гастрономии и погружения в мегаполис будущего.',
+        verdictEn: 'Premier destination for shopping, beauty clinics and futuristic city life.'
+      },
+
+      japan: {
+        id: 'japan', region: 'asia', name: 'Япония', nameEn: 'Japan', flag: '🇯🇵',
+        photo: wm('Chureito_Pagoda_and_Mount_Fuji.jpg'),
+        photoCaption: 'Священная гора Фудзи и пагода Тюрэйто • Главный символ Японии',
+        photoCaptionEn: 'Mount Fuji & Chureito Pagoda • Iconic symbol of Japan',
+        priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
+        flightStatus: 'Перелет с 1 пересадкой (Китай / ОАЭ)', flightStatusEn: '1-Stop Flights via China or UAE',
+        flightDetails: 'Удобные ежедневные перелеты в Токио и Осаку с одной пересадкой в Пекине, Шанхае, Дубае или Дохе.',
+        flightDetailsEn: 'Convenient 1-stop flights to Tokyo and Osaka via Beijing, Shanghai or Dubai.',
+        tagline: 'Империя высокой эстетики, технологий и древних традиций',
+        taglineEn: 'Empire of refined aesthetics, bullet trains and ancient traditions',
+        seasonSummary: 'Март–Май (Сакура) и Октябрь–Ноябрь (Красные клены момидзи)', seasonSummaryEn: 'March–May & October–November',
+        seasonBadge: 'Идеально сейчас', seasonBadgeEn: 'Peak Season',
+        bestMonths: [3, 4, 5, 10, 11],
+        temps: [
+          { region: 'Токио / Киото', regionEn: 'Tokyo / Kyoto', value: '+17°C днем / +10°C ночью', valueEn: '+17°C / +10°C' },
+          { region: 'Окинава', regionEn: 'Okinawa', value: '+24°C • Вода +23°C', valueEn: '+24°C • Sea +23°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ (Токио / Киото)', itemEn: '4★ Tokyo & Kyoto Hotels', val: '~ $130 – $240 / ночь (в иенах)', valEn: '~ $130 – $240 / night' },
+          { item: 'Отели 5★ Люкс и традиционные рёканы с онсэном', itemEn: '5★ Luxury Hotels & Ryokans', val: '~ $350 – $850+ / ночь', valEn: '~ $350 – $850+ / night' },
+          { item: 'Питание (от суши-баров до ресторанов на 1 чел.)', itemEn: 'Dining per person', val: '~ $15 – $55 за визит', valEn: '~ $15 – $55 per meal' }
+        ],
+        visaStatus: 'Нужна виза (оформление без сбора для РФ)', visaStatusEn: 'Embassy Visa (4–7 days)',
+        visaDetails: 'Виза оформляется заранее в Посольстве или Консульстве Японии. Консульский сбор для граждан РФ отсутствует, срок рассмотрения документов составляет 4–7 рабочих дней.',
+        visaDetailsEn: 'Processed in 4–7 days at the Embassy (no consular fee for RU citizens).',
+        visaPassport: 'Действителен на период поездки', visaPassportEn: 'Valid for stay',
+        currencyName: 'Японская иена (JPY, ¥) — единственная валюта расчетов', currencyNameEn: 'Japanese Yen (JPY, ¥) — sole legal tender',
+        currencyRate: '1 USD ≈ 152 ¥ • 100 ¥ ≈ 64 ₽', currencyRateEn: '1 USD ≈ 152 JPY',
+        payments: [
+          { label: 'Официальная оплата на всей территории страны: строго в Японских иенах (JPY, ¥)', labelEn: 'Official payment nationwide: strictly in Japanese Yen (JPY)', status: 'Доллары и евро к оплате нигде не принимают', statusEn: 'JPY only', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Доллары США или Евро', labelEn: 'Currency to bring for exchange: Cash USD or Euro', status: 'Легко меняются на иены в аэропорту и автоматах', statusEn: 'Exchange to JPY at airport', ok: true },
+          { label: 'Карты иностранных банков Visa, Mastercard, Amex (карты РФ не работают)', labelEn: 'International Visa, Mastercard & Amex', status: 'Принимают везде', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Абсолютная безопасность и точность', titleEn: 'Safety & Precision', desc: 'Мировой эталон чистоты, безопасности и пунктуальности скоростных поездов Синкансэн. Чаевые не приняты.', descEn: 'Unmatched safety, cleanliness and bullet-train punctuality. No tipping.' }
+        ],
+        verdict: 'Безупречный выбор для ценителей максимальной безопасности, гастрономии Michelin и высокой эстетики.',
+        verdictEn: 'Extraordinary choice for Michelin gastronomy, safety and cultural aesthetics.'
+      },
+
+      thailand: {
+        id: 'thailand', region: 'asia', name: 'Таиланд', nameEn: 'Thailand', flag: '🇹🇭',
+        photo: wm('Maya_Bay_Phi_Phi.jpg'),
+        photoCaption: 'Андаманское море • Изумрудные бухты островов Пхи-Пхи и Пхукета',
+        photoCaptionEn: 'Andaman Sea • Emerald lagoons of Phuket & Phi Phi Islands',
+        priceLevel: 'Средний / Комфорт и Люкс-виллы', priceLevelEn: 'Moderate / Luxury Villas',
+        flightStatus: 'Прямые рейсы из городов РФ', flightStatusEn: 'Direct Flights Available',
+        flightDetails: 'Прямые рейсы на Пхукет и в Бангкок из Москвы (9 часов), Санкт-Петербурга, Новосибирска, Иркутска и других городов.',
+        flightDetailsEn: 'Direct flights to Phuket and Bangkok from Moscow (9h) and regional cities.',
+        tagline: 'Тропическая экзотика, приватные острова и философия релакса',
+        taglineEn: 'Tropical islands, private pool villas and Sabai wellness',
+        seasonSummary: 'Ноябрь–Март (Сухой и солнечный высокий сезон)', seasonSummaryEn: 'November–March (Dry sunny season)',
+        seasonBadge: 'Высокий сезон', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 11, 12],
+        temps: [
+          { region: 'Пхукет / Самуи', regionEn: 'Phuket / Samui', value: '+30°C днем • Море +29°C', valueEn: '+30°C • Sea +29°C' },
+          { region: 'Бангкок', regionEn: 'Bangkok', value: '+31°C днем / +24°C ночью', valueEn: '+31°C / +24°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ у пляжа (Пхукет / Самуи)', itemEn: '4★ Beachfront Hotels', val: '~ $60 – $130 / ночь (в батах)', valEn: '~ $60 – $130 / night' },
+          { item: 'Резорты 5★ и приватные виллы (Банг-Тао / Лагуна)', itemEn: '5★ Luxury Resorts & Pool Villas', val: '~ $180 – $480+ / ночь', valEn: '~ $180 – $480+ / night' },
+          { item: 'Питание (кафе, морепродукты и рестораны на 1 чел.)', itemEn: 'Dining & seafood per person', val: '~ $8 – $28 за визит', valEn: '~ $8 – $28 per meal' }
+        ],
+        visaStatus: 'Без визы (60 дней)', visaStatusEn: 'Visa-Free (60 days)',
+        visaDetails: 'Бесплатный штамп по прилете для граждан РФ на 60 дней с возможностью официального продления в иммиграционном офисе еще на 30 дней.',
+        visaDetailsEn: 'Free 60-day entry stamp on arrival, extendable for 30 days.',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Тайский бат (THB, ฿) — единственная валюта расчетов', currencyNameEn: 'Thai Baht (THB, ฿) — sole legal tender',
+        currencyRate: '1 USD ≈ 34 ฿ • 1 ฿ ≈ 2.9 ₽', currencyRateEn: '1 USD ≈ 34 THB',
+        payments: [
+          { label: 'Официальная оплата во всех магазинах, кафе, такси и отелях: строго в Тайских батах (THB)', labelEn: 'Official payment nationwide: strictly in Thai Baht (THB)', status: 'Доллары напрямую к оплате не принимаются', statusEn: 'THB only', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Доллары США (купюры по $50 и $100 нового образца без штампов)', labelEn: 'Currency to bring for exchange: crisp $50/$100 USD bills or Euro', status: 'Обменники SuperRich и банковские киоски на каждом шагу', statusEn: 'Exchange to THB locally', ok: true },
+          { label: 'Карты UnionPay (Россельхозбанк, АТБ) и карты иностранных банков Visa/MC', labelEn: 'UnionPay & International Visa/MC cards', status: 'Работают в ТЦ, отелях и банкоматах', statusEn: 'Accepted in malls & ATMs', ok: true }
+        ],
+        priorities: [
+          { title: 'Уважение к традициям и запрет на вейпы', titleEn: 'Local Laws & Etiquette', desc: 'Ввоз электронных сигарет официально запрещен. В общении ценится спокойствие и мягкая улыбка (философия Сабай).', descEn: 'Vapes are prohibited. Calmness and polite smiles are valued.' }
+        ],
+        verdict: 'Классика зимнего отдыха у теплого океана с прямыми перелетами, свежими морепродуктами и роскошными виллами.',
+        verdictEn: 'Beloved winter escape offering warm turquoise seas and luxury villas.'
+      },
+
+      serbia: {
+        id: 'serbia', region: 'europe', name: 'Сербия', nameEn: 'Serbia', flag: '🇷🇸',
+        photo: wm('Hram_Svetog_Save_Beograd_2021.jpg'),
+        photoCaption: 'Белград • Величественный Храм Святого Саввы — один из крупнейших в мире',
+        photoCaptionEn: 'Belgrade • Grand Temple of Saint Sava',
+        priceLevel: 'Средний / Комфортный', priceLevelEn: 'Moderate / Comfort',
+        flightStatus: 'Прямые рейсы из РФ (3 часа)', flightStatusEn: 'Direct Flights (3 hours)',
+        flightDetails: 'Прямые регулярные рейсы в Белград из Москвы, Санкт-Петербурга, Сочи и Казани, а также стыковки через Стамбул.',
+        flightDetailsEn: 'Direct flights to Belgrade from Moscow, St. Petersburg, Sochi and Kazan.',
+        tagline: 'Гостеприимные Балканы, богемный Белград и винодельни Воеводины',
+        taglineEn: 'Warm Balkan hospitality, bohemian Belgrade and wineries',
+        seasonSummary: 'Апрель–Октябрь (Экскурсии), Декабрь–Март (Горные лыжи Копаоник)', seasonSummaryEn: 'April–October & Winter Ski',
+        seasonBadge: 'Безвизовая Европа', seasonBadgeEn: 'Visa-Free Europe',
+        bestMonths: [4, 5, 6, 9, 10],
+        temps: [{ region: 'Белград / Нови-Сад', regionEn: 'Belgrade', value: '+14°C...+24°C (Весна/Осень)', valueEn: '+14°C...+24°C' }],
+        costs: [
+          { item: 'Отели 4★ в центре Белграда', itemEn: '4★ Central Belgrade Hotels', val: '~ 85 – 145 € / ночь (в динарах)', valEn: '~ 85 – 145 € / night' },
+          { item: 'Отели 5★ Премиум', itemEn: '5★ Luxury Hotels', val: '~ 190 – 360 € / ночь', valEn: '~ 190 – 360 € / night' },
+          { item: 'Питание в традиционных кафанах и ресторанах', itemEn: 'Kafana & restaurant dining per person', val: '~ 14 – 35 € за визит', valEn: '~ 14 – 35 € per meal' }
+        ],
+        visaStatus: 'Без визы (30 дней)', visaStatusEn: 'Visa-Free (30 days)',
+        visaDetails: 'Свободный въезд по загранпаспорту до 30 дней подряд. Обязательна регистрация по месту пребывания («белый картон») в течение 24 часов — отели делают ее автоматически.',
+        visaDetailsEn: 'Visa-free entry for up to 30 days.',
+        visaPassport: 'Действителен на период поездки', visaPassportEn: 'Valid for stay',
+        currencyName: 'Сербский динар (RSD) — единственная валюта расчетов', currencyNameEn: 'Serbian Dinar (RSD) — sole legal tender',
+        currencyRate: '1 EUR ≈ 117 RSD • 1 RSD ≈ 0.9 ₽', currencyRateEn: '1 EUR ≈ 117 RSD',
+        payments: [
+          { label: 'Официальная оплата в магазинах, ресторанах и такси: строго в Сербских динарах (RSD)', labelEn: 'Official payment in shops & restaurants: strictly in Serbian Dinar (RSD)', status: 'Евро напрямую на кассах не принимаются', statusEn: 'RSD only at checkout', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Евро (EUR)', labelEn: 'Best currency to bring for exchange: Cash Euro (EUR)', status: 'Обменники Menjačnica на каждом шагу без комиссии', statusEn: 'Exchange EUR to RSD everywhere', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (карты РФ не работают)', labelEn: 'International Visa & Mastercard', status: 'Принимают везде', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Исключительное гостеприимство', titleEn: 'Warm Hospitality', desc: 'Близкий менталитет, душевные рестораны квартала Скадарлия и отличные локальные вина Воеводины.', descEn: 'Welcoming atmosphere, historic Skadarlija restaurants and local wines.' }
+        ],
+        verdict: 'Открытая европейская страна с прямым перелетом и без визовых формальностей — идеальна для гастрономического уикенда.',
+        verdictEn: 'A soulful, visa-free European hub with direct flights.'
+      },
+
+      turkey: {
+        id: 'turkey', region: 'europe', name: 'Турция', nameEn: 'Turkey', flag: '🇹🇷',
+        photo: wm('Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG'),
+        photoCaption: 'Каппадокия и Стамбул • Воздушные шары над долиной Гёреме и пролив Босфор',
+        photoCaptionEn: 'Cappadocia & Istanbul • Hot-air balloons over Göreme',
+        priceLevel: 'Средний / Премиум-отели', priceLevelEn: 'Moderate to Luxury',
+        flightStatus: 'Прямые рейсы из десятков городов РФ', flightStatusEn: 'Direct Flights Nationwide',
+        flightDetails: 'Ежедневные прямые рейсы в Стамбул, Анталью, Бодрум и Даламан из Москвы и регионов (4–5 часов в пути).',
+        flightDetailsEn: 'Multiple daily direct flights to Istanbul, Antalya and Bodrum (4–5h).',
+        tagline: 'Имперский Стамбул, бирюзовые бухты Бодрума и воздушные шары Каппадокии',
+        taglineEn: 'Imperial Istanbul, Bodrum bays and Cappadocia balloons',
+        seasonSummary: 'Апрель–Ноябрь (Стамбул и Каппадокия), Май–Октябрь (Море)', seasonSummaryEn: 'April–November',
+        seasonBadge: 'Прямой перелет', seasonBadgeEn: 'Direct Flights',
+        bestMonths: [4, 5, 6, 7, 8, 9, 10],
+        temps: [{ region: 'Стамбул / Бодрум', regionEn: 'Istanbul / Bodrum', value: '+18°C...+30°C • Море до ноября', valueEn: '+18°C...+30°C' }],
+        costs: [
+          { item: 'Отели 4★ (Стамбул / Побережье)', itemEn: '4★ Boutique & City Hotels', val: '~ 85 – 160 € / ночь', valEn: '~ 85 – 160 € / night' },
+          { item: 'Резорты 5★ Ultra All Inclusive и Люкс Бодрума', itemEn: '5★ Luxury Resorts (Bodrum / Belek)', val: '~ 240 – 650+ € / ночь', valEn: '~ 240 – 650+ € / night' },
+          { item: 'Питание в кафе и ресторанах вне отелей', itemEn: 'Restaurant dining per person', val: '~ 15 – 45 € за визит', valEn: '~ 15 – 45 € per meal' }
+        ],
+        visaStatus: 'Без визы (60 дней)', visaStatusEn: 'Visa-Free (60 days)',
+        visaDetails: 'Безвизовый въезд для граждан РФ до 60 дней подряд (суммарно не более 90 дней за каждые 180 суток).',
+        visaDetailsEn: 'Visa-free entry for up to 60 consecutive days.',
+        visaPassport: 'От 120 дней с даты въезда', visaPassportEn: '120+ days validity',
+        currencyName: 'Турецкая лира (TRY, ₺) — официальная национальная валюта', currencyNameEn: 'Turkish Lira (TRY, ₺) — official national currency',
+        currencyRate: '1 USD ≈ 34.3 ₺ • 1 ₺ ≈ 2.85 ₽', currencyRateEn: '1 USD ≈ 34.3 TRY',
+        payments: [
+          { label: 'Официальная оплата в магазинах, ресторанах, музеях и транспорте: в Турецких лирах (TRY)', labelEn: 'Official payment in shops, restaurants & transport: Turkish Lira (TRY)', status: 'Выгоднее всего платить именно в лирах', statusEn: 'Pay in TRY for best prices', ok: true },
+          { label: 'Наличные Доллары США и Евро (принимают к обмену в Döviz и в ряде туристических лавок)', labelEn: 'Cash USD & Euro (exchanged at Döviz booths everywhere)', status: 'Свободный обмен на лиры', statusEn: 'Easy exchange to TRY', ok: true },
+          { label: 'Приложение Letim (пополнение по СБП из РФ) и иностранные карты Visa/Mastercard', labelEn: 'Letim QR payment app & International Visa/MC', status: 'Работают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Яхтинг, гастрономия и история', titleEn: 'Yachting & Heritage', desc: 'Сочетание исторических дворцов Босфора, полетов над Каппадокией и пятизвездочных марин Эгейского моря.', descEn: 'Bosphorus palaces paired with Aegean luxury marinas.' }
+        ],
+        verdict: 'Максимальная доступность: прямые рейсы, круизы по Босфору, Каппадокия и лучшие резорты Средиземноморья.',
+        verdictEn: 'Effortless access to Bosphorus cruises, Cappadocia and Aegean resorts.'
+      },
+
+      italy: {
+        id: 'italy', region: 'europe', name: 'Италия', nameEn: 'Italy', flag: '🇮🇹',
+        photo: wm('Colosseo_2020.jpg'),
+        photoCaption: 'Рим • Величие античного Колизея и вечная классика Италии',
+        photoCaptionEn: 'Rome • The ancient Colosseum at golden hour',
+        priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
+        flightStatus: 'Перелет с 1 пересадкой (Стамбул / Ереван / Дубай)', flightStatusEn: '1-Stop Connecting Flights',
+        flightDetails: 'Ежедневные рейсы в Рим, Милан и Венецию с одной короткой пересадкой в Стамбуле, Ереване, Белграде или Баку.',
+        flightDetailsEn: 'Daily 1-stop flights to Rome, Milan and Venice via Istanbul, Yerevan or Belgrade.',
+        tagline: 'Искусство красивой жизни, великая архитектура и гастрономия',
+        taglineEn: 'La Dolce Vita, Renaissance art, Lake Como and gastronomy',
+        seasonSummary: 'Апрель–Июнь и Сентябрь–Октябрь (Бархатный сезон)', seasonSummaryEn: 'April–June & September–October',
+        seasonBadge: 'Бархатный сезон', seasonBadgeEn: 'Velvet Season',
+        bestMonths: [4, 5, 6, 9, 10],
+        temps: [{ region: 'Рим / Флоренция / Амальфи', regionEn: 'Rome / Amalfi', value: '+18°C...+25°C', valueEn: '+18°C...+25°C' }],
+        costs: [
+          { item: 'Отели 4★ (Рим / Милан / Флоренция)', itemEn: '4★ Historic City Hotels', val: '~ 150 – 280 € / ночь', valEn: '~ 150 – 280 € / night' },
+          { item: 'Гранд-отели 5★ и виллы (Комо / Амальфи)', itemEn: '5★ Grand Hotels & Villas', val: '~ 380 – 950+ € / ночь', valEn: '~ 380 – 950+ € / night' },
+          { item: 'Траттории и рестораны на 1 чел.', itemEn: 'Trattoria & restaurant dining per person', val: '~ 25 – 65 € за визит', valEn: '~ 25 – 65 € per meal' }
+        ],
+        visaStatus: 'Шенгенская виза', visaStatusEn: 'Schengen Visa Required',
+        visaDetails: 'Требуется оформление шенгенской визы через официальный визовый центр (VMS / Almaviva) по предварительной записи. Срок рассмотрения составляет в среднем 15–40 дней.',
+        visaDetailsEn: 'Apply via official visa center in advance.',
+        visaPassport: 'От 3 месяцев после выезда из Шенгена', visaPassportEn: '3+ months validity',
+        currencyName: 'Евро (EUR, €) — единственная официальная валюта', currencyNameEn: 'Euro (EUR, €) — sole legal tender',
+        currencyRate: '1 EUR ≈ 1.08 USD • 1 € ≈ 105 ₽', currencyRateEn: '1 EUR ≈ 1.08 USD',
+        payments: [
+          { label: 'Официальная валюта расчетов: строго Евро (EUR, €) — берите с собой наличные Евро', labelEn: 'Official currency for all payments: strictly Euro (EUR, €)', status: 'Принимают во всех ресторанах, отелях и бутиках', statusEn: 'Accepted everywhere', ok: true },
+          { label: 'Карты иностранных банков Visa, Mastercard, Amex', labelEn: 'International Visa & Mastercard', status: 'Принимают повсеместно', statusEn: 'Accepted everywhere', ok: true },
+          { label: 'Карты российских банков «Мир»', labelEn: 'Russian bank cards', status: 'Не работают', statusEn: 'Not accepted', ok: false }
+        ],
+        priorities: [
+          { title: 'Перерыв Riposo, сбор Coperto и зоны ZTL', titleEn: 'Riposo & ZTL Zones', desc: 'Рестораны закрываются на перерыв с 14:30 до 19:00. В счет включается сервисный сбор Coperto (2–5 €). Въезд в исторические центры на авто ограничен зонами ZTL.', descEn: 'Trattorias break 14:30–19:00. Historic ZTL zones restrict rental cars.' }
+        ],
+        verdict: 'Эталонное направление для эстетов: закрытые винодельни Тосканы, виллы озера Комо и вечная классика Рима.',
+        verdictEn: 'The ultimate destination for aesthetes: Tuscany, Lake Como and Rome.'
+      },
+
+      dominicana: {
+        id: 'dominicana', region: 'latam', name: 'Доминикана', nameEn: 'Dominican Republic', flag: '🇩🇴',
+        photo: wm('Saona_Island_(Dominican_Republic).jpg'),
+        photoCaption: 'Пунта-Кана и остров Саона • Кокосовые рощи и белоснежные пляжи Карибского моря',
+        photoCaptionEn: 'Punta Cana & Saona Island • Caribbean palm beaches',
+        priceLevel: 'Выше среднего (Пляжные резорты)', priceLevelEn: 'Above Average (Beach Resorts)',
+        flightStatus: 'Перелет со стыковкой', flightStatusEn: 'Connecting Flights',
+        flightDetails: 'Перелеты в Пунта-Кану и Санто-Доминго со стыковкой через Стамбул или международные хабы.',
+        flightDetailsEn: 'Connecting flights to Punta Cana or Santo Domingo via Istanbul.',
+        tagline: 'Карибский рай, белоснежные пляжи Пунта-Каны и горбатые киты',
+        taglineEn: 'Caribbean paradise, Punta Cana beaches and humpback whales',
+        seasonSummary: 'Ноябрь–Апрель (Сухой сезон), Январь–Март (Киты в Самане)', seasonSummaryEn: 'November–April (Dry season)',
+        seasonBadge: 'Высокий сезон', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 4, 11, 12],
+        temps: [{ region: 'Пунта-Кана / Кап-Кана', regionEn: 'Punta Cana', value: '+29°C • Море +27.5°C', valueEn: '+29°C • Sea +27.5°C' }],
+        costs: [
+          { item: 'Резорты 4★ All Inclusive у океана', itemEn: '4★ All-Inclusive Beach Resorts', val: '~ $150 – $260 / ночь', valEn: '~ $150 – $260 / night' },
+          { item: 'Резорты 5★ Люкс (Кап-Кана / Баваро)', itemEn: '5★ Luxury Cap Cana Resorts', val: '~ $320 – $750+ / ночь', valEn: '~ $320 – $750+ / night' },
+          { item: 'Рестораны вне отелей (на 1 чел.)', itemEn: 'Outside dining per person', val: '~ $20 – $50 за визит (в песо)', valEn: '~ $20 – $50 per meal' }
+        ],
+        visaStatus: 'Без визы (60 дней)', visaStatusEn: 'Visa-Free (60 days)',
+        visaDetails: 'Безвизовый въезд для граждан РФ до 60 дней. За 72 часа до вылета обязательно бесплатно заполняется электронная миграционная форма E-Ticket (выдается QR-код).',
+        visaDetailsEn: 'Visa-free entry for 60 days with free online E-Ticket form.',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Доминиканское песо (DOP, RD$) — официальная национальная валюта', currencyNameEn: 'Dominican Peso (DOP, RD$) — official national currency',
+        currencyRate: '1 USD ≈ 60 DOP', currencyRateEn: '1 USD ≈ 60 DOP',
+        payments: [
+          { label: 'Официальная валюта расчетов в магазинах, супермаркетах и ресторанах: Доминиканское песо (DOP)', labelEn: 'Official payment in supermarkets & local restaurants: Dominican Peso (DOP)', status: 'При оплате в USD на месте сдачу дают в песо по невыгодному курсу', statusEn: 'Pay in DOP locally', ok: true },
+          { label: 'Какую валюту брать с собой: наличные Доллары США (USD) для обмена на песо и оплаты экскурсий/отелей', labelEn: 'Currency to bring: Cash US Dollars (USD) for exchange & resort excursions', status: 'Меняют в банках Banreservas и в отелях', statusEn: 'Easy exchange to DOP', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (карты РФ не работают)', labelEn: 'International Visa & Mastercard', status: 'Принимают на всех курортах', statusEn: 'Accepted at all resorts', ok: true }
+        ],
+        priorities: [
+          { title: 'Резиденции Кап-Кана и сезон китов', titleEn: 'Cap Cana & Whales', desc: 'Закрытые курорты с гольф-полями, маринами и зимние экспедиции к горбатым китам в заливе Самана.', descEn: 'Gated luxury resorts and winter whale watching in Samaná.' }
+        ],
+        verdict: 'Пальмовые рощи с открытки, бирюзовое Карибское море, выдержанный ром и расслабленный отдых без виз.',
+        verdictEn: 'Postcard palm beaches, turquoise Caribbean waters and visa-free luxury.'
+      },
+
+      mexico: {
+        id: 'mexico', region: 'latam', name: 'Мексика', nameEn: 'Mexico', flag: '🇲🇽',
+        photo: wm('Chichen_Itza_3.jpg'),
+        photoCaption: 'Полуостров Юкатан • Древняя пирамида Кукулькана в Чичен-Ице',
+        photoCaptionEn: 'Yucatán • Mayan pyramid of Kukulcán at Chichén Itzá',
+        priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
+        flightStatus: 'Перелет с 1 пересадкой (Стамбул / Дубай)', flightStatusEn: '1-Stop Connecting Flights',
+        flightDetails: 'Перелеты в Канкун и Мехико с одной пересадкой через Стамбул, Дубай или Гавану.',
+        flightDetailsEn: 'Flights to Cancún and Mexico City via Istanbul, Dubai or Havana.',
+        tagline: 'Бохо-шик Тулума, сеноты Юкатана, пирамиды майя и гастрономия',
+        taglineEn: 'Boho-chic Tulum, Yucatán cenotes and Mayan pyramids',
+        seasonSummary: 'Ноябрь–Апрель (Сухой солнечный сезон)', seasonSummaryEn: 'November–April (Dry season)',
+        seasonBadge: 'Идеально сейчас', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 4, 11, 12],
+        temps: [{ region: 'Канкун / Тулум', regionEn: 'Cancún / Tulum', value: '+28°C • Море +27°C', valueEn: '+28°C • Sea +27°C' }],
+        costs: [
+          { item: 'Отели 4★ (Мехико / Канкун / Плайя-дель-Кармен)', itemEn: '4★ Comfort Hotels', val: '~ $110 – $210 / ночь (в песо)', valEn: '~ $110 – $210 / night' },
+          { item: 'Бутик-отели 5★ Тулума и резорты Ривьеры-Майя', itemEn: '5★ Tulum Boutique & Riviera Maya Resorts', val: '~ $290 – $750+ / ночь', valEn: '~ $290 – $750+ / night' },
+          { item: 'Питание (от аутентичных тако до ресторанов на 1 чел.)', itemEn: 'Dining per person', val: '~ $15 – $55 за визит', valEn: '~ $15 – $55 per meal' }
+        ],
+        visaStatus: 'Электронное разрешение онлайн (SAE) / Виза США или Шенген', visaStatusEn: 'Free Online e-Authorization (SAE)',
+        visaDetails: 'Для прилета воздушным транспортом граждане РФ за 5 минут бесплатно оформляют электронное разрешение (SAE) онлайн (его необходимо распечатать), либо въезжают без него при наличии действующей визы США, Канады, Японии или мульти-Шенгена.',
+        visaDetailsEn: 'Free instant online SAE authorization before departure (must be printed).',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Мексиканское песо (MXN, $) — единственная валюта расчетов', currencyNameEn: 'Mexican Peso (MXN) — sole legal tender',
+        currencyRate: '1 USD ≈ 20 MXN • 1 MXN ≈ 5 ₽', currencyRateEn: '1 USD ≈ 20 MXN',
+        payments: [
+          { label: 'Официальная оплата во всех магазинах, музеях, сенотах и ресторанах: строго в Мексиканских песо (MXN)', labelEn: 'Official payment nationwide: strictly in Mexican Peso (MXN)', status: 'Обратите внимание: знак $ на ценниках означает именно Песо, а не доллары', statusEn: 'Note: $ sign on price tags means MXN Peso', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Доллары США или Евро', labelEn: 'Currency to bring for exchange: Cash USD or Euro', status: 'Обмен на песо в банках и пунктах Casa de Cambio', statusEn: 'Exchange to MXN at Casa de Cambio', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (карты РФ не работают)', labelEn: 'International Visa & Mastercard', status: 'Принимают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Сеноты Юкатана, пирамиды и Тулум', titleEn: 'Cenotes & Tulum', desc: 'Уникальное сочетание карстовых озер, памятников майя и высокой гастрономии Мехико.', descEn: 'Mayan wonders paired with designer beach clubs.' }
+        ],
+        verdict: 'Одно из самых стильных направлений мира: от бирюзовых лагун Тулума до музеев и ресторанов Мехико.',
+        verdictEn: 'Vibrant destination combining Tulum lagoons and Mexico City dining.'
+      },
+
+      argentina: {
+        id: 'argentina', region: 'latam', name: 'Аргентина', nameEn: 'Argentina', flag: '🇦🇷',
+        photo: wm('Perito_Moreno_Glacier_Patagonia_Argentina_Luca_Galuzzi_2005.JPG'),
+        photoCaption: 'Патагония • Гигантский голубой ледник Перито-Морено в Андах',
+        photoCaptionEn: 'Patagonia • Perito Moreno Glacier in Los Glaciares National Park',
+        priceLevel: 'Средний (Выгодно с наличными USD)', priceLevelEn: 'Moderate (Great Value with USD)',
+        flightStatus: 'Перелет с 1 пересадкой (Стамбул / Доха / Аддис-Абеба)', flightStatusEn: '1-Stop Connecting Flights',
+        flightDetails: 'Перелеты в Буэнос-Айрес с одной пересадкой через Стамбул, Дубай, Доху или Аддис-Абебу без транзитных виз.',
+        flightDetailsEn: 'One-stop flights to Buenos Aires via Istanbul, Doha, Dubai or Addis Ababa.',
+        tagline: 'Европейский лоск Буэнос-Айреса, ледники Патагонии, танго и стейки',
+        taglineEn: 'Buenos Aires elegance, Patagonian glaciers, tango & steaks',
+        seasonSummary: 'Октябрь–Апрель (Теплый сезон для Патагонии)', seasonSummaryEn: 'October–April (Patagonia season)',
+        seasonBadge: 'Идеально сейчас', seasonBadgeEn: 'Ideal Season',
+        bestMonths: [1, 2, 3, 10, 11, 12],
+        temps: [{ region: 'Буэнос-Айрес / Патагония', regionEn: 'Buenos Aires / Patagonia', value: '+25°C / +14°C', valueEn: '+25°C / +14°C' }],
+        costs: [
+          { item: 'Отели 4★ (районы Палермо и Реколета)', itemEn: '4★ Palermo & Recoleta Hotels', val: '~ $75 – $145 / ночь (в песо)', valEn: '~ $75 – $145 / night' },
+          { item: 'Отели 5★ Люкс и винные лоджи Мендосы', itemEn: '5★ Luxury Hotels & Wine Lodges', val: '~ $210 – $480 / ночь', valEn: '~ $210 – $480 / night' },
+          { item: 'Ужин со стейком Asado и вином Мальбек (на 1 чел.)', itemEn: 'Steakhouse & Malbec dinner per person', val: '~ $18 – $45 за визит', valEn: '~ $18 – $45 per meal' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Свободный въезд для граждан РФ по штампу на границе до 90 дней в течение каждого полугодия без сборов и анкет.',
+        visaDetailsEn: 'Free 90-day entry stamp on arrival.',
+        visaPassport: 'Действителен на весь период поездки', visaPassportEn: 'Valid for stay',
+        currencyName: 'Аргентинское песо (ARS, $) — единственная официальная валюта', currencyNameEn: 'Argentine Peso (ARS) — sole legal tender',
+        currencyRate: 'Оплата на кассах ведется в песо (ARS)', currencyRateEn: 'Payments in ARS Peso',
+        payments: [
+          { label: 'Официальная оплата в ресторанах, магазинах и такси: в Аргентинских песо (ARS)', labelEn: 'Official payment in shops & restaurants: Argentine Peso (ARS)', status: 'Основное платежное средство страны', statusEn: 'Sole legal tender', ok: true },
+          { label: 'Какую валюту брать с собой для обмена: наличные Доллары США (строго купюры по $100 нового образца)', labelEn: 'Best currency to bring for exchange: crisp $100 USD bills', status: 'Меняются на песо по самому выгодному курсу', statusEn: 'Best exchange rate to ARS', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (списание идет по туристическому курсу MEP)', labelEn: 'International Visa & Mastercard (processed at tourist MEP rate)', status: 'Принимают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Стейки Asado и винодельни Мендосы', titleEn: 'Asado & Malbec', desc: 'Эталонная мясная гастрономия района Палермо и великие вина у подножия Анд.', descEn: 'World-famous steaks and Andean wine estates.' }
+        ],
+        verdict: 'Южноамериканский Париж в сочетании с первозданной мощью ледника Перито-Морено и водопадов Игуасу.',
+        verdictEn: 'The Paris of South America paired with Patagonian glaciers.'
+      },
+
+      brazil: {
+        id: 'brazil', region: 'latam', name: 'Бразилия', nameEn: 'Brazil', flag: '🇧🇷',
+        photo: wm('Rio_de_Janeiro_seen_from_Corcovado.jpg'),
+        photoCaption: 'Рио-де-Жанейро • Панорама бухты Гуанабара и гора Корковаду',
+        photoCaptionEn: 'Rio de Janeiro • Corcovado & Sugarloaf Mountain',
+        priceLevel: 'Средний / Премиум', priceLevelEn: 'Moderate to Premium',
+        flightStatus: 'Перелет с 1 пересадкой (Дубай / Доха / Стамбул)', flightStatusEn: '1-Stop Connecting Flights',
+        flightDetails: 'Удобные перелеты в Сан-Паулу и Рио-де-Жанейро с одной пересадкой через Дубай, Доху или Стамбул.',
+        flightDetailsEn: 'One-stop flights to São Paulo and Rio de Janeiro via Dubai, Doha or Istanbul.',
+        tagline: 'Энергия Рио-де-Жанейро, мощь водопадов Игуасу и Амазония',
+        taglineEn: 'Vibrant Rio de Janeiro, Iguazu Falls and the Amazon',
+        seasonSummary: 'Сентябрь–Апрель (Теплый солнечный сезон)', seasonSummaryEn: 'September–April',
+        seasonBadge: 'Отличный сезон', seasonBadgeEn: 'Great Season',
+        bestMonths: [1, 2, 3, 9, 10, 11, 12],
+        temps: [{ region: 'Рио-де-Жанейро', regionEn: 'Rio de Janeiro', value: '+28°C • Океан +24°C', valueEn: '+28°C • Ocean +24°C' }],
+        costs: [
+          { item: 'Отели 4★ на первой линии (Ипанема / Копакабана)', itemEn: '4★ Ipanema & Copacabana Hotels', val: '~ $90 – $175 / ночь (в реалах)', valEn: '~ $90 – $175 / night' },
+          { item: 'Отели 5★ Люкс (Леблон / Копакабана Палас)', itemEn: '5★ Luxury Beachfront Hotels', val: '~ $250 – $650+ / ночь', valEn: '~ $250 – $650+ / night' },
+          { item: 'Рестораны и чураскарии (на 1 чел.)', itemEn: 'Churrascaria & dining per person', val: '~ $15 – $45 за визит', valEn: '~ $15 – $45 per meal' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Бесплатный безвизовый въезд для граждан РФ по загранпаспорту до 90 дней без предварительных анкет.',
+        visaDetailsEn: 'Visa-free entry for up to 90 days.',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Бразильский реал (BRL, R$) — единственная валюта расчетов', currencyNameEn: 'Brazilian Real (BRL, R$) — sole legal tender',
+        currencyRate: '1 USD ≈ 5.7 R$ • 1 R$ ≈ 17 ₽', currencyRateEn: '1 USD ≈ 5.7 BRL',
+        payments: [
+          { label: 'Официальная оплата на всей территории страны: строго в Бразильских реалах (BRL, R$)', labelEn: 'Official payment nationwide: strictly in Brazilian Real (BRL)', status: 'Доллары и евро напрямую на кассах не принимаются', statusEn: 'BRL only', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard', labelEn: 'International Visa & Mastercard cards', status: 'Принимают абсолютно везде, даже у торговцев на пляже', statusEn: 'Accepted everywhere, even on beaches', ok: true },
+          { label: 'Наличные Доллары США нового образца (для обмена на реалы в официальных пунктах Casa de Câmbio)', labelEn: 'Cash USD (for exchange to BRL at Casa de Câmbio)', status: 'Обмен по паспорту', statusEn: 'Exchange with passport', ok: true }
+        ],
+        priorities: [
+          { title: 'Панорамы Рио и районы Леблон / Ипанема', titleEn: 'Rio Helicopters & Leblon', desc: 'Выбирайте отели на первой линии Леблона и Ипанемы и совершите облет статуи Христа на вертолете.', descEn: 'Stay in upscale Leblon or Ipanema and take a helicopter tour over Rio.' }
+        ],
+        verdict: 'Чистый витальный драйв, фантастический рельеф Рио и масштаб дикой природы без визовых преград.',
+        verdictEn: 'Pure vital energy, dramatic Rio landscapes and visa-free travel.'
+      },
+
+      peru: {
+        id: 'peru', region: 'latam', name: 'Перу', nameEn: 'Peru', flag: '🇵🇪',
+        photo: wm('Machu_Picchu,_Peru.jpg'),
+        photoCaption: 'Анды • Затерянный город инков Мачу-Пикчу в утренних облаках',
+        photoCaptionEn: 'Andes • Ancient Inca citadel of Machu Picchu',
+        priceLevel: 'Средний / Экспедиционный люкс', priceLevelEn: 'Moderate to Expedition Luxury',
+        flightStatus: 'Перелет со стыковками (через Стамбул / Сан-Паулу)', flightStatusEn: 'Connecting Flights',
+        flightDetails: 'Перелеты в Лиму со стыковками через Стамбул и Сан-Паулу или Боготу без транзитных виз США. Из Лимы до Куско — 1 час 20 минут.',
+        flightDetailsEn: 'Connecting flights to Lima via Istanbul and São Paulo/Bogotá.',
+        tagline: 'Затерянный город инков Мачу-Пикчу, Священная долина и кухня Лимы',
+        taglineEn: 'Machu Picchu citadel, Sacred Valley and Lima gastronomy',
+        seasonSummary: 'Апрель–Ноябрь (Сухой сезон в Андах), Декабрь–Март (Лима)', seasonSummaryEn: 'April–November (Andes)',
+        seasonBadge: 'Доступно круглый год', seasonBadgeEn: 'Year-Round',
+        bestMonths: [4, 5, 6, 7, 8, 9, 10],
+        temps: [{ region: 'Лима / Куско', regionEn: 'Lima / Cusco', value: '+21°C / +19°C днем', valueEn: '+21°C / +19°C' }],
+        costs: [
+          { item: 'Отели 4★ (Мирафлорес в Лиме / Куско)', itemEn: '4★ Lima & Cusco Boutique Hotels', val: '~ $80 – $160 / ночь (в солях)', valEn: '~ $80 – $160 / night' },
+          { item: 'Исторические отели 5★ и лоджи Священной долины', itemEn: '5★ Luxury Sacred Valley & Cusco Hotels', val: '~ $260 – $650+ / ночь', valEn: '~ $260 – $650+ / night' },
+          { item: 'Питание (от севичерий до авторских ресторанов Лимы)', itemEn: 'Dining per person', val: '~ $12 – $45 (дегустационный сет Central/Maido от $180)', valEn: '~ $12 – $45 per meal' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Безвизовый въезд для граждан РФ по загранпаспорту до 90 дней с туристической целью.',
+        visaDetailsEn: 'Visa-free entry for up to 90 days.',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Перуанский соль (PEN, S/) — официальная национальная валюта', currencyNameEn: 'Peruvian Sol (PEN, S/) — official national currency',
+        currencyRate: '1 USD ≈ 3.75 PEN (S/)', currencyRateEn: '1 USD ≈ 3.75 PEN',
+        payments: [
+          { label: 'Официальная оплата в ресторанах, магазинах и такси: в Перуанских солях (PEN, S/)', labelEn: 'Official payment in restaurants, shops & taxis: Peruvian Sol (PEN)', status: 'Основное законное средство платежа', statusEn: 'Primary legal tender', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Доллары США (строго ровные купюры без единого надрыва и штампа)', labelEn: 'Currency to bring for exchange: crisp USD bills without any tears', status: 'Обмен на соли в официальных Casa de Cambio', statusEn: 'Exchange to PEN at Casa de Cambio', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (карты РФ не работают)', labelEn: 'International Visa & Mastercard', status: 'Принимают в отелях, поездах и ресторанах', statusEn: 'Accepted in hotels & trains', ok: true }
+        ],
+        priorities: [
+          { title: 'Поезда к Мачу-Пикчу и гастрономия Лимы', titleEn: 'Machu Picchu & Lima Dining', desc: 'Бронируйте панорамные поезда Belmond в Мачу-Пикчу и лучшие рестораны мира в Лиме заранее.', descEn: 'Book luxury Andean trains and Lima fine dining in advance.' }
+        ],
+        verdict: 'Путешествие-инициация: мистика империи Инков, роскошные поезда в Андах и лучшая авторская кухня мира.',
+        verdictEn: 'Inca mysticism, luxury Andean trains and world-leading cuisine.'
+      },
+
+      uae: {
+        id: 'uae', region: 'mena', name: 'ОАЭ', nameEn: 'UAE (Dubai & Abu Dhabi)', flag: '🇦🇪',
+        photo: wm('Dubai_Marina_Skyline.jpg'),
+        photoCaption: 'Дубай • Панорама Бурдж-Халифа и небоскребов Даунтауна',
+        photoCaptionEn: 'Dubai • Burj Khalifa & Downtown skyline',
+        priceLevel: 'Выше среднего (Премиум и Люкс)', priceLevelEn: 'Above Average (Luxury)',
+        flightStatus: 'Прямые рейсы из большинства городов РФ (5 часов)', flightStatusEn: 'Direct Flights (5 hours)',
+        flightDetails: 'Ежедневные прямые рейсы в Дубай, Абу-Даби и Шарджу из Москвы, Санкт-Петербурга, Казани, Екатеринбурга, Сочи, Новосибирска и других городов.',
+        flightDetailsEn: 'Daily direct flights to Dubai and Abu Dhabi from across Russia (5h).',
+        tagline: 'Футуристический оазис роскоши, сервиса и деловой динамики',
+        taglineEn: 'Futuristic oasis of luxury resorts, dining and yacht marinas',
+        seasonSummary: 'Октябрь–Апрель (Идеальный пляжный климат)', seasonSummaryEn: 'October–April (Ideal season)',
+        seasonBadge: 'Идеально сейчас', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 4, 10, 11, 12],
+        temps: [{ region: 'Дубай / Абу-Даби', regionEn: 'Dubai / Abu Dhabi', value: '+29°C • Море +27°C', valueEn: '+29°C • Sea +27°C' }],
+        costs: [
+          { item: 'Отели 4★ (Дубай Марина / Даунтаун / Абу-Даби)', itemEn: '4★ Marina & Downtown Hotels', val: '~ $120 – $240 / ночь (в дирхамах)', valEn: '~ $120 – $240 / night' },
+          { item: 'Пляжные резорты 5★ (Пальма Джумейра / Саадият)', itemEn: '5★ Beach Resorts (Palm Jumeirah / Saadiyat)', val: '~ $350 – $950+ / ночь', valEn: '~ $350 – $950+ / night' },
+          { item: 'Питание в кафе и ресторанах (на 1 чел.)', itemEn: 'Dining per person', val: '~ $20 – $65 за визит', valEn: '~ $20 – $65 per meal' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Бесплатный штамп ставится по прибытии в аэропорту для граждан РФ (до 90 дней в течение каждых 180 дней). Каждый ребенок должен иметь собственный загранпаспорт.',
+        visaDetailsEn: 'Free 90-day visa stamp upon arrival.',
+        visaPassport: 'От 6 месяцев с даты въезда (отдельный на детей)', visaPassportEn: '6+ months validity',
+        currencyName: 'Дирхам ОАЭ (AED) — единственная официальная валюта расчетов', currencyNameEn: 'UAE Dirham (AED) — sole legal tender',
+        currencyRate: '1 USD = 3.67 AED (курс жестко фиксирован)', currencyRateEn: '1 USD = 3.67 AED (pegged)',
+        payments: [
+          { label: 'Официальная оплата во всех моллах, ресторанах, такси и отелях: строго в Дирхамах ОАЭ (AED)', labelEn: 'Official payment in malls, restaurants & taxis: strictly in UAE Dirham (AED)', status: 'Основное законное средство платежа', statusEn: 'AED only at checkout', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Доллары США (от 2013 года) или Евро', labelEn: 'Currency to bring for exchange: Cash USD or Euro', status: 'Обмен на дирхамы в Al Ansari Exchange в любом молле', statusEn: 'Easy exchange to AED at fixed rate', ok: true },
+          { label: 'Карты иностранных банков Visa/Mastercard и неподсанкционные карты UnionPay (РСХБ, АТБ)', labelEn: 'International Visa/MC & UnionPay cards', status: 'Работают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Безупречный сервис и безопасность 24/7', titleEn: 'Safety & 5-Star Service', desc: 'Топ-5 самых безопасных городов мира с лучшей курортной и шопинг-инфраструктурой.', descEn: 'Top global safety paired with premier beach resorts and malls.' }
+        ],
+        verdict: 'Максимальный комфорт без виз: прямые перелеты, теплое море, мировая гастрономия и шопинг.',
+        verdictEn: 'Maximum comfort with direct flights, warm beaches and premier shopping.'
+      },
+
+      south_africa: {
+        id: 'south_africa', region: 'mena', name: 'ЮАР', nameEn: 'South Africa', flag: '🇿🇦',
+        photo: wm('Cape_Town_and_Table_Mountain.jpg'),
+        photoCaption: 'Кейптаун • Столовая гора, пик Львиная Голова и Атлантический океан',
+        photoCaptionEn: 'Cape Town • Table Mountain & Atlantic coastline',
+        priceLevel: 'Средний на месте / Премиум-сафари', priceLevelEn: 'Moderate Locally / Luxury Safari',
+        flightStatus: 'Перелет с 1 пересадкой (Доха / Дубай / Стамбул)', flightStatusEn: '1-Stop Connecting Flights',
+        flightDetails: 'Ежедневные перелеты в Кейптаун и Йоханнесбург с одной пересадкой через Доху, Дубай, Стамбул или Аддис-Абебу.',
+        flightDetailsEn: 'One-stop flights to Cape Town and Johannesburg via Doha, Dubai or Istanbul.',
+        tagline: 'Океанский Кейптаун, мыс Доброй Надежды, пингвины, киты и сафари',
+        taglineEn: 'Oceanfront Cape Town, Stellenbosch wineries & Big Five safaris',
+        seasonSummary: 'Октябрь–Апрель (Теплое лето в Кейптауне)', seasonSummaryEn: 'October–April (Warm summer)',
+        seasonBadge: 'Высокий сезон', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 10, 11, 12],
+        temps: [{ region: 'Кейптаун / Парк Крюгера', regionEn: 'Cape Town / Kruger', value: '+24°C / +28°C', valueEn: '+24°C / +28°C' }],
+        costs: [
+          { item: 'Бутик-отели 4★ (Кейптаун / Стелленбош)', itemEn: '4★ Cape Town & Winelands Hotels', val: '~ $95 – $185 / ночь (в рэндах)', valEn: '~ $95 – $185 / night' },
+          { item: 'Отели 5★ на океане и приватные сафари-лоджи', itemEn: '5★ Oceanfront Hotels & Safari Lodges', val: '~ $290 – $850+ / ночь', valEn: '~ $290 – $850+ / night' },
+          { item: 'Высокая гастрономия и винодельни (на 1 чел.)', itemEn: 'Fine dining & wine estates per person', val: '~ $15 – $42 за визит', valEn: '~ $15 – $42 per meal' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Бесплатный штамп на границе для граждан РФ до 90 дней. При путешествии с детьми обязательно иметь с собой нотариально заверенный перевод свидетельства о рождении на английский язык.',
+        visaDetailsEn: 'Free 90-day stamp on arrival. Zero jet lag with Europe/Moscow.',
+        visaPassport: 'От 30 дней после выезда (2 чистые страницы)', visaPassportEn: '30+ days validity',
+        currencyName: 'Южноафриканский рэнд (ZAR, R) — единственная валюта расчетов', currencyNameEn: 'South African Rand (ZAR, R) — sole legal tender',
+        currencyRate: '1 USD ≈ 17.8 R • 1 R ≈ 5.5 ₽', currencyRateEn: '1 USD ≈ 17.8 ZAR',
+        payments: [
+          { label: 'Официальная оплата во всех ресторанах, винодельнях, магазинах и отелях: строго в Рэндах (ZAR)', labelEn: 'Official payment nationwide: strictly in South African Rand (ZAR)', status: 'Доллары и евро напрямую на кассах не принимаются', statusEn: 'ZAR only', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (в ЮАР очень развита безналичная оплата)', labelEn: 'International Visa & Mastercard (primary way to pay in SA)', status: 'Принимают абсолютно везде', statusEn: 'Accepted everywhere', ok: true },
+          { label: 'Наличные Доллары США (меняются на рэнды в аэропорту Кейптауна/Йоханнесбурга по паспорту)', labelEn: 'Cash USD (exchange to ZAR at airport or banks)', status: 'Для чаевых и мелких трат', statusEn: 'Exchange at airport', ok: true }
+        ],
+        priorities: [
+          { title: 'Отсутствие джетлага и великие винодельни', titleEn: 'Zero Jet Lag & Grand Wines', desc: 'Часовой пояс совпадает с европейским, а поместья Стелленбоша поражают кухней и винами.', descEn: 'Same time zone as Europe, paired with world-class Stellenbosch wine estates.' }
+        ],
+        verdict: 'Главное открытие для искушенных путешественников: слияние двух океанов, частные сафари-лоджи и великие вина без виз.',
+        verdictEn: 'Dramatic ocean cliffs, private safari lodges and grand wines without visas.'
+      }
+    };
+
+    const WORLD_DIRECTORY = {
+      'франция': { preset: 'schengen_euro', name: 'Франция', nameEn: 'France', flag: '🇫🇷', photo: wm('Tour_Eiffel_Wikimedia_Commons.jpg'), tagline: 'Мировая столица искусства, высокой моды, замков Луары и курортов Лазурного берега', verdict: 'Вечная классика гастрономии Michelin, музеев Парижа, виноделен Бордо и яхтенных марин Французской Ривьеры.' },
+      'париж': { preset: 'schengen_euro', name: 'Париж (Франция)', nameEn: 'Paris (France)', flag: '🇫🇷', photo: wm('Tour_Eiffel_Wikimedia_Commons.jpg'), tagline: 'Гранд-бульвары, Лувр, высокая гастрономия и неповторимая эстетика берегов Сены', verdict: 'Эталонный европейский мегаполис для ценителей искусства, архитектуры, театров и высокой кухни.' },
+      'испания': { preset: 'schengen_euro', name: 'Испания', nameEn: 'Spain', flag: '🇪🇸', photo: wm('Sagrada_Familia_2021.jpg'), tagline: 'Шедевры Гауди в Барселоне, королевский Мадрид, пляжи Майорки и страстная Андалусия', verdict: 'Идеальный баланс архитектурного величия, пляжных курортов Средиземноморья и яркой гастрономической культуры.' },
+      'барселона': { preset: 'schengen_euro', name: 'Барселона (Испания)', nameEn: 'Barcelona (Spain)', flag: '🇪🇸', photo: wm('Sagrada_Familia_2021.jpg'), tagline: 'Архитектура Антонио Гауди, Готический квартал, морской променад и каталонская кухня', verdict: 'Один из самых красивых приморских городов Европы, сочетающий пляжный отдых и великую архитектуру.' },
+      'германия': { preset: 'schengen_euro', name: 'Германия', nameEn: 'Germany', flag: '🇩🇪', photo: wm('Castle_Neuschwanstein.jpg'), tagline: 'Альпийские замки Баварии, динамичный Берлин, долины Рейна и безупречная инфраструктура', verdict: 'Комфортная логистика, богатейшие музейные коллекции Европы и живописные маршруты по замкам Баварии.' },
+      'греция': { preset: 'schengen_euro', name: 'Греция', nameEn: 'Greece', flag: '🇬🇷', photo: wm('Santorini_Oia_sunset.jpg'), tagline: 'Белоснежные террасы Санторини, бирюзовые бухты Крита, яхтинг по островам и античный Акрополь', verdict: 'Лучший выбор в Средиземноморье для островного яхтинга, пляжных бутик-отелей и погружения в колыбель античности.' },
+      'австрия': { preset: 'schengen_euro', name: 'Австрия', nameEn: 'Austria', flag: '🇦🇹', photo: wm('Wien_-_Schloss_Schönbrunn.JPG'), tagline: 'Имперская Вена, Венская опера, музыкальный Зальцбург и эталонные горнолыжные курорты Альп', verdict: 'Безупречная аристократическая эстетика, великая музыкальная культура и лучшие альпийские курорты Европы.' },
+      'португалия': { preset: 'schengen_euro', name: 'Португалия', nameEn: 'Portugal', flag: '🇵🇹', photo: wm('Torre_de_Belém_April_2009-4a.jpg'), tagline: 'Океанский бриз Лиссабона, дворцы Синтры, винодельни долины Дору и вечнозеленый остров Мадейра', verdict: 'Удивительная атмосфера старой Европы на берегу Атлантики с мягким климатом и великолепной морской кухней.' },
+      'нидерланды': { preset: 'schengen_euro', name: 'Нидерланды', nameEn: 'Netherlands', flag: '🇳🇱', photo: wm('Amsterdam_Canals_-_July_2006.jpg'), tagline: 'Живописные каналы Амстердама, музей Ван Гога, поля тюльпанов Кёкенхоф и современная архитектура', verdict: 'Уютная, камерная Европа с выдающимися художественными музеями и неповторимой атмосферой водных каналов.' },
+      'швейцария': { preset: 'schengen_chf', name: 'Швейцария', nameEn: 'Switzerland', flag: '🇨🇭', photo: wm('Matterhorn_from_Domhütte_-_2.jpg'), tagline: 'Альпийские пики Церматта и Санкт-Морица, зеркальные озера Женевы и Люцерна и панорамные поезда', verdict: 'Абсолютный мировой эталон приватности, природного совершенства Альп и пятизвездочного гостиничного сервиса.' },
+      'кипр': { preset: 'cyprus_euro', name: 'Кипр', nameEn: 'Cyprus', flag: '🇨🇾', photo: wm('Petra_tou_Romiou_Cyprus.jpg'), tagline: 'Солнечный остров Средиземноморья: бирюзовые бухты Айя-Напы, марина Лимассола и горный Троодос', verdict: 'Более 300 солнечных дней в году, теплое море до глубокой осени и привычная европейская инфраструктура с расчетами в Евро.' },
+      'черногория': { preset: 'montenegro_euro', name: 'Черногория', nameEn: 'Montenegro', flag: '🇲🇪', photo: wm('Sveti_Stefan_Montenegro.jpg'), tagline: 'Фьорды Бока-Которского залива, яхтенная марина Porto Montenegro, остров Свети-Стефан и каньоны', verdict: 'Потрясающая адриатическая природа, роскошные яхтенные марины и официальные расчеты в Евро.' },
+      'египет': {
+        preset: 'custom_verified', name: 'Египет', nameEn: 'Egypt', flag: '🇪🇬', photo: wm('All_Gizah_Pyramids.jpg'),
+        currency: 'Египетский фунт (EGP, LE) — официальная национальная валюта', rate: '1 USD ≈ 49 EGP',
+        visaStatus: 'Виза по прилете в аэропорту ($25 на 30 дней) / Синайский штамп',
+        visaDetails: 'Виза оформляется прямо в аэропорту по прилете перед паспортным контролем (вклеивается марка за $25 наличными на 30 дней) либо заранее онлайн. При прилете в Шарм-эль-Шейх можно бесплатно поставить «Синайский штамп» на 15 дней (для отдыха только на Синае).',
+        payNote: 'Официальная валюта расчетов в магазинах и кафе — Египетский фунт (EGP). В туристических зонах и отелях охотно принимают наличные Доллары США и Евро.',
+        tagline: 'Коралловые рифы Красного моря, курорты Эль-Гуны и Шарм-эль-Шейха и великие пирамиды Гизы',
+        verdict: 'Кратчайший прямой перелет к теплому Красному морю с богатейшим подводным миром и памятниками древнейшей цивилизации.'
+      },
+      'марокко': {
+        preset: 'custom_verified', name: 'Марокко', nameEn: 'Morocco', flag: '🇲🇦', photo: wm('Chefchaouen_Morocco.jpg'),
+        currency: 'Марокканский дирхам (MAD) — единственная валюта расчетов', rate: '1 USD ≈ 9.9 MAD • 1 EUR ≈ 10.6 MAD',
+        visaStatus: 'Без визы (до 90 дней)',
+        visaDetails: 'Безвизовый въезд для граждан РФ по загранпаспорту на срок до 90 дней. Бесплатный штамп ставится по прилете в аэропорту (прямые рейсы Royal Air Maroc из Москвы в Касабланку).',
+        payNote: 'Расчеты внутри страны ведутся строго в Марокканских дирхамах (MAD). Наличные Евро и Доллары США легко обмениваются на дирхамы в аэропорту и банках. Вывоз дирхамов за пределы страны запрещен.',
+        tagline: 'Дизайнерские риады Марракеша, сад Мажорель, синий город Шефшауэн и золотые дюны Сахары',
+        verdict: 'Восточная сказка с французским колоритом, прямым перелетом в Касабланку и полным безвизовым режимом.'
+      },
+      'катар': {
+        preset: 'custom_verified', name: 'Катар (Доха)', nameEn: 'Qatar (Doha)', flag: '🇶🇦', photo: wm('Doha_Skyline.jpg'),
+        currency: 'Катарский риал (QAR) — единственная валюта расчетов', rate: '1 USD = 3.64 QAR (курс фиксирован)',
+        visaStatus: 'Без визы (до 90 дней)',
+        visaDetails: 'Бесплатный безвизовый штамп по прилете в аэропорту Дохи для граждан РФ. Обязательно наличие брони отеля, обратного билета и медицинской страховки.',
+        payNote: 'Оплата во всех торговых центрах, музеях, ресторанах и такси ведется строго в Катарских риалах (QAR) или картами иностранных банков Visa/Mastercard. Наличные доллары США легко меняются на риалы в обменных пунктах.',
+        tagline: 'Футуристическая Доха, остров The Pearl, музей исламского искусства и приватные пляжные резорты',
+        verdict: 'Прямой перелет, безвизовый въезд, высочайшая безопасность и роскошные отели Персидского залива.'
+      },
+      'сейшелы': {
+        preset: 'custom_verified', name: 'Сейшелы', nameEn: 'Seychelles', flag: '🇸🇨', photo: wm('Anse_Source_d\'Argent_2-La_Digue.jpg'),
+        currency: 'Сейшельская рупия (SCR) — официальная национальная валюта', rate: '1 USD ≈ 14.3 SCR • 1 EUR ≈ 15.2 SCR',
+        visaStatus: 'Без визы (до 30 дней, с разрешением Seychelles TA)',
+        visaDetails: 'Виза не требуется (до 30 дней). За 72 часа до вылета обязательно оформить онлайн электронное разрешение на въезд (Seychelles Travel Authorization, сбор ~10 €). Прямые рейсы Аэрофлота на о. Маэ.',
+        payNote: 'В магазинах, кафе и на рынках расчеты ведутся в Сейшельских рупиях (SCR). Отели, аренда яхт и крупные экскурсии официально принимают к оплате Евро (EUR) и Доллары США (USD).',
+        tagline: 'Гранитные валуны пляжа Анс-Сорс-д’Аржан, заповедные острова Маэ, Праслин и Ла-Диг',
+        verdict: 'Заповедный тропический архипелаг с прямым перелетом и первозданной природой Индийского океана.'
+      },
+      'маврикий': {
+        preset: 'custom_verified', name: 'Маврикий', nameEn: 'Mauritius', flag: '🇲🇺', photo: wm('Le_Morne_Brabant_Mauritius.jpg'),
+        currency: 'Маврикийская рупия (MUR) — единственная валюта расчетов', rate: '1 USD ≈ 46 MUR • 1 EUR ≈ 49.5 MUR',
+        visaStatus: 'Без визы (до 60 дней)',
+        visaDetails: 'Бесплатный штамп по прилете в аэропорту до 60 дней. До вылета заполняется электронная форма Mauritius All-in-One Travel Digital Form.',
+        payNote: 'Оплата в магазинах, ресторанах и такси производится строго в Маврикийских рупиях (MUR) или картами иностранных банков. Наличные Доллары США и Евро обмениваются на рупии в аэропорту и банках.',
+        tagline: 'Гора Ле-Морн, «подводный водопад», поля цветных песков Шамарель и элегантные гольф-резорты',
+        verdict: 'Остров высокой курортной культуры, объединяющий пляжный люкс, океанские лагуны и активные маршруты.'
+      },
+      'шри-ланка': {
+        preset: 'custom_verified', name: 'Шри-Ланка', nameEn: 'Sri Lanka', flag: '🇱🇰', photo: wm('Sigiriya_rock.jpg'),
+        currency: 'Ланкийская рупия (LKR) — единственная валюта расчетов', rate: '1 USD ≈ 293 LKR • 100 LKR ≈ 33 ₽',
+        visaStatus: 'Виза по прилете / ETA (30 дней, бесплатно для РФ)',
+        visaDetails: 'Туристическая виза на 30 дней ставится по прилете в аэропорту Коломбо или Матталы (для граждан РФ визовый сбор отменен — штамп ставится бесплатно). Прямые рейсы из Москвы.',
+        payNote: 'Расчеты внутри страны ведутся строго в Ланкийских рупиях (LKR). Берите с собой наличные Доллары США (купюры по $100 от 2013 года) и меняйте их на рупии сразу в аэропорту Коломбо или в ювелирных лавках.',
+        tagline: 'Скала Сигирия, изумрудные чайные плантации Нувара-Элии, девятиарочный мост и пляжи океана',
+        verdict: 'Прямые рейсы, невероятная концентрация памятников ЮНЕСКО, сафари со слонами и теплый океан круглый год.'
+      },
+      'индия': {
+        preset: 'custom_verified', name: 'Индия (Гоа и Раджастан)', nameEn: 'India', flag: '🇮🇳', photo: wm('Taj_Mahal_(Edited).jpeg'),
+        currency: 'Индийская рупия (INR, ₹) — единственная валюта расчетов', rate: '1 USD ≈ 84 INR • 1 INR ≈ 1.15 ₽',
+        visaStatus: 'Электронная виза (e-Visa онлайн до вылета)',
+        visaDetails: 'Визы по прилете нет! Обязательно заранее (минимум за 4–7 дней до вылета) оформить электронную туристическую визу (e-Tourist Visa) на официальном портале на 30 дней, 1 год или 5 лет.',
+        payNote: 'Оплата на всей территории страны ведется строго в Индийских рупиях (INR, ₹). Наличные Доллары США нового образца легко обмениваются на рупии в обменных пунктах. Вывоз рупий из Индии запрещен.',
+        tagline: 'Мраморный Тадж-Махал, дворцы махараджей в Удайпуре и Джайпуре, гималайские ретриты и пляжи Гоа',
+        verdict: 'Калейдоскоп древней культуры, дворцовых отелей Раджастана и аюрведических курортов с прямым перелетом.'
+      },
+      'сингапур': {
+        preset: 'custom_verified', name: 'Сингапур', nameEn: 'Singapore', flag: '🇸🇬', photo: wm('Marina_Bay_Sands_in_the_evening_-_20101120.jpg'),
+        currency: 'Сингапурский доллар (SGD, S$) — единственная валюта расчетов', rate: '1 USD ≈ 1.34 SGD',
+        visaStatus: 'Электронная виза / Безвизовый транзит до 96 часов',
+        visaDetails: 'Для основной поездки заранее оформляется электронная виза через авторизованные визовые центры. При перелете через Сингапур в третью страну (например, на Бали или в Таиланд) гражданам РФ разрешен безвизовый транзит до 96 часов (4 суток) по авиабилетам! Обязательно заполнение электронной карты SG Arrival Card за 3 дня до прилета.',
+        payNote: 'Оплата везде ведется строго в Сингапурских долларах (SGD) или картами иностранных банков Visa/Mastercard. Наличные доллары США (USD) к оплате на кассах не принимаются — их нужно поменять в обменнике.',
+        tagline: 'Сады у Залива, отель Marina Bay Sands, остров Сентоза и гастрономия будущего',
+        verdict: 'Город-государство будущего с безупречной безопасностью, тропическими садами и лучшим аэропортом планеты.'
+      },
+      'куба': {
+        preset: 'custom_verified', name: 'Куба', nameEn: 'Cuba', flag: '🇨🇺', photo: wm('Havana_Cuba_Capitolio.jpg'),
+        currency: 'Кубинское песо (CUP) — нац. валюта (на курортах принимают карты и EUR/USD)', rate: 'На курортах выгодны наличные EUR и USD',
+        visaStatus: 'Без визы (до 90 дней)',
+        visaDetails: 'Безвизовый въезд для граждан РФ до 90 дней. За 48 часов до вылета заполняется бесплатная электронная анкета D’Viajeros (выдается QR-код). Прямые рейсы в Варадеро, Гавану и на Кайо-Коко.',
+        payNote: 'Официальная валюта — Кубинское песо (CUP). Однако в государственных магазинах MLC и отелях Варадеро/Кайо-Коко принимают банковские карты (включая карты «Мир» в ряде терминалов курортов), а для чаевых, такси и частных ресторанов (паладаров) лучше всего брать наличные Евро и Доллары США мелкого номинала.',
+        tagline: 'Колониальная Гавана, ретро-кабриолеты, белоснежные пляжи Варадеро и остров Кайо-Коко',
+        verdict: 'Прямой перелет через океан, 90 дней без виз и неповторимый карибский колорит.'
+      },
+      'узбекистан': { preset: 'cis', name: 'Узбекистан', nameEn: 'Uzbekistan', flag: '🇺🇿', currency: 'Узбекский сум (UZS) — единственная валюта расчетов', rate: '1 USD ≈ 12 800 UZS • 1 000 UZS ≈ 7.7 ₽', photo: wm('Registan_square_Samarkand.jpg'), tagline: 'Бирюзовые купола Самарканда и Бухары, скоростные поезда Афросиаб и великая восточная кухня', verdict: 'Шедевры Великого шелкового пути, полное отсутствие языкового барьера, прямые рейсы из всех регионов РФ и безвизовый въезд по загранпаспорту.' },
+      'грузия': { preset: 'cis', name: 'Грузия', nameEn: 'Georgia', flag: '🇬🇪', currency: 'Грузинский лари (GEL, ₾) — единственная валюта расчетов', rate: '1 USD ≈ 2.7 GEL • 1 ₾ ≈ 36 ₽', photo: wm('Tbilisi_Old_Town.jpg'), tagline: 'Старый Тбилиси, винодельни Кахетии, вершины Казбека и черноморский Батуми', verdict: 'Прямые рейсы из городов РФ, безвизовый въезд по загранпаспорту до 1 года, легендарное гостеприимство и авторское виноделие.' },
+      'армения': { preset: 'cis_id', name: 'Армения', nameEn: 'Armenia', flag: '🇦🇲', currency: 'Армянский драм (AMD) — единственная валюта расчетов', rate: '1 USD ≈ 388 AMD • 100 AMD ≈ 25 ₽', photo: wm('Khor_Virap_and_Mount_Ararat.jpg'), tagline: 'Розовый туф Еревана, озеро Севан, древние монастыри в каньонах и вид на Арарат', verdict: 'Въезд даже по внутреннему паспорту РФ (при прямом перелете), десятки рейсов ежедневно и богатейшая гастрономическая культура.' },
+      'казахстан': { preset: 'cis_id', name: 'Казахстан', nameEn: 'Kazakhstan', flag: '🇰🇿', currency: 'Казахстанский тенге (KZT, ₸) — единственная валюта расчетов', rate: '1 USD ≈ 490 ₸ • 1 ₽ ≈ 5 ₸', photo: wm('Charyn_Canyon_Kazakhstan.jpg'), tagline: 'Горные пики Алматы, курорт Шымбулак, Чарынский каньон, озера Кольсай и футуристическая Астана', verdict: 'Въезд по внутреннему или загранпаспорту РФ до 90 дней, прямые рейсы и потрясающая горная природа Заилийского Алатау.' },
+      'азербайджан': { preset: 'cis', name: 'Азербайджан (Баку)', nameEn: 'Azerbaijan (Baku)', flag: '🇦🇿', currency: 'Азербайджанский манат (AZN, ₼) — единственная валюта расчетов', rate: '1 USD = 1.7 AZN • 1 ₼ ≈ 57 ₽', photo: wm('Flame_Towers_Baku.jpg'), tagline: 'Ичери-Шехер в Баку, Пламенные башни, Центр Гейдара Алиева и горный курорт Шахдаг', verdict: 'Удивительный сплав восточной старины и ультрасовременной архитектуры на берегу Каспия с прямыми рейсами и без виз (до 90 дней по загранпаспорту).' },
+      'беларусь': { preset: 'belarus', name: 'Беларусь', nameEn: 'Belarus', flag: '🇧🇾', photo: wm('Mir_Castle_Belarus.jpg'), tagline: 'Проспекты Минска, средневековые замки Мир и Несвиж (ЮНЕСКО) и заповедная Беловежская пуща', verdict: 'Максимальный комфорт: въезд по внутреннему паспорту РФ, прямые поезда и самолеты, расчеты в белорусских рублях (BYN) и полная работа российских карт «Мир».' }
+    };
+
+    const MONTH_NAMES = ['Я', 'Ф', 'М', 'А', 'М', 'И', 'И', 'А', 'С', 'О', 'Н', 'Д'];
+    const MONTH_NAMES_EN = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    let currentCountry = null;
+    let currentCityKey = null;
+    let currentRegionFilter = 'all';
+    let favorites = ['russia', 'vietnam', 'china'];
+
+    function applyLanguageUI() {
+      const t = UI_TEXT[currentLang];
+      document.getElementById('lang-btn').textContent = t.langCode;
+      document.getElementById('gate-lang-btn').textContent = t.langCode;
+      document.getElementById('ui-gate-title').innerHTML = t.gateTitle;
+      document.getElementById('ui-gate-desc').innerHTML = t.gateDesc;
+      document.getElementById('invite-input').placeholder = t.gatePlaceholder;
+      document.getElementById('ui-gate-btn').textContent = t.gateBtn;
+      document.getElementById('ui-gate-copy').textContent = t.gateCopy;
+      document.getElementById('ui-gate-owner').textContent = t.gateOwner;
+      document.getElementById('ui-back-top').textContent = t.backTop;
+      document.getElementById('ui-hero-title').innerHTML = t.heroTitle;
+      document.getElementById('ui-hero-desc').textContent = t.heroDesc;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('ui-back-photo').textContent = t.backPhoto;
+      document.getElementById('ui-choose-city').textContent = t.chooseCity;
+      document.getElementById('ui-dossier-btn-title').textContent = t.dossierBtnTitle;
+      document.getElementById('ui-dossier-btn-sub').textContent = t.dossierBtnSub;
+      document.getElementById('ui-summary-heading').textContent = t.summaryHeading;
+      document.getElementById('ui-budget-label').textContent = t.budgetLabel;
+      document.getElementById('ui-flight-title').textContent = t.flightTitle;
+      document.getElementById('ui-climate-title').textContent = t.climateTitle;
+      document.getElementById('ui-comfort-map').textContent = t.comfortMap;
+      document.getElementById('ui-best-months').textContent = t.bestMonths;
+      document.getElementById('ui-costs-title').textContent = t.costsTitle;
+      document.getElementById('ui-costs-disclaimer').textContent = t.costsDisclaimer;
+      document.getElementById('ui-finance-title').textContent = t.financeTitle;
+      document.getElementById('ui-visa-title').textContent = t.visaTitle;
+      document.getElementById('ui-passport-req').textContent = t.passportReq;
+      document.getElementById('ui-priorities-title').textContent = t.prioritiesTitle;
+      document.getElementById('ui-priorities-sub').textContent = t.prioritiesSub;
+      document.getElementById('ui-verdict-label').textContent = t.verdictLabel;
+      document.getElementById('ui-back-bottom').textContent = t.backBottom;
+      document.getElementById('ui-shortlist-title').textContent = t.shortlistTitle;
+      document.getElementById('ui-footer-owner').textContent = t.footerOwner;
+      document.getElementById('ui-footer-count').textContent = t.footerCount;
+
+      renderRegionTabs();
+      renderCatalogGrid(currentRegionFilter);
+      if (currentCountry) selectCountry(currentCountry.id, currentCityKey);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ru' ? 'en' : 'ru';
+      applyLanguageUI();
+      showToast(currentLang === 'en' ? 'Language: ENG' : 'Язык: RUS');
+    }
+
+    function renderRegionTabs() {
+      const bar = document.getElementById('region-tabs-bar');
+      const tabs = UI_TEXT[currentLang].tabs;
+      bar.innerHTML = tabs.map(tb => {
+        const active = tb.key === currentRegionFilter;
+        return `<button type="button" onclick="filterRegion('${tb.key}')" class="pill-btn ${active ? 'btn-gold' : 'glass'}" style="white-space:nowrap;">${tb.label}</button>`;
+      }).join('');
+    }
+
+    function filterRegion(region) {
+      currentRegionFilter = region;
+      renderRegionTabs();
+      renderCatalogGrid(region);
+    }
+
+    function renderCatalogGrid(region) {
+      const grid = document.getElementById('country-catalog-grid');
+      const list = Object.values(COUNTRIES).filter(c => !c.isCustom && (region === 'all' || c.region === region));
+
+      grid.innerHTML = list.map(c => {
+        const displayName = tr(c, 'name');
+        const visaText = tr(c, 'visaStatus');
+        const shortBadge = c.id === 'russia'
+          ? (currentLang === 'en' ? 'Cities' : 'Города РФ')
+          : (visaText.includes('Без визы') || visaText.includes('Visa-Free') ? (currentLang === 'en' ? 'Visa-Free' : 'Без визы') : visaText.split(' ')[0]);
+
+        return `
+          <button type="button" onclick="selectCountry('${c.id}')" class="country-card">
+            <img src="${c.photo || FALLBACK_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" alt="${displayName}">
+            <div class="country-card-overlay"></div>
+            <div class="card-top">
+              <span style="font-size:1.3rem;">${c.flag}</span>
+              <span class="visa-mini-pill">${shortBadge}</span>
+            </div>
+            <div class="card-bottom">
+              <div style="font-weight:700; font-size:0.98rem; color:var(--white);">${displayName}</div>
+              <div style="font-size:0.74rem; color:var(--gold); margin-top:2px;">${tr(c, 'seasonBadge')}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setupSearch() {
+      const input = document.getElementById('search-input');
+      const dropdown = document.getElementById('search-dropdown');
+      const clearBtn = document.getElementById('clear-search');
+
+      input.addEventListener('input', (e) => {
+        const rawVal = e.target.value.trim();
+        const val = rawVal.toLowerCase();
+        clearBtn.classList.toggle('hidden', val.length === 0);
+        if (val.length === 0) {
+          dropdown.classList.add('hidden');
+          return;
+        }
+
+        const matches = [];
+        Object.values(COUNTRIES).forEach(c => {
+          if (c.name.toLowerCase().includes(val) || (c.nameEn && c.nameEn.toLowerCase().includes(val))) {
+            matches.push({ type: 'country', country: c });
+          }
+          if (c.cities) {
+            Object.entries(c.cities).forEach(([cityKey, cityObj]) => {
+              if (cityObj.name.toLowerCase().includes(val) || (cityObj.nameEn && cityObj.nameEn.toLowerCase().includes(val))) {
+                matches.push({ type: 'city', country: c, cityKey, city: cityObj });
+              }
+            });
+          }
+        });
+
+        Object.entries(WORLD_DIRECTORY).forEach(([key, wObj]) => {
+          if (key.includes(val) || wObj.name.toLowerCase().includes(val) || (wObj.nameEn && wObj.nameEn.toLowerCase().includes(val))) {
+            matches.push({ type: 'world', key, worldObj: wObj });
+          }
+        });
+
+        renderDropdown(matches, rawVal);
+      });
+    }
+
+    function renderDropdown(list, rawQuery) {
+      const dropdown = document.getElementById('search-dropdown');
+      let html = list.map(item => {
+        if (item.type === 'city') {
+          return `
+            <button type="button" onclick="selectCountry('${item.country.id}', '${item.cityKey}')" style="width:100%; padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; color:var(--gold);">${item.country.flag} ${tr(item.city, 'name')}</div>
+                <div style="font-size:0.78rem; color:var(--platinum);">${tr(item.city, 'season')}</div>
+              </div>
+              <span style="color:var(--gold);">→</span>
+            </button>
+          `;
+        } else if (item.type === 'world') {
+          return `
+            <button type="button" onclick="generateDynamicCountry('${item.worldObj.name}')" style="width:100%; padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; color:var(--white);">${item.worldObj.flag} ${currentLang === 'en' ? item.worldObj.nameEn : item.worldObj.name}</div>
+                <div style="font-size:0.78rem; color:var(--gold);">${item.worldObj.tagline.slice(0, 58)}...</div>
+              </div>
+              <span style="color:var(--gold);">→</span>
+            </button>
+          `;
+        } else {
+          const c = item.country;
+          return `
+            <button type="button" onclick="selectCountry('${c.id}')" style="width:100%; padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-weight:700; color:var(--white);">${c.flag} ${tr(c, 'name')}</div>
+                <div style="font-size:0.78rem; color:var(--platinum);">${tr(c, 'visaStatus')}</div>
+              </div>
+              <span style="color:var(--gold);">→</span>
+            </button>
+          `;
+        }
+      }).join('');
+
+      if (rawQuery && rawQuery.length >= 2) {
+        const safeName = rawQuery.replace(/['"<>]/g, '');
+        html += `
+          <button type="button" onclick="generateDynamicCountry('${safeName}')" style="width:100%; padding:14px; text-align:left; color:var(--gold); font-weight:700; background:rgba(212,175,55,0.12);">
+            ✦ Открыть полное досье направления: «${safeName}» →
+          </button>
+        `;
+      }
+      dropdown.innerHTML = html;
+      dropdown.classList.remove('hidden');
+    }
+
+    function generateDynamicCountry(countryTitle) {
+      const cleanQuery = countryTitle.trim();
+      const lower = cleanQuery.toLowerCase();
+      const formattedName = cleanQuery.charAt(0).toUpperCase() + cleanQuery.slice(1);
+      const dynamicId = 'world_' + lower.replace(/\s+/g, '_');
+
+      let wEntry = WORLD_DIRECTORY[lower];
+      if (!wEntry) {
+        for (const [k, v] of Object.entries(WORLD_DIRECTORY)) {
+          if (lower.includes(k) || k.includes(lower)) { wEntry = v; break; }
+        }
+      }
+
+      const euroKeywords = ['европ', 'вена', 'милан', 'рим', 'венеци', 'ницц', 'канн', 'монако', 'мюнхен', 'берлин', 'прага', 'чехи', 'венгри', 'будапешт', 'польш', 'финлянд', 'швеци', 'норвег', 'дани', 'бельги', 'люксембург', 'мальта', 'хорвати', 'словени', 'словаки', 'эстони', 'латви', 'литв', 'афин', 'крит', 'родос', 'мадрид', 'майорк'];
+      const isEuroMatch = euroKeywords.some(kw => lower.includes(kw));
+
+      const preset = wEntry ? wEntry.preset : (isEuroMatch ? 'schengen_euro' : 'international_full');
+      const dispName = wEntry ? wEntry.name : formattedName;
+      const dispNameEn = wEntry ? wEntry.nameEn : formattedName;
+      const flag = wEntry ? wEntry.flag : (isEuroMatch ? '🇪🇺' : '🌍');
+      const photoUrl = (wEntry && wEntry.photo) ? wEntry.photo : FALLBACK_SVG;
+
+      let profile = {};
+
+      if (preset === 'schengen_euro' || preset === 'schengen_chf' || preset === 'cyprus_euro' || preset === 'montenegro_euro') {
+        const isChf = preset === 'schengen_chf';
+        const isMontenegro = preset === 'montenegro_euro';
+        const isCyprus = preset === 'cyprus_euro';
+
+        profile = {
+          priceLevel: 'Выше среднего (Европейский Премиум)', priceLevelEn: 'Above Average (European Premium)',
+          flightStatus: 'Перелет с 1 удобной пересадкой (Стамбул / Ереван / Белград / Дубай)', flightStatusEn: '1-Stop Connecting Flights',
+          flightDetails: `Ежедневные комфортные рейсы в направление «${dispName}» с одной короткой пересадкой через Стамбул, Ереван, Белград, Баку или Дубай.`,
+          flightDetailsEn: `Daily one-stop flights to ${dispNameEn} via Istanbul, Yerevan, Belgrade, Baku or Dubai.`,
+          seasonSummary: 'Апрель–Июнь и Сентябрь–Октябрь (Бархатный сезон), Декабрь–Январь (Рождественский сезон)',
+          seasonSummaryEn: 'April–June & September–October (Velvet season), December–January (Festive season)',
+          seasonBadge: 'Европейская классика', seasonBadgeEn: 'European Classic',
+          bestMonths: [4, 5, 6, 9, 10, 12],
+          temps: [
+            { region: 'Весна и Бархатная осень', regionEn: 'Spring & Velvet Autumn', value: '+18°C...+24°C • Идеально для прогулок', valueEn: '+18°C...+24°C • Ideal comfort' },
+            { region: 'Летний высокий сезон', regionEn: 'Peak Summer', value: '+26°C...+30°C • Курортный сезон', valueEn: '+26°C...+30°C • Sunny summer' }
+          ],
+          costs: [
+            { item: 'Отели 4★ (Исторический центр / Курорты)', itemEn: '4★ Boutique & City Hotels', val: '~ 140 – 260 € / ночь', valEn: '~ 140 – 260 € / night' },
+            { item: 'Гранд-отели 5★ и Люкс-резорты', itemEn: '5★ Grand Hotels & Resorts', val: '~ 350 – 850+ € / ночь', valEn: '~ 350 – 850+ € / night' },
+            { item: 'Питание в кафе и ресторанах (на 1 чел.)', itemEn: 'Bistro & restaurant dining per person', val: '~ 22 – 65 € за визит', valEn: '~ 22 – 65 € per meal' }
+          ],
+          visaStatus: isMontenegro ? 'Без визы до 30 дней' : (isCyprus ? 'Национальная виза Кипра (в консульстве) или мульти-Шенген' : 'Шенгенская виза'),
+          visaStatusEn: isMontenegro ? 'Visa-Free (30 days)' : 'Schengen / National Visa Required',
+          visaDetails: isMontenegro
+            ? 'Безвизовый въезд для граждан РФ до 30 дней по загранпаспорту. Обязательна туристическая регистрация и уплата курортного сбора (1 € в день) в первые 24 часа.'
+            : (isCyprus
+              ? 'Оформляется национальная виза Республики Кипр в консульстве (упрощенный режим онлайн про-виз приостановлен), либо возможен въезд по уже открытой многократной шенгенской визе.'
+              : 'Требуется действующая шенгенская виза (оформляется через официальный визовый центр по предварительной записи за 15–35 дней).'),
+          visaDetailsEn: isMontenegro ? 'Visa-free entry for up to 30 days.' : 'Valid Schengen or national visa required.',
+          visaPassport: 'От 3 месяцев после окончания поездки', visaPassportEn: '3+ months beyond departure',
+          currencyName: isChf ? 'Швейцарский франк (CHF) — единственная официальная валюта' : 'Евро (EUR, €) — единственная официальная валюта',
+          currencyNameEn: isChf ? 'Swiss Franc (CHF) — sole legal tender' : 'Euro (EUR, €) — sole legal tender',
+          currencyRate: isChf ? '1 CHF ≈ 1.13 USD • 1 CHF ≈ 110 ₽' : '1 EUR ≈ 1.08 USD • 1 € ≈ 105 ₽',
+          currencyRateEn: '1 EUR ≈ 1.08 USD',
+          payments: [
+            { label: isChf ? 'Официальная валюта расчетов на кассах: строго Швейцарский франк (CHF)' : 'Официальная валюта расчетов на кассах: строго Евро (EUR, €)', labelEn: isChf ? 'Official payment: Swiss Franc (CHF)' : 'Official payment: strictly Euro (EUR, €)', status: 'Берите с собой наличные Евро', statusEn: 'Accepted everywhere', ok: true },
+            { label: 'Карты иностранных банков Visa и Mastercard', labelEn: 'International Visa & Mastercard', status: 'Работают повсеместно + Apple Pay', statusEn: 'Accepted everywhere', ok: true },
+            { label: 'Карты российских банков «Мир»', labelEn: 'Russian domestic Mir cards', status: 'Не работают', statusEn: 'Not accepted', ok: false }
+          ],
+          priorities: [
+            { title: 'Высокая культура гастрономии и музеев', titleEn: 'Gastronomy & Heritage', desc: 'Рекомендуется заранее онлайн бронировать столики в знаковых ресторанах и билеты в главные музеи.', descEn: 'Book popular museums and Michelin restaurants online in advance.' },
+            { title: 'Расчеты в Евро и Tax Free', titleEn: 'Euro Payments & Tax Free', desc: 'При покупках в бутиках от установленной суммы оформляйте чеки Tax Free для возврата НДС в аэропорту вылета.', descEn: 'Request Tax Free forms when shopping.' }
+          ]
+        };
+      } else if (preset === 'cis' || preset === 'cis_id' || preset === 'belarus') {
+        const isInternalId = preset === 'cis_id' || preset === 'belarus';
+        const isBelarus = preset === 'belarus';
+        profile = {
+          priceLevel: 'Средний / Комфортный', priceLevelEn: 'Moderate / Comfort',
+          flightStatus: 'Ежедневные прямые рейсы из городов РФ', flightStatusEn: 'Daily Direct Flights',
+          flightDetails: `Широкая сетка прямых ежедневных рейсов в направление «${dispName}» из Москвы, Санкт-Петербурга, Сочи, Екатеринбурга, Новосибирска и других городов РФ (2–4 часа в полете).`,
+          flightDetailsEn: `Multiple daily direct flights to ${dispNameEn} from Moscow, St. Petersburg and regional cities.`,
+          seasonSummary: 'Апрель–Июнь и Сентябрь–Ноябрь (Идеальный бархатный сезон), Круглый год (Гастрономия)',
+          seasonSummaryEn: 'April–June & September–November (Ideal season)',
+          seasonBadge: 'Без визы и прямой рейс', seasonBadgeEn: 'Visa-Free & Direct Flight',
+          bestMonths: [4, 5, 6, 9, 10, 11],
+          temps: [
+            { region: 'Весна и Золотая осень', regionEn: 'Spring & Autumn', value: '+20°C...+26°C • Солнечно и тепло', valueEn: '+20°C...+26°C • Sunny' },
+            { region: 'Летний сезон', regionEn: 'Summer', value: '+28°C...+33°C • Яркое солнце', valueEn: '+28°C...+33°C' }
+          ],
+          costs: [
+            { item: 'Отели 4★ в центре и бутик-отели', itemEn: '4★ Central & Boutique Hotels', val: '~ $65 – $130 / ночь (6 300 – 12 700 ₽)', valEn: '~ $65 – $130 / night' },
+            { item: 'Отели 5★ и Премиум-курорты', itemEn: '5★ Luxury Hotels & Resorts', val: '~ $160 – $340 / ночь (15 600 – 33 000 ₽)', valEn: '~ $160 – $340 / night' },
+            { item: 'Питание в национальных ресторанах (на 1 чел.)', itemEn: 'Traditional restaurant dining per person', val: '~ $10 – $28 за визит (980 – 2 700 ₽)', valEn: '~ $10 – $28 per meal' }
+          ],
+          visaStatus: isInternalId ? 'Без визы (разрешен въезд по внутреннему паспорту РФ)' : 'Без визы (по загранпаспорту)',
+          visaStatusEn: 'Visa-Free Entry',
+          visaDetails: isInternalId
+            ? 'Максимально простой въезд: граждане РФ могут прилетать прямыми рейсами даже по внутреннему российскому паспорту без виз и сборов (до 90 дней в Казахстане и Беларуси, до 180 дней в Армении).'
+            : 'Свободный безвизовый въезд по загранпаспорту (в Грузии до 1 года, в Азербайджане до 90 дней, в Узбекистане без ограничения с регистрацией в отеле).',
+          visaDetailsEn: 'Visa-free entry with zero bureaucracy.',
+          visaPassport: isInternalId ? 'Внутренний или загранпаспорт РФ' : 'Действующий загранпаспорт',
+          visaPassportEn: 'Valid ID or Passport',
+          currencyName: isBelarus ? 'Белорусский рубль (BYN) — единственная валюта расчетов' : (wEntry && wEntry.currency ? wEntry.currency : 'Национальная валюта страны — единственное платежное средство'),
+          currencyNameEn: 'Official National Currency',
+          currencyRate: isBelarus ? '1 BYN ≈ 30 ₽ • Работают карты Мир' : (wEntry && wEntry.rate ? wEntry.rate : 'Выгодный обмен рублей и долларов в банках'),
+          currencyRateEn: 'Favorable exchange rate',
+          payments: [
+            { label: 'Официальная оплата в магазинах, ресторанах и такси: строго в национальной валюте страны', labelEn: 'Official payment at checkout: strictly in local national currency', status: 'Иностранная валюта на кассах не принимается', statusEn: 'Local currency only', ok: true },
+            { label: isBelarus ? 'Российские карты «Мир» (работают абсолютно везде в Беларуси)' : 'Наличные рубли РФ, Доллары США и Евро для обмена в банках', labelEn: 'Cash & Bank Cards for exchange', status: isBelarus ? 'Оплата без комиссий' : 'Обменники на каждом шагу', statusEn: 'Easy exchange', ok: true },
+            { label: 'Карты иностранных банков Visa и Mastercard', labelEn: 'International Visa & Mastercard', status: 'Принимают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+          ],
+          priorities: [
+            { title: 'Отсутствие языкового барьера', titleEn: 'No Language Barrier', desc: 'Повсеместное владение русским языком, теплое гостеприимство и понятные сервисы вызова такси (Яндекс Go).', descEn: 'Russian and English are widely spoken; Yandex Go taxi operates seamlessly.' },
+            { title: 'Богатейшая авторская кухня', titleEn: 'Rich Culinary Traditions', desc: 'Знаменитое гостеприимство, винодельни, исторические памятники ЮНЕСКО и спа-курорты.', descEn: 'Renowned hospitality, historic UNESCO landmarks and vibrant dining.' }
+          ]
+        };
+      } else if (preset === 'custom_verified' && wEntry) {
+        profile = {
+          priceLevel: 'Средний / Премиум-курорты', priceLevelEn: 'Moderate to Luxury Resorts',
+          flightStatus: 'Прямые рейсы из РФ и удобные стыковки', flightStatusEn: 'Direct Flights & Connections',
+          flightDetails: `Выполняются прямые рейсы из Москвы и крупных городов РФ в направление «${dispName}», а также удобные ежедневные перелеты через Дубай, Доху или Стамбул.`,
+          flightDetailsEn: `Direct flights and convenient 1-stop connections via Dubai, Doha or Istanbul.`,
+          seasonSummary: 'Октябрь–Май (Высокий солнечный и пляжный сезон)',
+          seasonSummaryEn: 'October–May (Peak sunny beach season)',
+          seasonBadge: 'Отличный сезон', seasonBadgeEn: 'Great Season',
+          bestMonths: [1, 2, 3, 4, 10, 11, 12],
+          temps: [
+            { region: 'Побережье и курорты', regionEn: 'Coastal Resorts', value: '+27°C...+30°C • Море +26°C', valueEn: '+27°C...+30°C • Sea +26°C' },
+            { region: 'Экскурсионные регионы', regionEn: 'Cultural Regions', value: '+23°C...+27°C • Комфорт', valueEn: '+23°C...+27°C' }
+          ],
+          costs: [
+            { item: 'Отели 4★ (Побережье и экскурсионные города)', itemEn: '4★ Beach & City Hotels', val: '~ $85 – $175 / ночь', valEn: '~ $85 – $175 / night' },
+            { item: 'Пляжные резорты 5★ Люкс', itemEn: '5★ Luxury Beach Resorts', val: '~ $220 – $580+ / ночь', valEn: '~ $220 – $580+ / night' },
+            { item: 'Питание в кафе и ресторанах (на 1 чел.)', itemEn: 'Dining per person', val: '~ $12 – $40 за визит', valEn: '~ $12 – $40 per meal' }
+          ],
+          visaStatus: wEntry.visaStatus,
+          visaStatusEn: wEntry.visaStatus,
+          visaDetails: wEntry.visaDetails,
+          visaDetailsEn: wEntry.visaDetails,
+          visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+          currencyName: wEntry.currency,
+          currencyNameEn: wEntry.currency,
+          currencyRate: wEntry.rate,
+          currencyRateEn: wEntry.rate,
+          payments: [
+            { label: wEntry.payNote, labelEn: wEntry.payNote, status: 'Официальный порядок расчетов', statusEn: 'Official rule', ok: true },
+            { label: 'Какую валюту брать с собой для обмена: наличные Доллары США (купюры от 2013 года) или Евро', labelEn: 'Currency to bring for exchange: Cash USD (post-2013) or Euro', status: 'Обмен в банках и аэропорту', statusEn: 'Exchange at banks', ok: true },
+            { label: 'Карты иностранных банков Visa и Mastercard', labelEn: 'International Visa & Mastercard', status: 'Работают в отелях, ТЦ и ресторанах', statusEn: 'Accepted in hotels & malls', ok: true }
+          ],
+          priorities: [
+            { title: 'Пятизвездочные резорты и океан', titleEn: '5-Star Resorts & Ocean', desc: 'Направление славится теплым морем, коралловыми рифами, спа-отелями и яркими природными экскурсиями.', descEn: 'Renowned for warm ocean lagoons, coral reefs and 5-star resorts.' }
+          ]
+        };
+      } else {
+        profile = {
+          priceLevel: 'Средний / Премиум', priceLevelEn: 'Moderate to Luxury',
+          flightStatus: 'Перелеты через международные хабы (Стамбул / Дубай / Доха)', flightStatusEn: 'Connecting Flights via Hubs',
+          flightDetails: `Перелеты в направление «${dispName}» выполняются через международные авиаузлы (Стамбул, Дубай, Доха, Абу-Даби или Пекин).`,
+          flightDetailsEn: `Accessible via international transit hubs (Istanbul, Dubai, Doha or Beijing).`,
+          seasonSummary: 'Апрель–Октябрь (Комфортный туристический сезон)',
+          seasonSummaryEn: 'April–October (Peak travel season)',
+          seasonBadge: 'Доступно к визиту', seasonBadgeEn: 'Available',
+          bestMonths: [4, 5, 6, 9, 10],
+          temps: [
+            { region: 'Основные туристические зоны', regionEn: 'Main Regions', value: '+20°C...+27°C • Комфорт', valueEn: '+20°C...+27°C' }
+          ],
+          costs: [
+            { item: 'Отели 4★ (Комфорт)', itemEn: '4★ Comfort Hotels', val: '~ $90 – $180 / ночь', valEn: '~ $90 – $180 / night' },
+            { item: 'Отели 5★ Премиум', itemEn: '5★ Luxury Hotels', val: '~ $240 – $550+ / ночь', valEn: '~ $240 – $550+ / night' },
+            { item: 'Питание в кафе и ресторанах (на 1 чел.)', itemEn: 'Dining per person', val: '~ $15 – $45 за визит', valEn: '~ $15 – $45 per meal' }
+          ],
+          visaStatus: 'Заграничный паспорт РФ (проверка визового статуса)',
+          visaStatusEn: 'Valid Passport Required',
+          visaDetails: 'Для въезда необходим действующий заграничный паспорт РФ (срок действия не менее 6 месяцев), медицинская страховка и подтверждение бронирования отеля.',
+          visaDetailsEn: 'Valid passport (6+ months), hotel booking and travel insurance required.',
+          visaPassport: 'От 6 месяцев с даты выезда', visaPassportEn: '6+ months validity',
+          currencyName: 'Официальная национальная валюта страны — единственное законное средство платежа на кассах',
+          currencyNameEn: 'Official National Currency — sole legal tender',
+          currencyRate: 'Обмен USD и EUR в банках', currencyRateEn: 'Exchange USD/EUR at banks',
+          payments: [
+            { label: 'Официальная оплата товаров и услуг внутри страны: строго в национальной валюте', labelEn: 'Official payment in shops & restaurants: strictly in local currency', status: 'Иностранные купюры напрямую на кассах не принимаются', statusEn: 'Local currency only', ok: true },
+            { label: 'Какую валюту брать с собой для обмена: наличные Доллары США (от 2013 года) или Евро', labelEn: 'Currency to bring for exchange: crisp USD or EUR bills', status: 'Обмениваются в банках и аэропорту', statusEn: 'Exchange at banks', ok: true },
+            { label: 'Карты иностранных банков Visa и Mastercard', labelEn: 'International Visa & Mastercard', status: 'Принимают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+          ],
+          priorities: [
+            { title: 'Финансовая и цифровая подготовка', titleEn: 'Finance & Connectivity', desc: 'Комбинируйте карту иностранного банка с запасом наличных USD/EUR для обмена на местную валюту и заранее установите туристическую eSIM.', descEn: 'Combine an international card with cash USD/EUR for local exchange and a travel eSIM.' }
+          ]
+        };
+      }
+
+      COUNTRIES[dynamicId] = {
+        id: dynamicId,
+        isCustom: true,
+        region: 'all',
+        name: dispName,
+        nameEn: dispNameEn,
+        flag: flag,
+        photo: photoUrl,
+        photoCaption: `${dispName} • Знаковая панорама и главная визитная карточка направления`,
+        photoCaptionEn: `${dispNameEn} • Iconic landmark & destination highlight`,
+        tagline: wEntry ? wEntry.tagline : `Архитектура, природные панорамы и лучшие курортные локации направления «${dispName}»`,
+        taglineEn: `Curated highlights, climate and travel intelligence for ${dispNameEn}`,
+        verdict: wEntry ? wEntry.verdict : `Прекрасно сбалансированное направление «${dispName}» для самостоятельного путешествия с яркой культурой, гастрономией и проверенной туристической инфраструктурой.`,
+        verdictEn: `A well-balanced destination offering rich culture, scenic landscapes and reliable hospitality.`,
+        ...profile
+      };
+
+      selectCountry(dynamicId);
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      document.getElementById('search-dropdown').classList.add('hidden');
+    }
+
+    function selectCountry(id, cityKey = null) {
+      const data = COUNTRIES[id];
+      if (!data) return;
+      currentCountry = data;
+      currentCityKey = cityKey;
+
+      document.getElementById('search-dropdown').classList.add('hidden');
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('top-back-btn').classList.remove('hidden');
+      document.getElementById('screen-country').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      const cityBox = document.getElementById('city-selector-box');
+      const cityPills = document.getElementById('city-pills');
+      if (data.cities) {
+        cityBox.classList.remove('hidden');
+        const allLabel = currentLang === 'en' ? 'All Russia' : 'Вся Россия';
+        let pillsHtml = `<button type="button" onclick="selectCountry('${data.id}', null)" class="pill-btn ${!cityKey ? 'btn-gold' : 'glass'}" style="white-space:nowrap;">${allLabel}</button>`;
+        Object.entries(data.cities).forEach(([k, cObj]) => {
+          const active = cityKey === k;
+          pillsHtml += `<button type="button" onclick="selectCountry('${data.id}', '${k}')" class="pill-btn ${active ? 'btn-gold' : 'glass'}" style="white-space:nowrap;">${tr(cObj, 'name')}</button>`;
+        });
+        cityPills.innerHTML = pillsHtml;
+      } else {
+        cityBox.classList.add('hidden');
+      }
+
+      const activeCity = (data.cities && cityKey && data.cities[cityKey]) ? data.cities[cityKey] : null;
+      document.getElementById('country-name').textContent = activeCity ? tr(activeCity, 'name') : tr(data, 'name');
+      document.getElementById('country-flag').textContent = data.flag;
+      document.getElementById('country-tagline').textContent = activeCity ? tr(activeCity, 'tagline') : tr(data, 'tagline');
+      document.getElementById('country-price-level').textContent = tr(data, 'priceLevel');
+
+      document.getElementById('flight-status').textContent = activeCity ? tr(activeCity, 'name') : tr(data, 'flightStatus');
+      document.getElementById('flight-details').textContent = activeCity ? tr(activeCity, 'flight') : tr(data, 'flightDetails');
+
+      const imgEl = document.getElementById('country-hero-img');
+      imgEl.onerror = function() { this.onerror = null; this.src = FALLBACK_SVG; };
+      imgEl.src = (activeCity && activeCity.photo) ? activeCity.photo : (data.photo || FALLBACK_SVG);
+
+      const captionText = activeCity ? tr(activeCity, 'caption') : tr(data, 'photoCaption');
+      document.getElementById('photo-caption').textContent = captionText;
+
+      document.getElementById('season-summary').textContent = activeCity ? tr(activeCity, 'season') : tr(data, 'seasonSummary');
+      document.getElementById('season-badge').textContent = activeCity ? tr(activeCity, 'name') : tr(data, 'seasonBadge');
+
+      const tempsList = activeCity ? activeCity.temps : data.temps;
+      document.getElementById('temp-grid').innerHTML = tempsList.map(t => `
+        <div class="temp-box">
+          <div style="font-size:0.8rem; color:var(--platinum);">${tr(t, 'region')}</div>
+          <div style="font-weight:700; color:var(--white); margin-top:2px;">${tr(t, 'value')}</div>
+        </div>
+      `).join('');
+
+      const mList = currentLang === 'en' ? MONTH_NAMES_EN : MONTH_NAMES;
+      document.getElementById('months-bar').innerHTML = mList.map((m, idx) => {
+        const isBest = data.bestMonths.includes(idx + 1);
+        return `
+          <div>
+            <div class="month-cellBar ${isBest ? 'best' : ''}"></div>
+            <div style="font-size:0.7rem; color:${isBest ? 'var(--gold)' : 'var(--platinum)'}; font-weight:${isBest ? '700' : '400'};">${m}</div>
+          </div>
+        `;
+      }).join('');
+
+      const costsList = (activeCity && activeCity.costs) ? activeCity.costs : (data.costs || []);
+      document.getElementById('costs-list').innerHTML = costsList.map(cItem => `
+        <div class="list-item-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span style="color:var(--white); font-weight:500;">${tr(cItem, 'item')}</span>
+          <strong style="color:var(--gold); font-size:0.9rem;">${tr(cItem, 'val')}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('visa-status').textContent = tr(data, 'visaStatus');
+      document.getElementById('visa-details').textContent = tr(data, 'visaDetails');
+      document.getElementById('visa-passport').textContent = tr(data, 'visaPassport');
+      document.getElementById('currency-name').textContent = tr(data, 'currencyName');
+      document.getElementById('currency-rate').textContent = tr(data, 'currencyRate');
+
+      document.getElementById('payment-methods').innerHTML = data.payments.map(p => `
+        <div class="list-item-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span style="color:var(--white); font-weight:500;">${tr(p, 'label')}</span>
+          <strong style="color:${p.ok ? 'var(--emerald)' : 'var(--rose)'}; font-size:0.86rem;">${tr(p, 'status')}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('priorities-list').innerHTML = data.priorities.map(pr => `
+        <div class="list-item-box">
+          <strong style="color:var(--gold);">${tr(pr, 'title')}:</strong>
+          <span style="color:var(--platinum);"> ${tr(pr, 'desc')}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('concierge-verdict').textContent = tr(data, 'verdict');
+      updateFavButtonState();
+    }
+
+    function showHome() {
+      document.getElementById('screen-country').classList.add('hidden');
+      document.getElementById('top-back-btn').classList.add('hidden');
+      document.getElementById('screen-home').classList.remove('hidden');
+      currentCountry = null;
+      currentCityKey = null;
+      clearSearch();
+      window.scrollTo(0, 0);
+    }
+
+    function toggleFavorite() {
+      if (!currentCountry) return;
+      const id = currentCountry.id;
+      const idx = favorites.indexOf(id);
+      if (idx === -1) {
+        favorites.push(id);
+        showToast(currentLang === 'en' ? 'Added to shortlist' : 'Добавлено в шорт-лист');
+      } else {
+        favorites.splice(idx, 1);
+        showToast(currentLang === 'en' ? 'Removed' : 'Удалено из списка');
+      }
+      document.getElementById('fav-badge').textContent = favorites.length;
+      updateFavButtonState();
+    }
+
+    function updateFavButtonState() {
+      const isFav = favorites.includes(currentCountry.id);
+      const btnText = document.getElementById('fav-btn-text');
+      btnText.textContent = isFav
+        ? (currentLang === 'en' ? 'In Shortlist (Remove)' : 'В шорт-листе (Убрать)')
+        : (currentLang === 'en' ? 'Add to Shortlist' : 'В шорт-лист для сравнения');
+    }
+
+    function openCompareModal() {
+      const listEl = document.getElementById('compare-list');
+      if (favorites.length === 0) {
+        listEl.innerHTML = `<div style="padding:24px; text-align:center; color:var(--platinum);">Шорт-лист пуст</div>`;
+      } else {
+        listEl.innerHTML = favorites.map(id => {
+          const c = COUNTRIES[id];
+          if (!c) return '';
+          return `
+            <button type="button" onclick="closeCompareModal(); selectCountry('${c.id}')" class="list-item-box" style="width:100%; display:flex; justify-content:space-between; align-items:center; text-align:left;">
+              <div>
+                <div style="font-weight:700; font-size:1rem; color:var(--white);">${c.flag} ${tr(c, 'name')}</div>
+                <div style="font-size:0.8rem; color:var(--gold); margin-top:2px;">${tr(c, 'flightStatus')} • ${tr(c, 'visaStatus')}</div>
+              </div>
+              <span style="color:var(--gold); font-size:1.2rem;">→</span>
+            </button>
+          `;
+        }).join('');
+      }
+      document.getElementById('modal-compare').classList.remove('hidden');
+    }
+
+    function closeCompareModal() {
+      document.getElementById('modal-compare').classList.add('hidden');
+    }
+
+    function shareCountry() {
+      if (!currentCountry) return;
+      showToast(currentLang === 'en' ? 'Link copied' : `Досье «${tr(currentCountry, 'name')}» скопировано`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    applyLanguageUI();
+    setupSearch();
+  </script>
+</body>
+</html>
