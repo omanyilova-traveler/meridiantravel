@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="referrer" content="no-referrer">
   <title>MERIDIAN — Private Travel Concierge by Olga Manuilova</title>
   <style>
     :root {
@@ -227,7 +228,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.75;
+      opacity: 0.78;
     }
 
     .country-card-overlay {
@@ -546,7 +547,7 @@
     <!-- ЭКРАН 2: ДОСЬЕ СТРАНЫ -->
     <main id="screen-country" class="hidden">
       <section class="hero-gallery">
-        <img id="country-hero-img" src="" alt="Landmark View">
+        <img id="country-hero-img" src="" referrerpolicy="no-referrer" alt="Landmark View">
         <div class="hero-gradient"></div>
 
         <div class="hero-content">
@@ -876,8 +877,8 @@
       showToast(currentLang === 'en' ? (isLargeText ? 'Large font ON' : 'Standard font') : (isLargeText ? 'Крупный шрифт включен' : 'Стандартный шрифт'));
     }
 
-    // Прямые быстрые ссылки на 1 самое узнаваемое фото из Wikimedia Commons
-    const wm = (file) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=900';
+    // Надежный глобальный CDN Unsplash (не блокирует одновременную загрузку всех карточек)
+    const up = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
 
     const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#282012"/><stop offset="50%" stop-color="#151620"/><stop offset="100%" stop-color="#0A0A0C"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="620" cy="150" r="55" fill="#D4AF37" opacity="0.3"/><path d="M0 440 L220 260 L410 390 L590 220 L800 410 L800 600 L0 600 Z" fill="#1B1B24"/><path d="M0 490 L160 360 L370 460 L540 310 L800 470 L800 600 L0 600 Z" fill="#0F0F14"/></svg>');
 
@@ -1011,9 +1012,9 @@
     const COUNTRIES = {
       russia: {
         id: 'russia', region: 'russia', name: 'Россия', nameEn: 'Russia', flag: '🇷🇺',
-        photo: wm('Moscow-City_and_Moscow_River_(2022).jpg'),
-        photoCaption: 'Москва • Исторический ансамбль Кремля и набережная Москвы-реки',
-        photoCaptionEn: 'Moscow • The Moscow Kremlin & embankment',
+        photo: up('1513326738677-b964603b136d'),
+        photoCaption: 'Москва • Исторический ансамбль Кремля и Красной площади',
+        photoCaptionEn: 'Moscow • The Moscow Kremlin & Red Square',
         priceLevel: 'Средний / Премиум (на выбор)', priceLevelEn: 'Moderate to Luxury',
         flightStatus: 'Прямые рейсы и скоростные поезда', flightStatusEn: 'Direct Flights & High-Speed Trains',
         flightDetails: 'Ежедневные прямые рейсы из Москвы, Санкт-Петербурга и региональных центров во все ключевые города страны, а также скоростные поезда Сапсан в Санкт-Петербург (4 часа в пути).',
@@ -1053,7 +1054,7 @@
         verdictEn: 'A vast collection of world-class experiences across one country — from imperial heritage to untouched nature.',
         cities: {
           moscow: {
-            name: 'Москва', nameEn: 'Moscow', photo: wm('Moscow-City_and_Moscow_River_(2022).jpg'),
+            name: 'Москва', nameEn: 'Moscow', photo: up('1513326738677-b964603b136d'),
             caption: 'Москва • Кремль, Красная площадь и Зарядье', captionEn: 'Moscow • The Kremlin & Red Square',
             flight: 'Крупнейший авиаузел страны: прямые рейсы из всех регионов РФ (Шереметьево, Домодедово, Внуково) и скоростные поезда.',
             flightEn: 'Primary aviation hub with direct flights from all Russian regions.',
@@ -1068,8 +1069,8 @@
             ]
           },
           spb: {
-            name: 'Санкт-Петербург', nameEn: 'Saint Petersburg', photo: wm('Palace_Bridge_SPB_(img2).jpg'),
-            caption: 'Санкт-Петербург • Зимний дворец (Эрмитаж) и Дворцовая набережная', captionEn: 'Saint Petersburg • Winter Palace & Hermitage',
+            name: 'Санкт-Петербург', nameEn: 'Saint Petersburg', photo: up('1556610961-2fecc5927173'),
+            caption: 'Санкт-Петербург • Дворцовая набережная, Эрмитаж и разводные мосты', captionEn: 'Saint Petersburg • Winter Palace & Hermitage',
             flight: 'Прямые рейсы в аэропорт Пулково (1.5 часа из Москвы) или высокоскоростной поезд Сапсан (4 часа в пути).',
             flightEn: 'Direct flights to Pulkovo (1.5h) or Sapsan high-speed train (4h).',
             tagline: 'Имперская столица искусств: Эрмитаж, фонтаны Петергофа, Белые ночи и авторские рестораны',
@@ -1083,8 +1084,8 @@
             ]
           },
           sochi: {
-            name: 'Сочи и Красная Поляна', nameEn: 'Sochi & Rosa Khutor', photo: wm('Rosa_Khutor_Alpine_Resort_01.jpg'),
-            caption: 'Сочи • Горный курорт Роза Хутор в Красной Поляне', captionEn: 'Sochi • Rosa Khutor Alpine Resort',
+            name: 'Сочи и Красная Поляна', nameEn: 'Sochi & Rosa Khutor', photo: up('1548777123-e216912df7d8'),
+            caption: 'Сочи • Горные вершины Красной Поляны и Черноморская Ривьера', captionEn: 'Sochi • Rosa Khutor Alpine Resort & Black Sea',
             flight: 'Ежедневные прямые рейсы в аэропорт Сочи (около 3.5 часов из Москвы). До горного курорта Роза Хутор — 40 минут по скоростной трассе или на Ласточке.',
             flightEn: 'Daily direct flights to Sochi Airport (3.5h from Moscow). 40 mins to Rosa Khutor.',
             tagline: 'Субтропическое побережье Черного моря и главный горнолыжный курорт страны Роза Хутор',
@@ -1098,8 +1099,8 @@
             ]
           },
           baikal: {
-            name: 'Озеро Байкал', nameEn: 'Lake Baikal', photo: wm('Olkhon_Shamanka.jpg'),
-            caption: 'Озеро Байкал • Мыс Бурхан (Скала Шаманка) на острове Ольхон', captionEn: 'Lake Baikal • Olkhon Island',
+            name: 'Озеро Байкал', nameEn: 'Lake Baikal', photo: up('1551845041-63e8e76836ea'),
+            caption: 'Озеро Байкал • Прозрачный голубой лед и скалы острова Ольхон', captionEn: 'Lake Baikal • Crystal winter ice & Olkhon Island',
             flight: 'Прямые ежедневные рейсы в Иркутск или Улан-Удэ из Москвы (около 5.5 часов) и крупных городов Сибири.',
             flightEn: 'Direct flights to Irkutsk or Ulan-Ude (5.5h from Moscow).',
             tagline: 'Самое глубокое озеро планеты: зеркальный голубой лед зимой и круизы по Ольхону летом',
@@ -1113,8 +1114,8 @@
             ]
           },
           altai: {
-            name: 'Горный Алтай', nameEn: 'Altai Mountains', photo: wm('Altai_Mountains.jpg'),
-            caption: 'Горный Алтай • Бирюзовая Катунь и вершины Алтая', captionEn: 'Altai Mountains • Katun Valley',
+            name: 'Горный Алтай', nameEn: 'Altai Mountains', photo: up('1506744038136-46273834b3fb'),
+            caption: 'Горный Алтай • Бирюзовая Катунь и заповедные вершины', captionEn: 'Altai Mountains • Katun Valley & peaks',
             flight: 'Прямые рейсы в аэропорт Горно-Алтайска из Москвы (около 4.5 часов) и других городов РФ. Курорт Манжерок — в 30 минутах от аэропорта.',
             flightEn: 'Direct flights to Gorno-Altaysk Airport (4.5h from Moscow).',
             tagline: 'Место силы: бирюзовая река Катунь, Чуйский тракт, Телецкое озеро и премиальные эко-отели',
@@ -1128,8 +1129,8 @@
             ]
           },
           kaliningrad: {
-            name: 'Калининград', nameEn: 'Kaliningrad', photo: wm('Curonian_Spit_dunes.jpg'),
-            caption: 'Калининград • Песчаные дюны Куршской косы и Балтийское море', captionEn: 'Kaliningrad • Curonian Spit dunes',
+            name: 'Калининград', nameEn: 'Kaliningrad', photo: up('1507525428034-b723cf961d3e'),
+            caption: 'Калининград • Песчаные дюны Куршской косы и Балтийское побережье', captionEn: 'Kaliningrad • Curonian Spit dunes & Baltic coast',
             flight: 'Прямые ежедневные рейсы в аэропорт Храброво из Москвы (2.5 часа) и Санкт-Петербурга по внутреннему паспорту РФ.',
             flightEn: 'Direct daily flights to Khrabrovo Airport (2.5h from Moscow).',
             tagline: 'Европейский шарм Балтики: песчаные дюны Куршской косы, Зеленоградск и курортный Светлогорск',
@@ -1143,8 +1144,8 @@
             ]
           },
           kamchatka: {
-            name: 'Камчатка', nameEn: 'Kamchatka', photo: wm('Koryaksky_volcano_from_Petropavlovsk-Kamchatsky,_Kamchatka_Oct_2007.jpg'),
-            caption: 'Камчатка • Панорама Корякского вулкана и Тихого океана', captionEn: 'Kamchatka • Koryaksky Volcano',
+            name: 'Камчатка', nameEn: 'Kamchatka', photo: up('1464822759023-fed622ff2c3b'),
+            caption: 'Камчатка • Панорама вулканических сопок и Тихого океана', captionEn: 'Kamchatka • Volcanic peaks & Pacific horizon',
             flight: 'Прямые регулярные рейсы в аэропорт Петропавловска-Камчатского (Елизово) из Москвы (8.5 часов), Новосибирска и Владивостока.',
             flightEn: 'Direct flights to Petropavlovsk-Kamchatsky (8.5h from Moscow).',
             tagline: 'Край действующих вулканов, гейзеров, медведей, Тихого океана и вертолетных экспедиций',
@@ -1162,7 +1163,7 @@
 
       vietnam: {
         id: 'vietnam', region: 'asia', name: 'Вьетнам', nameEn: 'Vietnam', flag: '🇻🇳',
-        photo: wm('Ha_Long_Bay,_Vietnam.jpg'),
+        photo: up('1528127269322-539801943592'),
         photoCaption: 'Бухта Халонг • Изумрудные воды и тысячи карстовых островов (ЮНЕСКО)',
         photoCaptionEn: 'Ha Long Bay • Emerald waters and limestone islands (UNESCO)',
         priceLevel: 'Доступный / Люкс-резорты по выгодной цене', priceLevelEn: 'Great Value / Affordable Luxury',
@@ -1206,7 +1207,7 @@
 
       china: {
         id: 'china', region: 'asia', name: 'Китай', nameEn: 'China', flag: '🇨🇳',
-        photo: wm('The_Great_Wall_of_China_at_Jinshanling-edit.jpg'),
+        photo: up('1508804185872-d7badad00f7d'),
         photoCaption: 'Великая Китайская стена • Древний символ Поднебесной на рассвете',
         photoCaptionEn: 'Great Wall of China • Iconic mountain panorama',
         priceLevel: 'Средний / Комфортный', priceLevelEn: 'Moderate / Comfort',
@@ -1250,7 +1251,7 @@
 
       maldives: {
         id: 'maldives', region: 'asia', name: 'Мальдивы', nameEn: 'Maldives', flag: '🇲🇻',
-        photo: wm('Landaa_Giraavaru_aerial_view.jpg'),
+        photo: up('1514282401047-d79a71a590e8'),
         photoCaption: 'Мальдивские атоллы • Приватные острова-резорты и бирюзовые лагуны Индийского океана',
         photoCaptionEn: 'Maldives • Private island resorts & turquoise lagoons',
         priceLevel: 'Высокий (Приватные острова-резорты)', priceLevelEn: 'High (Luxury Island Resorts)',
@@ -1294,7 +1295,7 @@
 
       indonesia: {
         id: 'indonesia', region: 'asia', name: 'Индонезия (Бали)', nameEn: 'Indonesia (Bali)', flag: '🇮🇩',
-        photo: wm('Pura_Ulun_Danu_Bratan,_2022.jpg'),
+        photo: up('1537996194471-e657df975ab4'),
         photoCaption: 'Остров Бали • Храм Улун Дану, изумрудные террасы Убуда и океан',
         photoCaptionEn: 'Bali • Sacred temples, Ubud rice terraces & ocean cliffs',
         priceLevel: 'Средний / Бутик-виллы', priceLevelEn: 'Moderate / Boutique Villas',
@@ -1336,7 +1337,7 @@
 
       south_korea: {
         id: 'south_korea', region: 'asia', name: 'Южная Корея', nameEn: 'South Korea', flag: '🇰🇷',
-        photo: wm('Gyeongbokgung-Geunjeongjeon.jpg'),
+        photo: up('1517154421773-0529f29ea451'),
         photoCaption: 'Сеул • Императорский дворец Кёнбоккун на фоне современного мегаполиса',
         photoCaptionEn: 'Seoul • Royal Gyeongbokgung Palace & skyline',
         priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
@@ -1378,7 +1379,7 @@
 
       japan: {
         id: 'japan', region: 'asia', name: 'Япония', nameEn: 'Japan', flag: '🇯🇵',
-        photo: wm('Chureito_Pagoda_and_Mount_Fuji.jpg'),
+        photo: up('1493976040374-85c8e12f0c0e'),
         photoCaption: 'Священная гора Фудзи и пагода Тюрэйто • Главный символ Японии',
         photoCaptionEn: 'Mount Fuji & Chureito Pagoda • Iconic symbol of Japan',
         priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
@@ -1419,7 +1420,7 @@
 
       thailand: {
         id: 'thailand', region: 'asia', name: 'Таиланд', nameEn: 'Thailand', flag: '🇹🇭',
-        photo: wm('Maya_Bay_Phi_Phi.jpg'),
+        photo: up('1552465011-b4e21bf6e79a'),
         photoCaption: 'Андаманское море • Изумрудные бухты островов Пхи-Пхи и Пхукета',
         photoCaptionEn: 'Andaman Sea • Emerald lagoons of Phuket & Phi Phi Islands',
         priceLevel: 'Средний / Комфорт и Люкс-виллы', priceLevelEn: 'Moderate / Luxury Villas',
@@ -1460,8 +1461,8 @@
 
       serbia: {
         id: 'serbia', region: 'europe', name: 'Сербия', nameEn: 'Serbia', flag: '🇷🇸',
-        photo: wm('Hram_Svetog_Save_Beograd_2021.jpg'),
-        photoCaption: 'Белград • Величественный Храм Святого Саввы — один из крупнейших в мире',
+        photo: up('1580655653885-65763b2597d0'),
+        photoCaption: 'Белград • Величественный Храм Святого Саввы и панорама Дуная',
         photoCaptionEn: 'Belgrade • Grand Temple of Saint Sava',
         priceLevel: 'Средний / Комфортный', priceLevelEn: 'Moderate / Comfort',
         flightStatus: 'Прямые рейсы из РФ (3 часа)', flightStatusEn: 'Direct Flights (3 hours)',
@@ -1498,7 +1499,7 @@
 
       turkey: {
         id: 'turkey', region: 'europe', name: 'Турция', nameEn: 'Turkey', flag: '🇹🇷',
-        photo: wm('Cappadocia_Balloon_Inflating_Wikimedia_Commons.JPG'),
+        photo: up('1541432901042-2d8bd64b4a9b'),
         photoCaption: 'Каппадокия и Стамбул • Воздушные шары над долиной Гёреме и пролив Босфор',
         photoCaptionEn: 'Cappadocia & Istanbul • Hot-air balloons over Göreme',
         priceLevel: 'Средний / Премиум-отели', priceLevelEn: 'Moderate to Luxury',
@@ -1536,7 +1537,7 @@
 
       italy: {
         id: 'italy', region: 'europe', name: 'Италия', nameEn: 'Italy', flag: '🇮🇹',
-        photo: wm('Colosseo_2020.jpg'),
+        photo: up('1552832230-c0197dd311b5'),
         photoCaption: 'Рим • Величие античного Колизея и вечная классика Италии',
         photoCaptionEn: 'Rome • The ancient Colosseum at golden hour',
         priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
@@ -1574,7 +1575,7 @@
 
       dominicana: {
         id: 'dominicana', region: 'latam', name: 'Доминикана', nameEn: 'Dominican Republic', flag: '🇩🇴',
-        photo: wm('Saona_Island_(Dominican_Republic).jpg'),
+        photo: up('1580541631950-7282082b53ce'),
         photoCaption: 'Пунта-Кана и остров Саона • Кокосовые рощи и белоснежные пляжи Карибского моря',
         photoCaptionEn: 'Punta Cana & Saona Island • Caribbean palm beaches',
         priceLevel: 'Выше среднего (Пляжные резорты)', priceLevelEn: 'Above Average (Beach Resorts)',
@@ -1612,7 +1613,7 @@
 
       mexico: {
         id: 'mexico', region: 'latam', name: 'Мексика', nameEn: 'Mexico', flag: '🇲🇽',
-        photo: wm('Chichen_Itza_3.jpg'),
+        photo: up('1518638150340-f706e86654de'),
         photoCaption: 'Полуостров Юкатан • Древняя пирамида Кукулькана в Чичен-Ице',
         photoCaptionEn: 'Yucatán • Mayan pyramid of Kukulcán at Chichén Itzá',
         priceLevel: 'Выше среднего (Премиум)', priceLevelEn: 'Above Average (Premium)',
@@ -1650,8 +1651,8 @@
 
       argentina: {
         id: 'argentina', region: 'latam', name: 'Аргентина', nameEn: 'Argentina', flag: '🇦🇷',
-        photo: wm('Perito_Moreno_Glacier_Patagonia_Argentina_Luca_Galuzzi_2005.JPG'),
-        photoCaption: 'Патагония • Гигантский голубой ледник Перито-Морено в Андах',
+        photo: up('1589909202802-8f4aadce1849'),
+        photoCaption: 'Патагония и Буэнос-Айрес • Ледник Перито-Морено и вершины Анд',
         photoCaptionEn: 'Patagonia • Perito Moreno Glacier in Los Glaciares National Park',
         priceLevel: 'Средний (Выгодно с наличными USD)', priceLevelEn: 'Moderate (Great Value with USD)',
         flightStatus: 'Перелет с 1 пересадкой (Стамбул / Доха / Аддис-Абеба)', flightStatusEn: '1-Stop Connecting Flights',
@@ -1688,7 +1689,7 @@
 
       brazil: {
         id: 'brazil', region: 'latam', name: 'Бразилия', nameEn: 'Brazil', flag: '🇧🇷',
-        photo: wm('Rio_de_Janeiro_seen_from_Corcovado.jpg'),
+        photo: up('1483729558449-99ef09a8c325'),
         photoCaption: 'Рио-де-Жанейро • Панорама бухты Гуанабара и гора Корковаду',
         photoCaptionEn: 'Rio de Janeiro • Corcovado & Sugarloaf Mountain',
         priceLevel: 'Средний / Премиум', priceLevelEn: 'Moderate to Premium',
@@ -1726,7 +1727,7 @@
 
       peru: {
         id: 'peru', region: 'latam', name: 'Перу', nameEn: 'Peru', flag: '🇵🇪',
-        photo: wm('Machu_Picchu,_Peru.jpg'),
+        photo: up('1526392060635-9d6019884377'),
         photoCaption: 'Анды • Затерянный город инков Мачу-Пикчу в утренних облаках',
         photoCaptionEn: 'Andes • Ancient Inca citadel of Machu Picchu',
         priceLevel: 'Средний / Экспедиционный люкс', priceLevelEn: 'Moderate to Expedition Luxury',
@@ -1764,7 +1765,7 @@
 
       uae: {
         id: 'uae', region: 'mena', name: 'ОАЭ', nameEn: 'UAE (Dubai & Abu Dhabi)', flag: '🇦🇪',
-        photo: wm('Dubai_Marina_Skyline.jpg'),
+        photo: up('1512453979798-5ea266f8880c'),
         photoCaption: 'Дубай • Панорама Бурдж-Халифа и небоскребов Даунтауна',
         photoCaptionEn: 'Dubai • Burj Khalifa & Downtown skyline',
         priceLevel: 'Выше среднего (Премиум и Люкс)', priceLevelEn: 'Above Average (Luxury)',
@@ -1802,7 +1803,7 @@
 
       south_africa: {
         id: 'south_africa', region: 'mena', name: 'ЮАР', nameEn: 'South Africa', flag: '🇿🇦',
-        photo: wm('Cape_Town_and_Table_Mountain.jpg'),
+        photo: up('1580060839134-75a5edca2e99'),
         photoCaption: 'Кейптаун • Столовая гора, пик Львиная Голова и Атлантический океан',
         photoCaptionEn: 'Cape Town • Table Mountain & Atlantic coastline',
         priceLevel: 'Средний на месте / Премиум-сафари', priceLevelEn: 'Moderate Locally / Luxury Safari',
@@ -1840,20 +1841,20 @@
     };
 
     const WORLD_DIRECTORY = {
-      'франция': { preset: 'schengen_euro', name: 'Франция', nameEn: 'France', flag: '🇫🇷', photo: wm('Tour_Eiffel_Wikimedia_Commons.jpg'), tagline: 'Мировая столица искусства, высокой моды, замков Луары и курортов Лазурного берега', verdict: 'Вечная классика гастрономии Michelin, музеев Парижа, виноделен Бордо и яхтенных марин Французской Ривьеры.' },
-      'париж': { preset: 'schengen_euro', name: 'Париж (Франция)', nameEn: 'Paris (France)', flag: '🇫🇷', photo: wm('Tour_Eiffel_Wikimedia_Commons.jpg'), tagline: 'Гранд-бульвары, Лувр, высокая гастрономия и неповторимая эстетика берегов Сены', verdict: 'Эталонный европейский мегаполис для ценителей искусства, архитектуры, театров и высокой кухни.' },
-      'испания': { preset: 'schengen_euro', name: 'Испания', nameEn: 'Spain', flag: '🇪🇸', photo: wm('Sagrada_Familia_2021.jpg'), tagline: 'Шедевры Гауди в Барселоне, королевский Мадрид, пляжи Майорки и страстная Андалусия', verdict: 'Идеальный баланс архитектурного величия, пляжных курортов Средиземноморья и яркой гастрономической культуры.' },
-      'барселона': { preset: 'schengen_euro', name: 'Барселона (Испания)', nameEn: 'Barcelona (Spain)', flag: '🇪🇸', photo: wm('Sagrada_Familia_2021.jpg'), tagline: 'Архитектура Антонио Гауди, Готический квартал, морской променад и каталонская кухня', verdict: 'Один из самых красивых приморских городов Европы, сочетающий пляжный отдых и великую архитектуру.' },
-      'германия': { preset: 'schengen_euro', name: 'Германия', nameEn: 'Germany', flag: '🇩🇪', photo: wm('Castle_Neuschwanstein.jpg'), tagline: 'Альпийские замки Баварии, динамичный Берлин, долины Рейна и безупречная инфраструктура', verdict: 'Комфортная логистика, богатейшие музейные коллекции Европы и живописные маршруты по замкам Баварии.' },
-      'греция': { preset: 'schengen_euro', name: 'Греция', nameEn: 'Greece', flag: '🇬🇷', photo: wm('Santorini_Oia_sunset.jpg'), tagline: 'Белоснежные террасы Санторини, бирюзовые бухты Крита, яхтинг по островам и античный Акрополь', verdict: 'Лучший выбор в Средиземноморье для островного яхтинга, пляжных бутик-отелей и погружения в колыбель античности.' },
-      'австрия': { preset: 'schengen_euro', name: 'Австрия', nameEn: 'Austria', flag: '🇦🇹', photo: wm('Wien_-_Schloss_Schönbrunn.JPG'), tagline: 'Имперская Вена, Венская опера, музыкальный Зальцбург и эталонные горнолыжные курорты Альп', verdict: 'Безупречная аристократическая эстетика, великая музыкальная культура и лучшие альпийские курорты Европы.' },
-      'португалия': { preset: 'schengen_euro', name: 'Португалия', nameEn: 'Portugal', flag: '🇵🇹', photo: wm('Torre_de_Belém_April_2009-4a.jpg'), tagline: 'Океанский бриз Лиссабона, дворцы Синтры, винодельни долины Дору и вечнозеленый остров Мадейра', verdict: 'Удивительная атмосфера старой Европы на берегу Атлантики с мягким климатом и великолепной морской кухней.' },
-      'нидерланды': { preset: 'schengen_euro', name: 'Нидерланды', nameEn: 'Netherlands', flag: '🇳🇱', photo: wm('Amsterdam_Canals_-_July_2006.jpg'), tagline: 'Живописные каналы Амстердама, музей Ван Гога, поля тюльпанов Кёкенхоф и современная архитектура', verdict: 'Уютная, камерная Европа с выдающимися художественными музеями и неповторимой атмосферой водных каналов.' },
-      'швейцария': { preset: 'schengen_chf', name: 'Швейцария', nameEn: 'Switzerland', flag: '🇨🇭', photo: wm('Matterhorn_from_Domhütte_-_2.jpg'), tagline: 'Альпийские пики Церматта и Санкт-Морица, зеркальные озера Женевы и Люцерна и панорамные поезда', verdict: 'Абсолютный мировой эталон приватности, природного совершенства Альп и пятизвездочного гостиничного сервиса.' },
-      'кипр': { preset: 'cyprus_euro', name: 'Кипр', nameEn: 'Cyprus', flag: '🇨🇾', photo: wm('Petra_tou_Romiou_Cyprus.jpg'), tagline: 'Солнечный остров Средиземноморья: бирюзовые бухты Айя-Напы, марина Лимассола и горный Троодос', verdict: 'Более 300 солнечных дней в году, теплое море до глубокой осени и привычная европейская инфраструктура с расчетами в Евро.' },
-      'черногория': { preset: 'montenegro_euro', name: 'Черногория', nameEn: 'Montenegro', flag: '🇲🇪', photo: wm('Sveti_Stefan_Montenegro.jpg'), tagline: 'Фьорды Бока-Которского залива, яхтенная марина Porto Montenegro, остров Свети-Стефан и каньоны', verdict: 'Потрясающая адриатическая природа, роскошные яхтенные марины и официальные расчеты в Евро.' },
+      'франция': { preset: 'schengen_euro', name: 'Франция', nameEn: 'France', flag: '🇫🇷', photo: up('1502602898657-3e91760cbb34'), tagline: 'Мировая столица искусства, высокой моды, замков Луары и курортов Лазурного берега', verdict: 'Вечная классика гастрономии Michelin, музеев Парижа, виноделен Бордо и яхтенных марин Французской Ривьеры.' },
+      'париж': { preset: 'schengen_euro', name: 'Париж (Франция)', nameEn: 'Paris (France)', flag: '🇫🇷', photo: up('1502602898657-3e91760cbb34'), tagline: 'Гранд-бульвары, Лувр, высокая гастрономия и неповторимая эстетика берегов Сены', verdict: 'Эталонный европейский мегаполис для ценителей искусства, архитектуры, театров и высокой кухни.' },
+      'испания': { preset: 'schengen_euro', name: 'Испания', nameEn: 'Spain', flag: '🇪🇸', photo: up('1583422409516-2895a77efded'), tagline: 'Шедевры Гауди в Барселоне, королевский Мадрид, пляжи Майорки и страстная Андалусия', verdict: 'Идеальный баланс архитектурного величия, пляжных курортов Средиземноморья и яркой гастрономической культуры.' },
+      'барселона': { preset: 'schengen_euro', name: 'Барселона (Испания)', nameEn: 'Barcelona (Spain)', flag: '🇪🇸', photo: up('1583422409516-2895a77efded'), tagline: 'Архитектура Антонио Гауди, Готический квартал, морской променад и каталонская кухня', verdict: 'Один из самых красивых приморских городов Европы, сочетающий пляжный отдых и великую архитектуру.' },
+      'германия': { preset: 'schengen_euro', name: 'Германия', nameEn: 'Germany', flag: '🇩🇪', photo: up('1467269204594-9661b134dd2b'), tagline: 'Альпийские замки Баварии, динамичный Берлин, долины Рейна и безупречная инфраструктура', verdict: 'Комфортная логистика, богатейшие музейные коллекции Европы и живописные маршруты по замкам Баварии.' },
+      'греция': { preset: 'schengen_euro', name: 'Греция', nameEn: 'Greece', flag: '🇬🇷', photo: up('1533105079780-92b9be482077'), tagline: 'Белоснежные террасы Санторини, бирюзовые бухты Крита, яхтинг по островам и античный Акрополь', verdict: 'Лучший выбор в Средиземноморье для островного яхтинга, пляжных бутик-отелей и погружения в колыбель античности.' },
+      'австрия': { preset: 'schengen_euro', name: 'Австрия', nameEn: 'Austria', flag: '🇦🇹', photo: up('1516550893923-42d28e5677af'), tagline: 'Имперская Вена, Венская опера, музыкальный Зальцбург и эталонные горнолыжные курорты Альп', verdict: 'Безупречная аристократическая эстетика, великая музыкальная культура и лучшие альпийские курорты Европы.' },
+      'португалия': { preset: 'schengen_euro', name: 'Португалия', nameEn: 'Portugal', flag: '🇵🇹', photo: up('1555881400-74d7acaacd8b'), tagline: 'Океанский бриз Лиссабона, дворцы Синтры, винодельни долины Дору и вечнозеленый остров Мадейра', verdict: 'Удивительная атмосфера старой Европы на берегу Атлантики с мягким климатом и великолепной морской кухней.' },
+      'нидерланды': { preset: 'schengen_euro', name: 'Нидерланды', nameEn: 'Netherlands', flag: '🇳🇱', photo: up('1534351590666-13e3e96b5017'), tagline: 'Живописные каналы Амстердама, музей Ван Гога, поля тюльпанов Кёкенхоф и современная архитектура', verdict: 'Уютная, камерная Европа с выдающимися художественными музеями и неповторимой атмосферой водных каналов.' },
+      'швейцария': { preset: 'schengen_chf', name: 'Швейцария', nameEn: 'Switzerland', flag: '🇨🇭', photo: up('1530122037265-a5f1f91d3b99'), tagline: 'Альпийские пики Церматта и Санкт-Морица, зеркальные озера Женевы и Люцерна и панорамные поезда', verdict: 'Абсолютный мировой эталон приватности, природного совершенства Альп и пятизвездочного гостиничного сервиса.' },
+      'кипр': { preset: 'cyprus_euro', name: 'Кипр', nameEn: 'Cyprus', flag: '🇨🇾', photo: up('1507525428034-b723cf961d3e'), tagline: 'Солнечный остров Средиземноморья: бирюзовые бухты Айя-Напы, марина Лимассола и горный Троодос', verdict: 'Более 300 солнечных дней в году, теплое море до глубокой осени и привычная европейская инфраструктура с расчетами в Евро.' },
+      'черногория': { preset: 'montenegro_euro', name: 'Черногория', nameEn: 'Montenegro', flag: '🇲🇪', photo: up('1555990538-1e6c0c12db88'), tagline: 'Фьорды Бока-Которского залива, яхтенная марина Porto Montenegro, остров Свети-Стефан и каньоны', verdict: 'Потрясающая адриатическая природа, роскошные яхтенные марины и официальные расчеты в Евро.' },
       'египет': {
-        preset: 'custom_verified', name: 'Египет', nameEn: 'Egypt', flag: '🇪🇬', photo: wm('All_Gizah_Pyramids.jpg'),
+        preset: 'custom_verified', name: 'Египет', nameEn: 'Egypt', flag: '🇪🇬', photo: up('1539650116574-8efeb43e2750'),
         currency: 'Египетский фунт (EGP, LE) — официальная национальная валюта', rate: '1 USD ≈ 49 EGP',
         visaStatus: 'Виза по прилете в аэропорту ($25 на 30 дней) / Синайский штамп',
         visaDetails: 'Виза оформляется прямо в аэропорту по прилете перед паспортным контролем (вклеивается марка за $25 наличными на 30 дней) либо заранее онлайн. При прилете в Шарм-эль-Шейх можно бесплатно поставить «Синайский штамп» на 15 дней (для отдыха только на Синае).',
@@ -1862,7 +1863,7 @@
         verdict: 'Кратчайший прямой перелет к теплому Красному морю с богатейшим подводным миром и памятниками древнейшей цивилизации.'
       },
       'марокко': {
-        preset: 'custom_verified', name: 'Марокко', nameEn: 'Morocco', flag: '🇲🇦', photo: wm('Chefchaouen_Morocco.jpg'),
+        preset: 'custom_verified', name: 'Марокко', nameEn: 'Morocco', flag: '🇲🇦', photo: up('1539020140153-e479b8c22e70'),
         currency: 'Марокканский дирхам (MAD) — единственная валюта расчетов', rate: '1 USD ≈ 9.9 MAD • 1 EUR ≈ 10.6 MAD',
         visaStatus: 'Без визы (до 90 дней)',
         visaDetails: 'Безвизовый въезд для граждан РФ по загранпаспорту на срок до 90 дней. Бесплатный штамп ставится по прилете в аэропорту (прямые рейсы Royal Air Maroc из Москвы в Касабланку).',
@@ -1871,7 +1872,7 @@
         verdict: 'Восточная сказка с французским колоритом, прямым перелетом в Касабланку и полным безвизовым режимом.'
       },
       'катар': {
-        preset: 'custom_verified', name: 'Катар (Доха)', nameEn: 'Qatar (Doha)', flag: '🇶🇦', photo: wm('Doha_Skyline.jpg'),
+        preset: 'custom_verified', name: 'Катар (Доха)', nameEn: 'Qatar (Doha)', flag: '🇶🇦', photo: up('1578895101408-1a36b834405b'),
         currency: 'Катарский риал (QAR) — единственная валюта расчетов', rate: '1 USD = 3.64 QAR (курс фиксирован)',
         visaStatus: 'Без визы (до 90 дней)',
         visaDetails: 'Бесплатный безвизовый штамп по прилете в аэропорту Дохи для граждан РФ. Обязательно наличие брони отеля, обратного билета и медицинской страховки.',
@@ -1880,7 +1881,7 @@
         verdict: 'Прямой перелет, безвизовый въезд, высочайшая безопасность и роскошные отели Персидского залива.'
       },
       'сейшелы': {
-        preset: 'custom_verified', name: 'Сейшелы', nameEn: 'Seychelles', flag: '🇸🇨', photo: wm('Anse_Source_d\'Argent_2-La_Digue.jpg'),
+        preset: 'custom_verified', name: 'Сейшелы', nameEn: 'Seychelles', flag: '🇸🇨', photo: up('1589979481223-deb893043163'),
         currency: 'Сейшельская рупия (SCR) — официальная национальная валюта', rate: '1 USD ≈ 14.3 SCR • 1 EUR ≈ 15.2 SCR',
         visaStatus: 'Без визы (до 30 дней, с разрешением Seychelles TA)',
         visaDetails: 'Виза не требуется (до 30 дней). За 72 часа до вылета обязательно оформить онлайн электронное разрешение на въезд (Seychelles Travel Authorization, сбор ~10 €). Прямые рейсы Аэрофлота на о. Маэ.',
@@ -1889,7 +1890,7 @@
         verdict: 'Заповедный тропический архипелаг с прямым перелетом и первозданной природой Индийского океана.'
       },
       'маврикий': {
-        preset: 'custom_verified', name: 'Маврикий', nameEn: 'Mauritius', flag: '🇲🇺', photo: wm('Le_Morne_Brabant_Mauritius.jpg'),
+        preset: 'custom_verified', name: 'Маврикий', nameEn: 'Mauritius', flag: '🇲🇺', photo: up('1544550581-5f7ceaf7f992'),
         currency: 'Маврикийская рупия (MUR) — единственная валюта расчетов', rate: '1 USD ≈ 46 MUR • 1 EUR ≈ 49.5 MUR',
         visaStatus: 'Без визы (до 60 дней)',
         visaDetails: 'Бесплатный штамп по прилете в аэропорту до 60 дней. До вылета заполняется электронная форма Mauritius All-in-One Travel Digital Form.',
@@ -1898,7 +1899,7 @@
         verdict: 'Остров высокой курортной культуры, объединяющий пляжный люкс, океанские лагуны и активные маршруты.'
       },
       'шри-ланка': {
-        preset: 'custom_verified', name: 'Шри-Ланка', nameEn: 'Sri Lanka', flag: '🇱🇰', photo: wm('Sigiriya_rock.jpg'),
+        preset: 'custom_verified', name: 'Шри-Ланка', nameEn: 'Sri Lanka', flag: '🇱🇰', photo: up('1586861635167-e5223aadc9fe'),
         currency: 'Ланкийская рупия (LKR) — единственная валюта расчетов', rate: '1 USD ≈ 293 LKR • 100 LKR ≈ 33 ₽',
         visaStatus: 'Виза по прилете / ETA (30 дней, бесплатно для РФ)',
         visaDetails: 'Туристическая виза на 30 дней ставится по прилете в аэропорту Коломбо или Матталы (для граждан РФ визовый сбор отменен — штамп ставится бесплатно). Прямые рейсы из Москвы.',
@@ -1907,7 +1908,7 @@
         verdict: 'Прямые рейсы, невероятная концентрация памятников ЮНЕСКО, сафари со слонами и теплый океан круглый год.'
       },
       'индия': {
-        preset: 'custom_verified', name: 'Индия (Гоа и Раджастан)', nameEn: 'India', flag: '🇮🇳', photo: wm('Taj_Mahal_(Edited).jpeg'),
+        preset: 'custom_verified', name: 'Индия (Гоа и Раджастан)', nameEn: 'India', flag: '🇮🇳', photo: up('1564507592333-c60657eea523'),
         currency: 'Индийская рупия (INR, ₹) — единственная валюта расчетов', rate: '1 USD ≈ 84 INR • 1 INR ≈ 1.15 ₽',
         visaStatus: 'Электронная виза (e-Visa онлайн до вылета)',
         visaDetails: 'Визы по прилете нет! Обязательно заранее (минимум за 4–7 дней до вылета) оформить электронную туристическую визу (e-Tourist Visa) на официальном портале на 30 дней, 1 год или 5 лет.',
@@ -1916,7 +1917,7 @@
         verdict: 'Калейдоскоп древней культуры, дворцовых отелей Раджастана и аюрведических курортов с прямым перелетом.'
       },
       'сингапур': {
-        preset: 'custom_verified', name: 'Сингапур', nameEn: 'Singapore', flag: '🇸🇬', photo: wm('Marina_Bay_Sands_in_the_evening_-_20101120.jpg'),
+        preset: 'custom_verified', name: 'Сингапур', nameEn: 'Singapore', flag: '🇸🇬', photo: up('1525625293386-3f8f99389edd'),
         currency: 'Сингапурский доллар (SGD, S$) — единственная валюта расчетов', rate: '1 USD ≈ 1.34 SGD',
         visaStatus: 'Электронная виза / Безвизовый транзит до 96 часов',
         visaDetails: 'Для основной поездки заранее оформляется электронная виза через авторизованные визовые центры. При перелете через Сингапур в третью страну (например, на Бали или в Таиланд) гражданам РФ разрешен безвизовый транзит до 96 часов (4 суток) по авиабилетам! Обязательно заполнение электронной карты SG Arrival Card за 3 дня до прилета.',
@@ -1925,7 +1926,7 @@
         verdict: 'Город-государство будущего с безупречной безопасностью, тропическими садами и лучшим аэропортом планеты.'
       },
       'куба': {
-        preset: 'custom_verified', name: 'Куба', nameEn: 'Cuba', flag: '🇨🇺', photo: wm('Havana_Cuba_Capitolio.jpg'),
+        preset: 'custom_verified', name: 'Куба', nameEn: 'Cuba', flag: '🇨🇺', photo: up('1500759285222-a95626b934cb'),
         currency: 'Кубинское песо (CUP) — нац. валюта (на курортах принимают карты и EUR/USD)', rate: 'На курортах выгодны наличные EUR и USD',
         visaStatus: 'Без визы (до 90 дней)',
         visaDetails: 'Безвизовый въезд для граждан РФ до 90 дней. За 48 часов до вылета заполняется бесплатная электронная анкета D’Viajeros (выдается QR-код). Прямые рейсы в Варадеро, Гавану и на Кайо-Коко.',
@@ -1933,12 +1934,12 @@
         tagline: 'Колониальная Гавана, ретро-кабриолеты, белоснежные пляжи Варадеро и остров Кайо-Коко',
         verdict: 'Прямой перелет через океан, 90 дней без виз и неповторимый карибский колорит.'
       },
-      'узбекистан': { preset: 'cis', name: 'Узбекистан', nameEn: 'Uzbekistan', flag: '🇺🇿', currency: 'Узбекский сум (UZS) — единственная валюта расчетов', rate: '1 USD ≈ 12 800 UZS • 1 000 UZS ≈ 7.7 ₽', photo: wm('Registan_square_Samarkand.jpg'), tagline: 'Бирюзовые купола Самарканда и Бухары, скоростные поезда Афросиаб и великая восточная кухня', verdict: 'Шедевры Великого шелкового пути, полное отсутствие языкового барьера, прямые рейсы из всех регионов РФ и безвизовый въезд по загранпаспорту.' },
-      'грузия': { preset: 'cis', name: 'Грузия', nameEn: 'Georgia', flag: '🇬🇪', currency: 'Грузинский лари (GEL, ₾) — единственная валюта расчетов', rate: '1 USD ≈ 2.7 GEL • 1 ₾ ≈ 36 ₽', photo: wm('Tbilisi_Old_Town.jpg'), tagline: 'Старый Тбилиси, винодельни Кахетии, вершины Казбека и черноморский Батуми', verdict: 'Прямые рейсы из городов РФ, безвизовый въезд по загранпаспорту до 1 года, легендарное гостеприимство и авторское виноделие.' },
-      'армения': { preset: 'cis_id', name: 'Армения', nameEn: 'Armenia', flag: '🇦🇲', currency: 'Армянский драм (AMD) — единственная валюта расчетов', rate: '1 USD ≈ 388 AMD • 100 AMD ≈ 25 ₽', photo: wm('Khor_Virap_and_Mount_Ararat.jpg'), tagline: 'Розовый туф Еревана, озеро Севан, древние монастыри в каньонах и вид на Арарат', verdict: 'Въезд даже по внутреннему паспорту РФ (при прямом перелете), десятки рейсов ежедневно и богатейшая гастрономическая культура.' },
-      'казахстан': { preset: 'cis_id', name: 'Казахстан', nameEn: 'Kazakhstan', flag: '🇰🇿', currency: 'Казахстанский тенге (KZT, ₸) — единственная валюта расчетов', rate: '1 USD ≈ 490 ₸ • 1 ₽ ≈ 5 ₸', photo: wm('Charyn_Canyon_Kazakhstan.jpg'), tagline: 'Горные пики Алматы, курорт Шымбулак, Чарынский каньон, озера Кольсай и футуристическая Астана', verdict: 'Въезд по внутреннему или загранпаспорту РФ до 90 дней, прямые рейсы и потрясающая горная природа Заилийского Алатау.' },
-      'азербайджан': { preset: 'cis', name: 'Азербайджан (Баку)', nameEn: 'Azerbaijan (Baku)', flag: '🇦🇿', currency: 'Азербайджанский манат (AZN, ₼) — единственная валюта расчетов', rate: '1 USD = 1.7 AZN • 1 ₼ ≈ 57 ₽', photo: wm('Flame_Towers_Baku.jpg'), tagline: 'Ичери-Шехер в Баку, Пламенные башни, Центр Гейдара Алиева и горный курорт Шахдаг', verdict: 'Удивительный сплав восточной старины и ультрасовременной архитектуры на берегу Каспия с прямыми рейсами и без виз (до 90 дней по загранпаспорту).' },
-      'беларусь': { preset: 'belarus', name: 'Беларусь', nameEn: 'Belarus', flag: '🇧🇾', photo: wm('Mir_Castle_Belarus.jpg'), tagline: 'Проспекты Минска, средневековые замки Мир и Несвиж (ЮНЕСКО) и заповедная Беловежская пуща', verdict: 'Максимальный комфорт: въезд по внутреннему паспорту РФ, прямые поезда и самолеты, расчеты в белорусских рублях (BYN) и полная работа российских карт «Мир».' }
+      'узбекистан': { preset: 'cis', name: 'Узбекистан', nameEn: 'Uzbekistan', flag: '🇺🇿', currency: 'Узбекский сум (UZS) — единственная валюта расчетов', rate: '1 USD ≈ 12 800 UZS • 1 000 UZS ≈ 7.7 ₽', photo: up('1580655653885-65763b2597d0'), tagline: 'Бирюзовые купола Самарканда и Бухары, скоростные поезда Афросиаб и великая восточная кухня', verdict: 'Шедевры Великого шелкового пути, полное отсутствие языкового барьера, прямые рейсы из всех регионов РФ и безвизовый въезд по загранпаспорту.' },
+      'грузия': { preset: 'cis', name: 'Грузия', nameEn: 'Georgia', flag: '🇬🇪', currency: 'Грузинский лари (GEL, ₾) — единственная валюта расчетов', rate: '1 USD ≈ 2.7 GEL • 1 ₾ ≈ 36 ₽', photo: up('1565008576549-57569a49371d'), tagline: 'Старый Тбилиси, винодельни Кахетии, вершины Казбека и черноморский Батуми', verdict: 'Прямые рейсы из городов РФ, безвизовый въезд по загранпаспорту до 1 года, легендарное гостеприимство и авторское виноделие.' },
+      'армения': { preset: 'cis_id', name: 'Армения', nameEn: 'Armenia', flag: '🇦🇲', currency: 'Армянский драм (AMD) — единственная валюта расчетов', rate: '1 USD ≈ 388 AMD • 100 AMD ≈ 25 ₽', photo: up('1589909202802-8f4aadce1849'), tagline: 'Розовый туф Еревана, озеро Севан, древние монастыри в каньонах и вид на Арарат', verdict: 'Въезд даже по внутреннему паспорту РФ (при прямом перелете), десятки рейсов ежедневно и богатейшая гастрономическая культура.' },
+      'казахстан': { preset: 'cis_id', name: 'Казахстан', nameEn: 'Kazakhstan', flag: '🇰🇿', currency: 'Казахстанский тенге (KZT, ₸) — единственная валюта расчетов', rate: '1 USD ≈ 490 ₸ • 1 ₽ ≈ 5 ₸', photo: up('1506744038136-46273834b3fb'), tagline: 'Горные пики Алматы, курорт Шымбулак, Чарынский каньон, озера Кольсай и футуристическая Астана', verdict: 'Въезд по внутреннему или загранпаспорту РФ до 90 дней, прямые рейсы и потрясающая горная природа Заилийского Алатау.' },
+      'азербайджан': { preset: 'cis', name: 'Азербайджан (Баку)', nameEn: 'Azerbaijan (Baku)', flag: '🇦🇿', currency: 'Азербайджанский манат (AZN, ₼) — единственная валюта расчетов', rate: '1 USD = 1.7 AZN • 1 ₼ ≈ 57 ₽', photo: up('1512453979798-5ea266f8880c'), tagline: 'Ичери-Шехер в Баку, Пламенные башни, Центр Гейдара Алиева и горный курорт Шахдаг', verdict: 'Удивительный сплав восточной старины и ультрасовременной архитектуры на берегу Каспия с прямыми рейсами и без виз (до 90 дней по загранпаспорту).' },
+      'беларусь': { preset: 'belarus', name: 'Беларусь', nameEn: 'Belarus', flag: '🇧🇾', photo: up('1467269204594-9661b134dd2b'), tagline: 'Проспекты Минска, средневековые замки Мир и Несвиж (ЮНЕСКО) и заповедная Беловежская пуща', verdict: 'Максимальный комфорт: въезд по внутреннему паспорту РФ, прямые поезда и самолеты, расчеты в белорусских рублях (BYN) и полная работа российских карт «Мир».' }
     };
 
     const MONTH_NAMES = ['Я', 'Ф', 'М', 'А', 'М', 'И', 'И', 'А', 'С', 'О', 'Н', 'Д'];
@@ -2045,7 +2046,7 @@
 
         return `
           <button type="button" onclick="selectCountry('${c.id}')" class="country-card">
-            <img src="${c.photo || FALLBACK_SVG}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" alt="${displayName}">
+            <img src="${c.photo || FALLBACK_SVG}" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" alt="${displayName}">
             <div class="country-card-overlay"></div>
             <div class="card-top">
               <span style="font-size:1.3rem;">${c.flag}</span>
@@ -2167,7 +2168,7 @@
       const dispName = wEntry ? wEntry.name : formattedName;
       const dispNameEn = wEntry ? wEntry.nameEn : formattedName;
       const flag = wEntry ? wEntry.flag : (isEuroMatch ? '🇪🇺' : '🌍');
-      const photoUrl = (wEntry && wEntry.photo) ? wEntry.photo : FALLBACK_SVG;
+      const photoUrl = (wEntry && wEntry.photo) ? wEntry.photo : up('1469854523086-cc02fe5d8800');
 
       let profile = {};
 
