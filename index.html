@@ -280,6 +280,59 @@
       margin-top: 8px;
     }
 
+    .partner-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .partner-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex: 1 1 calc(50% - 8px);
+      min-width: 135px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .partner-link-btn:active {
+      background: rgba(212, 175, 55, 0.28);
+    }
+
+    .partner-link-btn.full-gold {
+      background: var(--gold);
+      color: var(--obsidian);
+      flex: 1 1 100%;
+      justify-content: center;
+      font-size: 0.88rem;
+    }
+
+    .partner-service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-border);
+      text-decoration: none;
+      color: var(--white);
+      margin-top: 8px;
+    }
+
     .verdict-card {
       border-radius: 22px;
       padding: 20px;
@@ -506,6 +559,21 @@
             </div>
           </div>
           <p id="flight-details" class="card-text"></p>
+
+          <!-- Партнерские кнопки перелетов и транспорта -->
+          <div class="partner-actions-row">
+            <a href="https://aviasales.tpx.lt/oaS13EJL?erid=2VtzqueC3mZ" target="_blank" rel="noopener noreferrer" class="partner-link-btn full-gold">
+              <span>✈️ <span id="ui-btn-aviasales">Найти авиабилеты (Aviasales)</span> →</span>
+            </a>
+            <a href="https://tutu.tpx.lt/nxZ1hbNH?erid=2VtzquvVusM" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              <span>🚆 <span id="ui-btn-tutu">Ж/Д и билеты (Tutu)</span></span>
+              <span>↗</span>
+            </a>
+            <a href="https://gettransfer.tpx.lt/HWnRWWNl?erid=2Vtzqxf8FYK" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              <span>🚖 <span id="ui-btn-transfer">Трансфер (GetTransfer)</span></span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
 
         <!-- 2. СЕЗОНЫ И КЛИМАТ -->
@@ -542,6 +610,21 @@
             </div>
           </div>
           <div id="costs-list" class="card-text"></div>
+
+          <!-- Партнерские кнопки отелей и апартаментов -->
+          <div class="partner-actions-row">
+            <a href="https://yandex.tpx.lt/AL1PuuEQ?erid=2Vtzqv8Mp87" target="_blank" rel="noopener noreferrer" class="partner-link-btn full-gold">
+              <span>🏨 <span id="ui-btn-yandex">Отели с оплатой картой РФ (Яндекс Путешествия)</span> →</span>
+            </a>
+            <a href="https://sutochno.tpx.lt/sdeWCa7k?erid=2VtzquzwsiP" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              <span>🔑 <span id="ui-btn-sutochno">Апартаменты (Суточно)</span></span>
+              <span>↗</span>
+            </a>
+            <a href="https://avito.tpx.lt/OzZdUuk2?erid=2VtzqvComy9" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              <span>🏡 <span id="ui-btn-avito">Жилье (Авито Путешествия)</span></span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
 
         <!-- 4. ОФИЦИАЛЬНАЯ ВАЛЮТА И ДЕНЕЖНЫЙ ОБОРОТ -->
@@ -585,6 +668,48 @@
             </div>
           </div>
           <div id="priorities-list" class="card-text"></div>
+        </div>
+
+        <!-- КОНСЬЕРЖ-СЕРВИСЫ ДЛЯ ПОЕЗДКИ (ПАРТНЕРСКИЙ БЛОК) -->
+        <div class="dossier-card glass gold-outline">
+          <div class="card-header-row">
+            <div class="icon-badge">✦</div>
+            <div>
+              <h3 id="ui-concierge-services-title" class="card-title">Консьерж-сервисы для поездки</h3>
+              <div id="ui-concierge-services-sub" style="font-size:0.8rem; color:var(--gold-light);">Связь за рубежом, авторские экскурсии и аренда авто</div>
+            </div>
+          </div>
+
+          <a href="https://yesim.tpx.lt/J6GyoFSQ?erid=2VtzqxXiK8b" target="_blank" rel="noopener noreferrer" class="partner-service-item">
+            <div>
+              <div id="ui-srv-yesim-title" style="font-weight:700; color:var(--gold); font-size:0.95rem;">📱 Туристическая связь и интернет eSIM (Yesim)</div>
+              <div id="ui-srv-yesim-desc" style="font-size:0.8rem; color:var(--platinum);">Мобильный интернет за границей без смены SIM-карты с оплатой картами РФ</div>
+            </div>
+            <span style="color:var(--gold); font-weight:700;">→</span>
+          </a>
+
+          <a href="https://tripster.tpx.lt/O98Jyy61?erid=2Vtzquk7ztw" target="_blank" rel="noopener noreferrer" class="partner-service-item">
+            <div>
+              <div id="ui-srv-tripster-title" style="font-weight:700; color:var(--white); font-size:0.95rem;">🏛️ Авторские экскурсии с гидами (Tripster)</div>
+              <div id="ui-srv-tripster-desc" style="font-size:0.8rem; color:var(--platinum);">Индивидуальные маршруты на русском языке по городам мира и РФ</div>
+            </div>
+            <span style="color:var(--gold); font-weight:700;">→</span>
+          </a>
+
+          <div class="partner-actions-row" style="border-top:none; padding-top:4px; margin-top:6px;">
+            <a href="https://localrent.tpx.lt/j8Oy7W8G?erid=2VtzqumbzBH" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              <span>🚗 <span id="ui-btn-localrent">Аренда авто (Localrent)</span></span>
+              <span>↗</span>
+            </a>
+            <a href="https://getrentacar.tpx.lt/PtJr5VFc?erid=2Vtzqxi6E71" target="_blank" rel="noopener noreferrer" class="partner-link-btn">
+              <span>🚙 <span id="ui-btn-getrentacar">Прокат авто (GetRentacar)</span></span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div id="ui-ad-disclosure" style="font-size:0.68rem; color:var(--platinum); opacity:0.75; margin-top:10px; line-height:1.35;">
+            Партнерские сервисы бронирования (Реклама. Партнеры Travelpayouts, маркеры erid указаны в ссылках).
+          </div>
         </div>
 
         <!-- 7. ВЕРДИКТ КОНСЬЕРЖА -->
@@ -692,6 +817,21 @@
         shortlistTitle: 'Шорт-лист направлений',
         footerOwner: '© 2026 Создатель и правообладатель: Olga Manuilova',
         footerCount: '195 направлений',
+        btnAviasales: 'Найти авиабилеты (Aviasales)',
+        btnTutu: 'Ж/Д и билеты (Tutu)',
+        btnTransfer: 'Трансфер (GetTransfer)',
+        btnYandex: 'Отели с оплатой картой РФ (Яндекс Путешествия)',
+        btnSutochno: 'Апартаменты (Суточно)',
+        btnAvito: 'Жилье (Авито Путешествия)',
+        conciergeSrvTitle: 'Консьерж-сервисы для поездки',
+        conciergeSrvSub: 'Связь за рубежом, авторские экскурсии и аренда авто',
+        srvYesimTitle: '📱 Туристическая связь и интернет eSIM (Yesim)',
+        srvYesimDesc: 'Мобильный интернет за границей без смены SIM-карты с оплатой картами РФ',
+        srvTripsterTitle: '🏛️ Авторские экскурсии с гидами (Tripster)',
+        srvTripsterDesc: 'Индивидуальные маршруты на русском языке по городам мира и РФ',
+        btnLocalrent: 'Аренда авто (Localrent)',
+        btnGetrentacar: 'Прокат авто (GetRentacar)',
+        adDisclosure: 'Партнерские сервисы бронирования (Реклама. Партнеры Travelpayouts, маркеры erid указаны в ссылках).',
         tabs: [
           { key: 'all', label: 'Топ-18 стран' },
           { key: 'russia', label: '🇷🇺 Россия и Города' },
@@ -735,6 +875,21 @@
         shortlistTitle: 'Comparison Shortlist',
         footerOwner: '© 2026 Creator & Copyright Holder: Olga Manuilova',
         footerCount: '195 destinations',
+        btnAviasales: 'Search Flights (Aviasales)',
+        btnTutu: 'Trains & Tickets (Tutu)',
+        btnTransfer: 'Airport Transfer (GetTransfer)',
+        btnYandex: 'Book Hotels (Yandex Travel)',
+        btnSutochno: 'Apartments (Sutochno)',
+        btnAvito: 'Stays (Avito Travel)',
+        conciergeSrvTitle: 'Concierge Travel Services',
+        conciergeSrvSub: 'Global eSIM connectivity, private tours & car rental',
+        srvYesimTitle: '📱 Global Travel eSIM Data (Yesim)',
+        srvYesimDesc: 'Instant mobile internet abroad without swapping physical SIM cards',
+        srvTripsterTitle: '🏛️ Private Guided Tours (Tripster)',
+        srvTripsterDesc: 'Curated local experiences and private guides worldwide',
+        btnLocalrent: 'Car Rental (Localrent)',
+        btnGetrentacar: 'Rent a Car (GetRentacar)',
+        adDisclosure: 'Partner booking services (Affiliate links powered by Travelpayouts).',
         tabs: [
           { key: 'all', label: 'Top 18' },
           { key: 'russia', label: '🇷🇺 Russia & Cities' },
@@ -1722,6 +1877,22 @@
       document.getElementById('ui-shortlist-title').textContent = t.shortlistTitle;
       document.getElementById('ui-footer-owner').textContent = t.footerOwner;
       document.getElementById('ui-footer-count').textContent = t.footerCount;
+
+      document.getElementById('ui-btn-aviasales').textContent = t.btnAviasales;
+      document.getElementById('ui-btn-tutu').textContent = t.btnTutu;
+      document.getElementById('ui-btn-transfer').textContent = t.btnTransfer;
+      document.getElementById('ui-btn-yandex').textContent = t.btnYandex;
+      document.getElementById('ui-btn-sutochno').textContent = t.btnSutochno;
+      document.getElementById('ui-btn-avito').textContent = t.btnAvito;
+      document.getElementById('ui-concierge-services-title').textContent = t.conciergeSrvTitle;
+      document.getElementById('ui-concierge-services-sub').textContent = t.conciergeSrvSub;
+      document.getElementById('ui-srv-yesim-title').textContent = t.srvYesimTitle;
+      document.getElementById('ui-srv-yesim-desc').textContent = t.srvYesimDesc;
+      document.getElementById('ui-srv-tripster-title').textContent = t.srvTripsterTitle;
+      document.getElementById('ui-srv-tripster-desc').textContent = t.srvTripsterDesc;
+      document.getElementById('ui-btn-localrent').textContent = t.btnLocalrent;
+      document.getElementById('ui-btn-getrentacar').textContent = t.btnGetrentacar;
+      document.getElementById('ui-ad-disclosure').textContent = t.adDisclosure;
 
       renderRegionTabs();
       renderCatalogGrid(currentRegionFilter);
