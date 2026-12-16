@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MERIDIAN">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="">
+  <link id="pwa-favicon" rel="icon" type="image/png" href="">
+  <link id="pwa-manifest" rel="manifest" href="">
   <title>MERIDIAN — Private Travel Concierge by Olga Manuilova</title>
   <style>
     :root {
@@ -41,7 +49,7 @@
     body > div:not(.app-shell) {
       max-width: 460px !important;
       margin: 0 auto !important;
-      padding: 12px 16px 80px !important;
+      padding: 12px 16px 90px !important;
       font-size: 0.68rem !important;
       color: rgba(212, 212, 216, 0.45) !important;
       background-color: var(--obsidian) !important;
@@ -98,13 +106,13 @@
 
     .brand-row { display: flex; align-items: center; gap: 8px; }
     .gold-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
-    .brand-name { font-family: Georgia, serif; letter-spacing: 0.2em; font-weight: 700; font-size: 1rem; }
+    .brand-name { font-family: Georgia, serif; letter-spacing: 0.2em; font-weight: 700; font-size: 0.96rem; }
 
-    .header-controls { display: flex; align-items: center; gap: 6px; }
+    .header-controls { display: flex; align-items: center; gap: 5px; }
     .pill-btn {
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
@@ -112,20 +120,6 @@
       background: var(--gold);
       color: var(--obsidian);
       font-weight: 700;
-    }
-
-    .gate-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: radial-gradient(circle at top, #241e11 0%, #0A0A0C 72%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
-      max-width: 460px;
-      margin: 0 auto;
-      overflow-y: auto;
     }
 
     .input-box {
@@ -148,6 +142,7 @@
     }
 
     .primary-action-btn {
+      display: block;
       width: 100%;
       background: var(--gold);
       color: var(--obsidian);
@@ -156,16 +151,17 @@
       padding: 16px;
       border-radius: 16px;
       text-align: center;
+      text-decoration: none;
       margin-top: 12px;
     }
 
     .consent-box {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 11px 13px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--platinum);
       line-height: 1.45;
     }
@@ -177,18 +173,35 @@
       cursor: pointer;
     }
 
-    .home-screen { padding: 20px 16px 32px; flex: 1; display: flex; flex-direction: column; }
+    .home-screen { padding: 18px 16px 32px; flex: 1; display: flex; flex-direction: column; }
     .badge-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--gold);
       margin-bottom: 12px;
+    }
+
+    .pwa-install-bar {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.11);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
     }
 
     .tabs-row {
@@ -196,7 +209,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin: 14px 0;
+      margin: 12px 0;
       scrollbar-width: none;
     }
     .tabs-row::-webkit-scrollbar { display: none; }
@@ -210,7 +223,7 @@
 
     .country-card {
       position: relative;
-      height: 136px;
+      height: 140px;
       border-radius: 18px;
       overflow: hidden;
       padding: 12px;
@@ -220,6 +233,10 @@
       text-align: left;
       background: linear-gradient(135deg, #282218 0%, #14141A 100%);
       border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .country-card.is-free {
+      border-color: rgba(52, 211, 153, 0.5);
     }
 
     .country-card img {
@@ -234,18 +251,33 @@
     .country-card-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.3) 60%, rgba(10,10,12,0.15) 100%);
+      background: linear-gradient(to top, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.32) 60%, rgba(10,10,12,0.18) 100%);
     }
 
     .card-top, .card-bottom { position: relative; z-index: 2; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 4px; }
+
     .visa-mini-pill {
-      background: rgba(0,0,0,0.8);
+      background: rgba(0,0,0,0.82);
       color: var(--gold-light);
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.68rem;
-      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.67rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.22);
+      white-space: nowrap;
+    }
+
+    .visa-mini-pill.free-pill {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .visa-mini-pill.lock-pill {
+      background: rgba(10, 10, 12, 0.88);
+      color: var(--gold);
+      border-color: var(--gold-border);
     }
 
     .hero-gallery {
@@ -395,6 +427,28 @@
       gap: 10px;
     }
 
+    .cookie-floating-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 436px;
+      z-index: 65;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(18, 18, 23, 0.97);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--platinum);
+      line-height: 1.38;
+    }
+
     .dropdown-list {
       position: absolute;
       left: 0;
@@ -415,7 +469,7 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 95;
+      z-index: 100;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -423,7 +477,9 @@
       background: #18181E;
       color: var(--gold);
       border: 1px solid var(--gold);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+      text-align: center;
+      max-width: 90%;
     }
   </style>
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
@@ -440,56 +496,10 @@
 
   <div class="app-shell">
 
-    <!-- ЭКРАН ПРИВЕТСТВИЯ И КЛЮЧА -->
-    <div id="screen-gate" class="gate-screen">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div class="brand-row">
-          <div class="gold-dot"></div>
-          <span class="brand-name">MERIDIAN</span>
-        </div>
-        <button type="button" onclick="toggleLanguage()" id="gate-lang-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">RUS</button>
-      </div>
-
-      <div style="margin: auto 0; padding: 16px 0;">
-        <div class="badge-tag glass gold-outline">Private Travel Concierge</div>
-        <h1 id="ui-gate-title" class="serif-title" style="font-size:2.2rem; line-height:1.15; margin-bottom:12px;">
-          Закрытый показ <br><span style="color:var(--gold-light); font-weight:400;">Private Travel Concierge</span>
-        </h1>
-        <p id="ui-gate-desc" class="card-text" style="margin-bottom:20px;">
-          Авторский прототип. Введите персональный ключ (например: <strong style="color:var(--gold);">VIP-01</strong> или <strong style="color:var(--gold);">FOUNDER</strong>) или нажмите кнопку входа.
-        </p>
-
-        <div class="input-box">
-          <span style="color:var(--gold); margin-right:8px;">🔑</span>
-          <input id="invite-input" type="text" value="VIP-01" placeholder="Введите ключ (VIP-01)...">
-        </div>
-        <p id="invite-error" class="hidden" style="color:var(--rose); font-size:0.85rem; margin-top:8px;">Неверный ключ. Введите VIP-01 или FOUNDER.</p>
-        <button type="button" onclick="unlockApp()" id="ui-gate-btn" class="primary-action-btn">Войти в приложение →</button>
-
-        <!-- Блок согласия с Политикой конфиденциальности и Cookie на экране входа -->
-        <div class="consent-box">
-          <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-            <input id="privacy-check" type="checkbox" checked style="margin-top:3px; accent-color:var(--gold); width:16px; height:16px; flex-shrink:0;">
-            <span id="ui-consent-text">
-              Продолжая работу и нажимая кнопку входа, я принимаю условия <button type="button" onclick="openPrivacyModal()" class="consent-link">Политики конфиденциальности, пользовательского соглашения</button> и даю согласие на обработку персональных данных (152-ФЗ) и использование файлов cookie.
-            </span>
-          </label>
-        </div>
-      </div>
-
-      <div style="border-top:1px solid var(--border); padding-top:14px; font-size:0.8rem; color:var(--platinum);">
-        <div id="ui-gate-copy" style="color:var(--white); font-weight:600; margin-bottom:4px;">© 2026 MERIDIAN — Private Travel Concierge.</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <span id="ui-gate-owner" style="color:var(--gold-light); font-weight:600;">Создатель и правообладатель: Olga Manuilova</span>
-          <button type="button" onclick="openPrivacyModal()" id="ui-gate-privacy-btn" class="consent-link" style="font-size:0.75rem;">Политика и Cookie</button>
-        </div>
-      </div>
-    </div>
-
     <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header class="app-header">
       <div class="brand-row">
-        <button type="button" id="top-back-btn" onclick="showHome()" class="hidden pill-btn btn-gold" style="margin-right:4px;">
+        <button type="button" id="top-back-btn" onclick="showHome()" class="hidden pill-btn btn-gold" style="margin-right:2px;">
           ← <span id="ui-back-top">Все страны</span>
         </button>
         <button type="button" onclick="showHome()" class="brand-row">
@@ -499,8 +509,11 @@
       </div>
 
       <div class="header-controls">
+        <button type="button" onclick="openPaywallModal(null)" id="vip-header-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">
+          <span id="vip-header-btn-text">🔒 VIP</span>
+        </button>
         <button type="button" onclick="toggleFontSize()" id="font-size-btn" class="pill-btn glass">Аа+</button>
-        <button type="button" onclick="toggleLanguage()" id="lang-btn" class="pill-btn glass gold-outline" style="color:var(--gold);">RUS</button>
+        <button type="button" onclick="toggleLanguage()" id="lang-btn" class="pill-btn glass" style="color:var(--gold-light);">RUS</button>
         <button type="button" onclick="openCompareModal()" class="pill-btn glass" style="position:relative;">
           ★ <span id="fav-badge" style="color:var(--gold);">3</span>
         </button>
@@ -510,13 +523,22 @@
     <!-- ЭКРАН 1: КАТАЛОГ СТРАН -->
     <main id="screen-home" class="home-screen">
       <div>
-        <div class="badge-tag glass gold-outline">✦ Private Travel Concierge</div>
-        <h1 id="ui-hero-title" class="serif-title" style="font-size:2.1rem; line-height:1.15; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="badge-tag glass gold-outline">✦ Private Travel Concierge</div>
+        </div>
+
+        <h1 id="ui-hero-title" class="serif-title" style="font-size:2.05rem; line-height:1.15; margin-bottom:10px;">
           Куда отправимся <br><span style="color:var(--gold-light); font-weight:400;">в этот раз?</span>
         </h1>
-        <p id="ui-hero-desc" class="card-text" style="margin-bottom:16px;">
+        <p id="ui-hero-desc" class="card-text" style="margin-bottom:14px;">
           Перелеты, климат, визовый режим, официальная валюта, ориентировочные цены и главные локации по России и миру за 10 секунд.
         </p>
+
+        <!-- Кнопка установки приложения PWA на экран смартфона -->
+        <button type="button" id="pwa-install-btn" onclick="triggerPwaInstall()" class="pwa-install-bar">
+          <span>📲 <span id="ui-pwa-btn-text">Установить иконку MERIDIAN на экран телефона</span></span>
+          <span style="color:var(--gold); font-weight:700;">+</span>
+        </button>
 
         <!-- Поиск -->
         <div style="position:relative; margin-bottom:12px;">
@@ -547,7 +569,7 @@
     <!-- ЭКРАН 2: ДОСЬЕ СТРАНЫ -->
     <main id="screen-country" class="hidden">
       <section class="hero-gallery">
-        <img id="country-hero-img" src="" referrerpolicy="no-referrer" alt="Landmark View">
+        <img id="country-hero-img" src="" referrerpolicy="no-referrer" decoding="async" alt="Landmark View">
         <div class="hero-gradient"></div>
 
         <div class="hero-content">
@@ -784,6 +806,106 @@
       </div>
     </main>
 
+    <!-- ПЛАШКА СОГЛАСИЯ С COOKIE И 152-ФЗ ПРИ ПЕРВОМ ВХОДЕ -->
+    <div id="cookie-banner" class="cookie-floating-bar hidden">
+      <div id="ui-cookie-text">
+        Мы используем файлы cookie и партнерские ссылки. Продолжая работу, вы принимаете <button type="button" onclick="openPrivacyModal()" class="consent-link">Политику конфиденциальности (152-ФЗ)</button>.
+      </div>
+      <button type="button" onclick="acceptCookies()" id="ui-cookie-btn" class="pill-btn btn-gold" style="flex-shrink:0; padding:8px 14px;">ОК</button>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОКУПКА ПОЛНОГО VIP-ДОСТУПА (630 ₽) И ВВОД КЛЮЧА -->
+    <div id="modal-paywall" class="hidden" style="position:fixed; inset:0; z-index:85; background:rgba(0,0,0,0.88); display:flex; flex-direction:column; justify-content:flex-end;">
+      <div style="background:radial-gradient(circle at top, #261f10 0%, #0A0A0C 70%); border-top:1px solid var(--gold-border); border-radius:28px 28px 0 0; padding:22px; max-height:90vh; overflow-y:auto; max-width:460px; width:100%; margin:0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div>
+            <div class="badge-tag glass gold-outline" style="margin-bottom:6px;">✦ MERIDIAN VIP CLUB</div>
+            <h3 id="ui-paywall-title" class="serif-title" style="font-size:1.55rem; line-height:1.2;">Полный доступ ко всем 195 странам</h3>
+          </div>
+          <button type="button" onclick="closePaywallModal()" class="pill-btn glass">✕</button>
+        </div>
+
+        <div id="paywall-locked-target" class="hidden" style="margin-bottom:12px; padding:10px 14px; border-radius:14px; background:rgba(212,175,55,0.14); border:1px solid var(--gold-border); font-size:0.86rem; color:var(--gold-light);"></div>
+
+        <!-- Если доступ уже активирован -->
+        <div id="paywall-active-view" class="hidden">
+          <div class="list-item-box" style="border-color:rgba(52,211,153,0.5); background:rgba(16,185,129,0.12); padding:16px;">
+            <div style="font-weight:700; color:var(--emerald); font-size:1rem; margin-bottom:4px;">✓ Полный VIP-доступ активирован</div>
+            <div id="ui-vip-active-desc" style="font-size:0.86rem; color:var(--platinum);">Ваш ключ сохранен на этом устройстве. Вам открыты все 195 стран мира, визовые правила, валюты и обновления базы.</div>
+          </div>
+          <button type="button" onclick="closePaywallModal()" class="primary-action-btn" style="margin-top:16px;">Продолжить работу →</button>
+        </div>
+
+        <!-- Если доступ еще не куплен -->
+        <div id="paywall-locked-view">
+          <p id="ui-paywall-desc" class="card-text" style="font-size:0.88rem; margin-bottom:12px;">
+            В бесплатном режиме открыты 4 направления (Россия, Турция, Вьетнам и Египет). Откройте полную базу консьержа одним разовым платежом навсегда:
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:0.84rem; color:var(--white); margin-bottom:14px;">
+            <div class="list-item-box" style="margin-top:0; padding:10px 12px;">✦ <span id="ui-pw-feat-1">Все 195 стран мира + глобальный умный поиск</span></div>
+            <div class="list-item-box" style="margin-top:0; padding:10px 12px;">💳 <span id="ui-pw-feat-2">Актуальные правила оплаты, валюты, карты и обмен</span></div>
+            <div class="list-item-box" style="margin-top:0; padding:10px 12px;">🛂 <span id="ui-pw-feat-3">Точные визовые правила, перелеты, сезоны и цены</span></div>
+          </div>
+
+          <button type="button" onclick="handleBuyAccess()" id="ui-paywall-buy-btn" class="primary-action-btn" style="margin-top:4px; font-size:0.98rem;">
+            Открыть полный доступ навсегда — 630 ₽
+          </button>
+
+          <div class="consent-box">
+            <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+              <input id="paywall-privacy-check" type="checkbox" checked style="margin-top:3px; accent-color:var(--gold); width:16px; height:16px; flex-shrink:0;">
+              <span id="ui-paywall-consent">
+                Согласен с условиями <button type="button" onclick="openPrivacyModal()" class="consent-link">Политики конфиденциальности (152-ФЗ)</button> и обработкой данных при оплате.
+              </span>
+            </label>
+          </div>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <div id="ui-paywall-key-label" style="font-size:0.8rem; font-weight:700; color:var(--gold-light); margin-bottom:8px;">
+              У меня уже есть персональный VIP-ключ:
+            </div>
+            <div style="display:flex; gap:8px;">
+              <div class="input-box" style="flex:1; padding:4px 12px;">
+                <span style="color:var(--gold); margin-right:6px;">🔑</span>
+                <input id="vip-key-input" type="text" placeholder="Введите ваш ключ..." autocomplete="off" style="padding:8px 4px; font-size:0.92rem;">
+              </div>
+              <button type="button" onclick="activateVipKey()" id="ui-paywall-activate-btn" class="btn-gold" style="padding:0 18px; border-radius:14px; font-size:0.88rem; white-space:nowrap;">
+                Активировать
+              </button>
+            </div>
+            <p id="vip-key-error" class="hidden" style="color:var(--rose); font-size:0.8rem; margin-top:6px;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ИНСТРУКЦИИ УСТАНОВКИ PWA -->
+    <div id="modal-pwa" class="hidden" style="position:fixed; inset:0; z-index:88; background:rgba(0,0,0,0.86); display:flex; flex-direction:column; justify-content:flex-end;">
+      <div style="background:var(--obsidian); border-top:1px solid var(--gold-border); border-radius:28px 28px 0 0; padding:22px; max-width:460px; width:100%; margin:0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div style="font-size:0.72rem; text-transform:uppercase; color:var(--gold);">Установка без App Store</div>
+            <h3 id="ui-pwa-modal-title" class="serif-title" style="font-size:1.35rem;">Иконка MERIDIAN на телефон</h3>
+          </div>
+          <button type="button" onclick="closePwaModal()" class="pill-btn glass">✕</button>
+        </div>
+        <div id="ui-pwa-modal-body" class="card-text" style="font-size:0.88rem; display:flex; flex-direction:column; gap:8px;">
+          <div class="list-item-box">
+            <strong style="color:var(--gold);">На iPhone (в браузере Safari):</strong><br>
+            1. Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).<br>
+            2. Прокрутите список вниз и выберите <strong>«На экран Домой»</strong> → <strong>«Добавить»</strong>.
+          </div>
+          <div class="list-item-box">
+            <strong style="color:var(--gold);">На Android (в браузере Chrome / Яндекс):</strong><br>
+            1. Нажмите на меню браузера <strong>(три точки ⋮)</strong> в углу экрана.<br>
+            2. Выберите <strong>«Добавить на главный экран»</strong> или <strong>«Установить приложение»</strong>.
+          </div>
+        </div>
+        <button type="button" onclick="closePwaModal()" id="ui-pwa-close-btn" class="primary-action-btn" style="margin-top:16px;">Понятно</button>
+      </div>
+    </div>
+
     <!-- МОДАЛЬНОЕ ОКНО ШОРТ-ЛИСТА -->
     <div id="modal-compare" class="hidden" style="position:fixed; inset:0; z-index:70; background:rgba(0,0,0,0.85); display:flex; flex-direction:column; justify-content:flex-end;">
       <div style="background:var(--obsidian); border-top:1px solid var(--gold-border); border-radius:28px 28px 0 0; padding:22px; max-height:82vh; overflow-y:auto; max-width:460px; width:100%; margin:0 auto;">
@@ -799,7 +921,7 @@
     </div>
 
     <!-- ВСПЛЫВАЮЩЕЕ ОКНО: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ, 152-ФЗ И COOKIE -->
-    <div id="modal-privacy" class="hidden" style="position:fixed; inset:0; z-index:90; background:rgba(0,0,0,0.88); display:flex; flex-direction:column; justify-content:flex-end;">
+    <div id="modal-privacy" class="hidden" style="position:fixed; inset:0; z-index:95; background:rgba(0,0,0,0.88); display:flex; flex-direction:column; justify-content:flex-end;">
       <div style="background:var(--obsidian); border-top:1px solid var(--gold-border); border-radius:28px 28px 0 0; padding:22px; max-height:86vh; overflow-y:auto; max-width:460px; width:100%; margin:0 auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
           <div>
@@ -816,15 +938,15 @@
           </div>
           <div class="list-item-box">
             <strong style="color:var(--gold);">2. Обработка персональных данных</strong><br>
-            Само приложение MERIDIAN не запрашивает, не собирает и не хранит на собственных серверах фамилии, паспортные данные, телефоны или реквизиты банковских карт пользователей. Проверка ключа доступа и сохранение избранного выполняются локально в браузере вашего устройства. При оплате доступа или бронировании туристических услуг на сторонних платежных и партнерских шлюзах обработка персональных данных осуществляется соответствующим платежным оператором или туроператором по их защищенным протоколам.
+            Само приложение MERIDIAN не запрашивает, не собирает и не хранит на собственных серверах фамилии, паспортные данные, телефоны или реквизиты банковских карт пользователей. Сохранение активированного VIP-ключа и списка избранного выполняется локально в памяти браузера вашего устройства (localStorage). При оплате полного доступа (630 ₽) или бронировании туристических услуг на сторонних платежных и партнерских шлюзах обработка персональных данных и выдача чеков осуществляются соответствующим платежным оператором по защищенным протоколам.
           </div>
           <div class="list-item-box">
             <strong style="color:var(--gold);">3. Использование файлов Cookie и партнерских ссылок</strong><br>
-            Для корректной работы интерфейса, языковых настроек и партнерских инструментов бронирования (Travelpayouts, Aviasales, Яндекс Путешествия, Суточно.ру, Tripster, Yesim и др.) используются технические и аналитические файлы cookie. Переходя по партнерским кнопкам, вы перенаправляетесь на официальные сайты партнеров (ссылки промаркированы токенами erid согласно ФЗ № 38-ФЗ «О рекламе»).
+            Для корректной работы интерфейса, сохранения ключа доступа, языковых настроек и партнерских инструментов бронирования (Travelpayouts, Aviasales, Яндекс Путешествия, Суточно.ру, Tripster, Yesim и др.) используются технические и аналитические файлы cookie. Переходя по партнерским кнопкам, вы перенаправляетесь на официальные сайты партнеров (ссылки промаркированы токенами erid согласно ФЗ № 38-ФЗ «О рекламе»).
           </div>
           <div class="list-item-box">
             <strong style="color:var(--gold);">4. Согласие пользователя</strong><br>
-            Нажимая кнопку «Войти в приложение» и продолжая использование сервиса, пользователь подтверждает свое согласие с условиями настоящей Политики и использованием файлов cookie. Вы можете в любой момент отключить cookie в настройках своего браузера.
+            Продолжая использование сервиса, пользователь подтверждает свое согласие с условиями настоящей Политики и использованием файлов cookie. Вы можете в любой момент отключить cookie в настройках своего браузера.
           </div>
         </div>
 
@@ -838,8 +960,53 @@
   </div>
 
   <script>
+    // =========================================================================
+    // НАСТРОЙКИ КОММЕРЧЕСКОГО ДОСТУПА (FREEMIUM + ПЛАТЕЖНАЯ ССЫЛКА + КЛЮЧИ)
+    // =========================================================================
+    // Вставь сюда свою платежную ссылку на 630 ₽ (от ЮKassa, Robokassa или Tribute):
+    const PAYMENT_URL = '';
+
+    // 4 открытые бесплатные страны (Россия со всеми городами, Турция, Вьетнам, Египет):
+    const FREE_COUNTRIES = ['russia', 'turkey', 'vietnam', 'egypt'];
+
+    // Список рабочих VIP-ключей (регистр букв не важен):
+    const VALID_VIP_KEYS = ['VIP-01', 'FOUNDER', 'MERIDIAN-630', 'OLGA-VIP', 'VIP-2026'];
+
+    const STORAGE_VIP_KEY = 'meridian_vip_unlocked_v1';
+    const STORAGE_COOKIE_KEY = 'meridian_cookie_accepted_v1';
+
     let currentLang = 'ru';
     let isLargeText = false;
+    let isVipUnlocked = false;
+    let pendingTargetAfterUnlock = null;
+    let deferredPwaPrompt = null;
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    // Проверка сохраненного VIP-ключа при запуске
+    if (safeGetStorage(STORAGE_VIP_KEY) === 'true') {
+      isVipUnlocked = true;
+    }
+
+    function isDestinationFree(countryId) {
+      return isVipUnlocked || FREE_COUNTRIES.includes(countryId);
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function setHtml(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = val;
+    }
 
     function tr(obj, field) {
       if (!obj) return '';
@@ -847,13 +1014,106 @@
       return obj[field] || '';
     }
 
-    function unlockApp() {
-      const checkEl = document.getElementById('privacy-check');
-      if (checkEl && !checkEl.checked) {
-        showToast(currentLang === 'en' ? 'Please accept Privacy Policy & Cookie terms' : 'Пожалуйста, подтвердите согласие с Политикой и Cookie');
-        return;
+    // =========================================================================
+    // НАСТРОЙКА PWA (ИКОНКА НА ЭКРАН ТЕЛЕФОНА И ПОЛНОЭКРАННЫЙ РЕЖИМ)
+    // =========================================================================
+    function initPWA() {
+      try {
+        const makeIcon = (size) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#0A0A0C';
+          ctx.fillRect(0, 0, size, size);
+
+          const grad = ctx.createRadialGradient(size * 0.5, size * 0.3, size * 0.05, size * 0.5, size * 0.5, size * 0.65);
+          grad.addColorStop(0, '#2B2212');
+          grad.addColorStop(1, '#0A0A0C');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          ctx.strokeStyle = '#D4AF37';
+          ctx.lineWidth = Math.max(4, size * 0.035);
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.39, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#D4AF37';
+          ctx.font = `bold ${Math.round(size * 0.42)}px Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('M', size / 2, size * 0.53);
+
+          return canvas.toDataURL('image/png');
+        };
+
+        const icon192 = makeIcon(192);
+        const icon512 = makeIcon(512);
+
+        const appleIcon = document.getElementById('pwa-apple-icon');
+        const favIcon = document.getElementById('pwa-favicon');
+        if (appleIcon) appleIcon.href = icon192;
+        if (favIcon) favIcon.href = icon192;
+
+        const manifestObj = {
+          name: 'MERIDIAN — Private Travel Concierge',
+          short_name: 'MERIDIAN',
+          description: 'Private Travel Concierge by Olga Manuilova',
+          start_url: window.location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#0A0A0C',
+          theme_color: '#0A0A0C',
+          orientation: 'portrait',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png' },
+            { src: icon512, sizes: '512x512', type: 'image/png' }
+          ]
+        };
+
+        const manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+          const btn = document.getElementById('pwa-install-btn');
+          if (btn) btn.classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+    });
+
+    function triggerPwaInstall() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt.userChoice.then(() => { deferredPwaPrompt = null; });
+      } else {
+        document.getElementById('modal-pwa').classList.remove('hidden');
       }
-      document.getElementById('screen-gate').classList.add('hidden');
+    }
+
+    function closePwaModal() {
+      document.getElementById('modal-pwa').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // COOKIE, ПОЛИТИКА 152-ФЗ И МОДАЛЬНОЕ ОКНО ОПЛАТЫ 630 ₽
+    // =========================================================================
+    function initCookieBanner() {
+      if (safeGetStorage(STORAGE_COOKIE_KEY) !== 'true') {
+        document.getElementById('cookie-banner').classList.remove('hidden');
+      }
+    }
+
+    function acceptCookies() {
+      safeSetStorage(STORAGE_COOKIE_KEY, 'true');
+      document.getElementById('cookie-banner').classList.add('hidden');
     }
 
     function openPrivacyModal() {
@@ -861,9 +1121,91 @@
     }
 
     function closePrivacyModal() {
-      const checkEl = document.getElementById('privacy-check');
-      if (checkEl) checkEl.checked = true;
+      acceptCookies();
+      const pwCheck = document.getElementById('paywall-privacy-check');
+      if (pwCheck) pwCheck.checked = true;
       document.getElementById('modal-privacy').classList.add('hidden');
+    }
+
+    function updateVipHeaderBadge() {
+      const btn = document.getElementById('vip-header-btn');
+      const txt = document.getElementById('vip-header-btn-text');
+      if (!btn || !txt) return;
+      if (isVipUnlocked) {
+        txt.textContent = currentLang === 'en' ? '✦ VIP FULL' : '✦ VIP Открыт';
+        btn.style.color = 'var(--emerald)';
+        btn.style.borderColor = 'rgba(52, 211, 153, 0.55)';
+      } else {
+        txt.textContent = currentLang === 'en' ? '🔒 VIP 630₽' : '🔒 VIP 630₽';
+        btn.style.color = 'var(--gold)';
+        btn.style.borderColor = 'var(--gold-border)';
+      }
+    }
+
+    function openPaywallModal(lockedLabel, targetAction = null) {
+      pendingTargetAfterUnlock = targetAction;
+      const targetBox = document.getElementById('paywall-locked-target');
+      if (lockedLabel && !isVipUnlocked) {
+        targetBox.textContent = currentLang === 'en'
+          ? `🔒 Destination «${lockedLabel}» is available in the full VIP database.`
+          : `🔒 Направление «${lockedLabel}» доступно в полной VIP-базе.`;
+        targetBox.classList.remove('hidden');
+      } else {
+        targetBox.classList.add('hidden');
+      }
+
+      document.getElementById('paywall-active-view').classList.toggle('hidden', !isVipUnlocked);
+      document.getElementById('paywall-locked-view').classList.toggle('hidden', isVipUnlocked);
+      document.getElementById('vip-key-error').classList.add('hidden');
+      document.getElementById('modal-paywall').classList.remove('hidden');
+    }
+
+    function closePaywallModal() {
+      document.getElementById('modal-paywall').classList.add('hidden');
+    }
+
+    function handleBuyAccess() {
+      const checkEl = document.getElementById('paywall-privacy-check');
+      if (checkEl && !checkEl.checked) {
+        showToast(currentLang === 'en' ? 'Please accept Privacy Policy first' : 'Подтвердите согласие с Политикой конфиденциальности');
+        return;
+      }
+      acceptCookies();
+      if (PAYMENT_URL && PAYMENT_URL.trim().length > 4) {
+        window.open(PAYMENT_URL, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(currentLang === 'en'
+          ? 'Payment gateway ready to connect. Enter your VIP key below.'
+          : 'Платежная ссылка (630 ₽) подключается в переменной PAYMENT_URL. Если у вас уже есть ключ, введите его ниже.');
+        document.getElementById('vip-key-input').focus();
+      }
+    }
+
+    function activateVipKey() {
+      const input = document.getElementById('vip-key-input');
+      const err = document.getElementById('vip-key-error');
+      const val = (input.value || '').trim().toUpperCase();
+
+      if (VALID_VIP_KEYS.includes(val)) {
+        isVipUnlocked = true;
+        safeSetStorage(STORAGE_VIP_KEY, 'true');
+        acceptCookies();
+        updateVipHeaderBadge();
+        renderCatalogGrid(currentRegionFilter);
+        closePaywallModal();
+        showToast(currentLang === 'en' ? '✦ Full VIP Access Activated & Saved!' : '✦ Полный VIP-доступ активирован и сохранен на телефоне!');
+
+        if (typeof pendingTargetAfterUnlock === 'function') {
+          const fn = pendingTargetAfterUnlock;
+          pendingTargetAfterUnlock = null;
+          fn();
+        }
+      } else {
+        err.textContent = currentLang === 'en'
+          ? 'Invalid key. Please check your invitation or payment receipt.'
+          : 'Ключ не найден. Проверьте правильность ввода ключа из чека оплаты.';
+        err.classList.remove('hidden');
+      }
     }
 
     function scrollToDossier() {
@@ -877,7 +1219,7 @@
       showToast(currentLang === 'en' ? (isLargeText ? 'Large font ON' : 'Standard font') : (isLargeText ? 'Крупный шрифт включен' : 'Стандартный шрифт'));
     }
 
-    // Надежный глобальный CDN Unsplash (не блокирует одновременную загрузку всех карточек)
+    // Надежный глобальный CDN Unsplash
     const up = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
 
     const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#282012"/><stop offset="50%" stop-color="#151620"/><stop offset="100%" stop-color="#0A0A0C"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="620" cy="150" r="55" fill="#D4AF37" opacity="0.3"/><path d="M0 440 L220 260 L410 390 L590 220 L800 410 L800 600 L0 600 Z" fill="#1B1B24"/><path d="M0 490 L160 360 L370 460 L540 310 L800 470 L800 600 L0 600 Z" fill="#0F0F14"/></svg>');
@@ -885,14 +1227,23 @@
     const UI_TEXT = {
       ru: {
         langCode: 'RUS',
-        gateTitle: 'Закрытый показ <br><span style="color:var(--gold-light); font-weight:400;">Private Travel Concierge</span>',
-        gateDesc: 'Авторский прототип. Введите персональный ключ (например: <strong style="color:var(--gold);">VIP-01</strong> или <strong style="color:var(--gold);">FOUNDER</strong>) или нажмите кнопку входа.',
-        gatePlaceholder: 'Введите ключ (VIP-01)...',
-        gateBtn: 'Войти в приложение →',
-        gateCopy: '© 2026 MERIDIAN — Private Travel Concierge. Все права защищены.',
-        gateOwner: 'Создатель и правообладатель: Olga Manuilova',
+        pwaBtnText: 'Установить иконку MERIDIAN на экран телефона',
+        pwaModalTitle: 'Иконка MERIDIAN на телефон',
+        pwaCloseBtn: 'Понятно',
+        cookieText: 'Мы используем файлы cookie и партнерские ссылки. Продолжая работу, вы принимаете <button type="button" onclick="openPrivacyModal()" class="consent-link">Политику конфиденциальности (152-ФЗ)</button>.',
+        cookieBtn: 'ОК',
+        paywallTitle: 'Полный доступ ко всем 195 странам',
+        paywallDesc: 'В бесплатном режиме открыты 4 направления (Россия, Турция, Вьетнам и Египет). Откройте полную базу консьержа одним разовым платежом навсегда:',
+        pwFeat1: 'Все 195 стран мира + глобальный умный поиск',
+        pwFeat2: 'Актуальные правила оплаты, валюты, карты и обмен',
+        pwFeat3: 'Точные визовые правила, перелеты, сезоны и цены',
+        paywallBuyBtn: 'Открыть полный доступ навсегда — 630 ₽',
+        paywallConsent: 'Согласен с условиями <button type="button" onclick="openPrivacyModal()" class="consent-link">Политики конфиденциальности (152-ФЗ)</button> и обработкой данных при оплате.',
+        paywallKeyLabel: 'У меня уже есть персональный VIP-ключ:',
+        paywallKeyPlaceholder: 'Введите ваш ключ...',
+        paywallActivateBtn: 'Активировать',
+        vipActiveDesc: 'Ваш ключ сохранен на этом устройстве. Вам открыты все 195 стран мира, визовые правила, валюты и обновления базы.',
         gatePrivacyBtn: 'Политика и Cookie',
-        consentText: 'Продолжая работу и нажимая кнопку входа, я принимаю условия <button type="button" onclick="openPrivacyModal()" class="consent-link">Политики конфиденциальности, пользовательского соглашения</button> и даю согласие на обработку персональных данных (152-ФЗ) и использование файлов cookie.',
         privacyModalTitle: 'Политика конфиденциальности и Cookie',
         privacyAcceptBtn: 'Принять и закрыть',
         backTop: 'Все страны',
@@ -937,7 +1288,8 @@
         btnGetrentacar: 'Прокат авто (GetRentacar)',
         adDisclosure: 'Партнерские сервисы бронирования (Реклама. Партнеры Travelpayouts, маркеры erid указаны в ссылках).',
         tabs: [
-          { key: 'all', label: 'Топ-18 стран' },
+          { key: 'all', label: 'Все страны' },
+          { key: 'free', label: '🔓 Открытые (4)' },
           { key: 'russia', label: '🇷🇺 Россия и Города' },
           { key: 'asia', label: 'Азия и Острова' },
           { key: 'europe', label: 'Европа и Турция' },
@@ -947,14 +1299,23 @@
       },
       en: {
         langCode: 'ENG',
-        gateTitle: 'Private Preview <br><span style="color:var(--gold-light); font-weight:400;">Private Travel Concierge</span>',
-        gateDesc: 'Proprietary prototype. Enter your personal invitation key (e.g. <strong style="color:var(--gold);">VIP-01</strong> or <strong style="color:var(--gold);">FOUNDER</strong>).',
-        gatePlaceholder: 'Enter key (VIP-01)...',
-        gateBtn: 'Enter Application →',
-        gateCopy: '© 2026 MERIDIAN — Private Travel Concierge. All rights reserved.',
-        gateOwner: 'Creator & Copyright Holder: Olga Manuilova',
+        pwaBtnText: 'Add MERIDIAN App Icon to Home Screen',
+        pwaModalTitle: 'Install MERIDIAN Icon',
+        pwaCloseBtn: 'Got it',
+        cookieText: 'We use cookies and partner links. By continuing, you agree to our <button type="button" onclick="openPrivacyModal()" class="consent-link">Privacy Policy</button>.',
+        cookieBtn: 'OK',
+        paywallTitle: 'Full Access to All 195 Countries',
+        paywallDesc: '4 destinations (Russia, Turkey, Vietnam & Egypt) are free to explore. Unlock the entire Private Concierge database forever with a one-time payment:',
+        pwFeat1: 'All 195 destinations + smart global search',
+        pwFeat2: 'Official currency rules, bank cards & cash exchange tips',
+        pwFeat3: 'Verified visa rules, flights, seasons & hotel estimates',
+        paywallBuyBtn: 'Unlock Lifetime Full Access — 630 ₽',
+        paywallConsent: 'I agree to the <button type="button" onclick="openPrivacyModal()" class="consent-link">Privacy Policy</button> and data processing terms.',
+        paywallKeyLabel: 'Already have a personal VIP key?',
+        paywallKeyPlaceholder: 'Enter your VIP key...',
+        paywallActivateBtn: 'Activate',
+        vipActiveDesc: 'Your VIP key is saved on this device. All 195 countries and updates are unlocked.',
         gatePrivacyBtn: 'Privacy & Cookies',
-        consentText: 'By continuing and entering the application, I agree to the <button type="button" onclick="openPrivacyModal()" class="consent-link">Privacy Policy, Terms of Use</button>, personal data processing rules, and the use of cookies.',
         privacyModalTitle: 'Privacy Policy & Cookie Notice',
         privacyAcceptBtn: 'Accept & Close',
         backTop: 'All Countries',
@@ -999,7 +1360,8 @@
         btnGetrentacar: 'Rent a Car (GetRentacar)',
         adDisclosure: 'Partner booking services (Affiliate links powered by Travelpayouts).',
         tabs: [
-          { key: 'all', label: 'Top 18' },
+          { key: 'all', label: 'All Countries' },
+          { key: 'free', label: '🔓 Free (4)' },
           { key: 'russia', label: '🇷🇺 Russia & Cities' },
           { key: 'asia', label: 'Asia & Islands' },
           { key: 'europe', label: 'Europe & Turkey' },
@@ -1161,6 +1523,44 @@
         }
       },
 
+      turkey: {
+        id: 'turkey', region: 'europe', name: 'Турция', nameEn: 'Turkey', flag: '🇹🇷',
+        photo: up('1541432901042-2d8bd64b4a9b'),
+        photoCaption: 'Каппадокия и Стамбул • Воздушные шары над долиной Гёреме и пролив Босфор',
+        photoCaptionEn: 'Cappadocia & Istanbul • Hot-air balloons over Göreme',
+        priceLevel: 'Средний / Премиум-отели', priceLevelEn: 'Moderate to Luxury',
+        flightStatus: 'Прямые рейсы из десятков городов РФ', flightStatusEn: 'Direct Flights Nationwide',
+        flightDetails: 'Ежедневные прямые рейсы в Стамбул, Анталью, Бодрум и Даламан из Москвы и регионов (4–5 часов в пути).',
+        flightDetailsEn: 'Multiple daily direct flights to Istanbul, Antalya and Bodrum (4–5h).',
+        tagline: 'Имперский Стамбул, бирюзовые бухты Бодрума и воздушные шары Каппадокии',
+        taglineEn: 'Imperial Istanbul, Bodrum bays and Cappadocia balloons',
+        seasonSummary: 'Апрель–Ноябрь (Стамбул и Каппадокия), Май–Октябрь (Море)', seasonSummaryEn: 'April–November',
+        seasonBadge: 'Прямой перелет', seasonBadgeEn: 'Direct Flights',
+        bestMonths: [4, 5, 6, 7, 8, 9, 10],
+        temps: [{ region: 'Стамбул / Бодрум', regionEn: 'Istanbul / Bodrum', value: '+18°C...+30°C • Море до ноября', valueEn: '+18°C...+30°C' }],
+        costs: [
+          { item: 'Отели 4★ (Стамбул / Побережье)', itemEn: '4★ Boutique & City Hotels', val: '~ 85 – 160 € / ночь', valEn: '~ 85 – 160 € / night' },
+          { item: 'Резорты 5★ Ultra All Inclusive и Люкс Бодрума', itemEn: '5★ Luxury Resorts (Bodrum / Belek)', val: '~ 240 – 650+ € / ночь', valEn: '~ 240 – 650+ € / night' },
+          { item: 'Питание в кафе и ресторанах вне отелей', itemEn: 'Restaurant dining per person', val: '~ 15 – 45 € за визит', valEn: '~ 15 – 45 € per meal' }
+        ],
+        visaStatus: 'Без визы (60 дней)', visaStatusEn: 'Visa-Free (60 days)',
+        visaDetails: 'Безвизовый въезд для граждан РФ до 60 дней подряд (суммарно не более 90 дней за каждые 180 суток).',
+        visaDetailsEn: 'Visa-free entry for up to 60 consecutive days.',
+        visaPassport: 'От 120 дней с даты въезда', visaPassportEn: '120+ days validity',
+        currencyName: 'Турецкая лира (TRY, ₺) — официальная национальная валюта', currencyNameEn: 'Turkish Lira (TRY, ₺) — official national currency',
+        currencyRate: '1 USD ≈ 34.3 ₺ • 1 ₺ ≈ 2.85 ₽', currencyRateEn: '1 USD ≈ 34.3 TRY',
+        payments: [
+          { label: 'Официальная оплата в магазинах, ресторанах, музеях и транспорте: в Турецких лирах (TRY)', labelEn: 'Official payment in shops, restaurants & transport: Turkish Lira (TRY)', status: 'Выгоднее всего платить именно в лирах', statusEn: 'Pay in TRY for best prices', ok: true },
+          { label: 'Наличные Доллары США и Евро (принимают к обмену в Döviz и в ряде туристических лавок)', labelEn: 'Cash USD & Euro (exchanged at Döviz booths everywhere)', status: 'Свободный обмен на лиры', statusEn: 'Easy exchange to TRY', ok: true },
+          { label: 'Приложение Letim (пополнение по СБП из РФ) и иностранные карты Visa/Mastercard', labelEn: 'Letim QR payment app & International Visa/MC', status: 'Работают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Яхтинг, гастрономия и история', titleEn: 'Yachting & Heritage', desc: 'Сочетание исторических дворцов Босфора, полетов над Каппадокией и пятизвездочных марин Эгейского моря.', descEn: 'Bosphorus palaces paired with Aegean luxury marinas.' }
+        ],
+        verdict: 'Максимальная доступность: прямые рейсы, круизы по Босфору, Каппадокия и лучшие резорты Средиземноморья.',
+        verdictEn: 'Effortless access to Bosphorus cruises, Cappadocia and Aegean resorts.'
+      },
+
       vietnam: {
         id: 'vietnam', region: 'asia', name: 'Вьетнам', nameEn: 'Vietnam', flag: '🇻🇳',
         photo: up('1528127269322-539801943592'),
@@ -1205,6 +1605,51 @@
         verdictEn: 'World-class 5-star resorts at half the price of neighboring hubs, with 45 days visa-free.'
       },
 
+      egypt: {
+        id: 'egypt', region: 'mena', name: 'Египет', nameEn: 'Egypt', flag: '🇪🇬',
+        photo: up('1539650116574-8efeb43e2750'),
+        photoCaption: 'Великие пирамиды Гизы и коралловые лагуны Красного моря',
+        photoCaptionEn: 'Great Pyramids of Giza & Red Sea coral lagoons',
+        priceLevel: 'Доступный / Пляжные резорты 5★', priceLevelEn: 'Great Value / 5★ Beach Resorts',
+        flightStatus: 'Прямые рейсы из городов РФ (5–6 часов)', flightStatusEn: 'Direct Flights (5–6 hours)',
+        flightDetails: 'Ежедневные прямые регулярные и чартерные рейсы в Шарм-эль-Шейх, Хургаду и Каир из Москвы, Санкт-Петербурга, Сочи, Екатеринбурга, Казани и других городов РФ.',
+        flightDetailsEn: 'Daily direct flights to Sharm El Sheikh, Hurghada and Cairo from Moscow and regional capitals (5–6h).',
+        tagline: 'Коралловые рифы Красного моря, марины Эль-Гуны, курорты Шарм-эль-Шейха и древние пирамиды Гизы',
+        taglineEn: 'Red Sea coral reefs, El Gouna marinas, Sharm El Sheikh resorts & the Great Pyramids',
+        seasonSummary: 'Октябрь–Май (Бархатное тепло и идеальное море), круглогодичный дайвинг',
+        seasonSummaryEn: 'October–May (Ideal beach weather), year-round Red Sea diving',
+        seasonBadge: 'Теплое море', seasonBadgeEn: 'Warm Red Sea',
+        bestMonths: [1, 2, 3, 4, 5, 10, 11, 12],
+        temps: [
+          { region: 'Шарм-эль-Шейх / Хургада', regionEn: 'Sharm El Sheikh / Hurghada', value: 'Осень/Весна +28°C • Зима +24°C (Море +23...+27°C)', valueEn: '+24°C...+29°C • Sea +24°C...+27°C' },
+          { region: 'Каир / Луксор', regionEn: 'Cairo / Luxor', value: 'Октябрь–Апрель +22°C...+27°C • Экскурсии', valueEn: 'Oct–Apr +22°C...+27°C' }
+        ],
+        costs: [
+          { item: 'Отели 4★ All Inclusive у моря', itemEn: '4★ All-Inclusive Beach Hotels', val: '~ $70 – $140 / ночь', valEn: '~ $70 – $140 / night' },
+          { item: 'Резорты 5★ Премиум (Риксос / Four Seasons / Эль-Гуна)', itemEn: '5★ Luxury Red Sea Resorts', val: '~ $180 – $480+ / ночь', valEn: '~ $180 – $480+ / night' },
+          { item: 'Рестораны морепродуктов и кафе вне отелей (на 1 чел.)', itemEn: 'Seafood & dining outside resorts', val: '~ $10 – $28 за визит', valEn: '~ $10 – $28 per meal' }
+        ],
+        visaStatus: 'Виза по прилете ($25 на 30 дней) / Синайский штамп (бесплатно 15 дней)',
+        visaStatusEn: 'Visa on Arrival ($25 / 30d) or Free Sinai Stamp (15d)',
+        visaDetails: 'Виза оформляется за 2 минуты по прилете в аэропорту перед паспортным контролем (марка за $25 наличными на 30 дней). При прилете в Шарм-эль-Шейх для отдыха только на Синайском полуострове можно бесплатно поставить «Синайский штамп» на 15 дней.',
+        visaDetailsEn: 'Visa sticker issued on arrival at the airport ($25 cash for 30 days), or free 15-day Sinai-only stamp at Sharm El Sheikh.',
+        visaPassport: 'От 6 месяцев с даты въезда', visaPassportEn: '6+ months validity',
+        currencyName: 'Египетский фунт (EGP, LE) — официальная национальная валюта',
+        currencyNameEn: 'Egyptian Pound (EGP, LE) — official national currency',
+        currencyRate: '1 USD ≈ 49 EGP • 1 EGP ≈ 2 ₽', currencyRateEn: '1 USD ≈ 49 EGP',
+        payments: [
+          { label: 'Официальная валюта расчетов в супермаркетах, аптеках и музеях: Египетский фунт (EGP)', labelEn: 'Official currency in supermarkets, pharmacies & museums: Egyptian Pound (EGP)', status: 'Билеты в музеи Каира оплачиваются картами', statusEn: 'Official tender', ok: true },
+          { label: 'Наличные Доллары США (обязательно возьмите $25 без сдачи на визу) и Евро', labelEn: 'Cash US Dollars ($25 exact for visa) & Euro', status: 'Охотно принимают на курортах и меняют в банкоматах', statusEn: 'Widely exchanged & accepted in resorts', ok: true },
+          { label: 'Карты иностранных банков Visa и Mastercard (карты РФ «Мир» не работают)', labelEn: 'International Visa & Mastercard (Russian Mir cards not accepted)', status: 'Работают в отелях, ТЦ и кассах музеев', statusEn: 'Accepted in hotels & malls', ok: true }
+        ],
+        priorities: [
+          { title: 'Коралловый заповедник Красного моря', titleEn: 'Red Sea Coral Sanctuary', desc: 'Одно из самых красивых морей планеты. Строго запрещено ломать и вывозить кораллы и раковины (крупный штраф в аэропорту).', descEn: 'Protected coral reefs; exporting shells or corals is strictly prohibited.' },
+          { title: 'Закрытые курорты Эль-Гуны и Сома-Бей', titleEn: 'El Gouna & Soma Bay', desc: 'Для приватного отдыха европейского уровня выбирайте яхтенную Эль-Гуну, бухты Сахл-Хашиш или безветренные лагуны Шарм-эль-Шейха.', descEn: 'El Gouna, Soma Bay and Sharm El Sheikh bays offer upscale resort privacy.' }
+        ],
+        verdict: 'Кратчайший прямой перелет к теплому Красному морю зимой и весной с богатейшим подводным миром и памятниками древнейшей цивилизации.',
+        verdictEn: 'The fastest direct flight to year-round warm waters, coral reefs and ancient wonders.'
+      },
+
       china: {
         id: 'china', region: 'asia', name: 'Китай', nameEn: 'China', flag: '🇨🇳',
         photo: up('1508804185872-d7badad00f7d'),
@@ -1247,6 +1692,44 @@
         ],
         verdict: 'Впечатляющий контраст киберпанка Шанхая, парящих гор Аватара в Чжанцзяцзе и тропических бухт острова Хайнань.',
         verdictEn: 'A breathtaking contrast of cyberpunk Shanghai, Avatar peaks in Zhangjiajie and tropical Hainan.'
+      },
+
+      uae: {
+        id: 'uae', region: 'mena', name: 'ОАЭ', nameEn: 'UAE (Dubai & Abu Dhabi)', flag: '🇦🇪',
+        photo: up('1512453979798-5ea266f8880c'),
+        photoCaption: 'Дубай • Панорама Бурдж-Халифа и небоскребов Даунтауна',
+        photoCaptionEn: 'Dubai • Burj Khalifa & Downtown skyline',
+        priceLevel: 'Выше среднего (Премиум и Люкс)', priceLevelEn: 'Above Average (Luxury)',
+        flightStatus: 'Прямые рейсы из большинства городов РФ (5 часов)', flightStatusEn: 'Direct Flights (5 hours)',
+        flightDetails: 'Ежедневные прямые рейсы в Дубай, Абу-Даби и Шарджу из Москвы, Санкт-Петербурга, Казани, Екатеринбурга, Сочи, Новосибирска и других городов.',
+        flightDetailsEn: 'Daily direct flights to Dubai and Abu Dhabi from across Russia (5h).',
+        tagline: 'Футуристический оазис роскоши, сервиса и деловой динамики',
+        taglineEn: 'Futuristic oasis of luxury resorts, dining and yacht marinas',
+        seasonSummary: 'Октябрь–Апрель (Идеальный пляжный климат)', seasonSummaryEn: 'October–April (Ideal season)',
+        seasonBadge: 'Идеально сейчас', seasonBadgeEn: 'Peak Season',
+        bestMonths: [1, 2, 3, 4, 10, 11, 12],
+        temps: [{ region: 'Дубай / Абу-Даби', regionEn: 'Dubai / Abu Dhabi', value: '+29°C • Море +27°C', valueEn: '+29°C • Sea +27°C' }],
+        costs: [
+          { item: 'Отели 4★ (Дубай Марина / Даунтаун / Абу-Даби)', itemEn: '4★ Marina & Downtown Hotels', val: '~ $120 – $240 / ночь (в дирхамах)', valEn: '~ $120 – $240 / night' },
+          { item: 'Пляжные резорты 5★ (Пальма Джумейра / Саадият)', itemEn: '5★ Beach Resorts (Palm Jumeirah / Saadiyat)', val: '~ $350 – $950+ / ночь', valEn: '~ $350 – $950+ / night' },
+          { item: 'Питание в кафе и ресторанах (на 1 чел.)', itemEn: 'Dining per person', val: '~ $20 – $65 за визит', valEn: '~ $20 – $65 per meal' }
+        ],
+        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
+        visaDetails: 'Бесплатный штамп ставится по прибытии в аэропорту для граждан РФ (до 90 дней в течение каждых 180 дней). Каждый ребенок должен иметь собственный загранпаспорт.',
+        visaDetailsEn: 'Free 90-day visa stamp upon arrival.',
+        visaPassport: 'От 6 месяцев с даты въезда (отдельный на детей)', visaPassportEn: '6+ months validity',
+        currencyName: 'Дирхам ОАЭ (AED) — единственная официальная валюта расчетов', currencyNameEn: 'UAE Dirham (AED) — sole legal tender',
+        currencyRate: '1 USD = 3.67 AED (курс жестко фиксирован)', currencyRateEn: '1 USD = 3.67 AED (pegged)',
+        payments: [
+          { label: 'Официальная оплата во всех моллах, ресторанах, такси и отелях: строго в Дирхамах ОАЭ (AED)', labelEn: 'Official payment in malls, restaurants & taxis: strictly in UAE Dirham (AED)', status: 'Основное законное средство платежа', statusEn: 'AED only at checkout', ok: true },
+          { label: 'Какую валюту брать для обмена: наличные Доллары США (от 2013 года) или Евро', labelEn: 'Currency to bring for exchange: Cash USD or Euro', status: 'Обмен на дирхамы в Al Ansari Exchange в любом молле', statusEn: 'Easy exchange to AED at fixed rate', ok: true },
+          { label: 'Карты иностранных банков Visa/Mastercard и неподсанкционные карты UnionPay (РСХБ, АТБ)', labelEn: 'International Visa/MC & UnionPay cards', status: 'Работают повсеместно', statusEn: 'Accepted everywhere', ok: true }
+        ],
+        priorities: [
+          { title: 'Безупречный сервис и безопасность 24/7', titleEn: 'Safety & 5-Star Service', desc: 'Топ-5 самых безопасных городов мира с лучшей курортной и шопинг-инфраструктурой.', descEn: 'Top global safety paired with premier beach resorts and malls.' }
+        ],
+        verdict: 'Максимальный комфорт без виз: прямые перелеты, теплое море, мировая гастрономия и шопинг.',
+        verdictEn: 'Maximum comfort with direct flights, warm beaches and premier shopping.'
       },
 
       maldives: {
@@ -1497,44 +1980,6 @@
         verdictEn: 'A soulful, visa-free European hub with direct flights.'
       },
 
-      turkey: {
-        id: 'turkey', region: 'europe', name: 'Турция', nameEn: 'Turkey', flag: '🇹🇷',
-        photo: up('1541432901042-2d8bd64b4a9b'),
-        photoCaption: 'Каппадокия и Стамбул • Воздушные шары над долиной Гёреме и пролив Босфор',
-        photoCaptionEn: 'Cappadocia & Istanbul • Hot-air balloons over Göreme',
-        priceLevel: 'Средний / Премиум-отели', priceLevelEn: 'Moderate to Luxury',
-        flightStatus: 'Прямые рейсы из десятков городов РФ', flightStatusEn: 'Direct Flights Nationwide',
-        flightDetails: 'Ежедневные прямые рейсы в Стамбул, Анталью, Бодрум и Даламан из Москвы и регионов (4–5 часов в пути).',
-        flightDetailsEn: 'Multiple daily direct flights to Istanbul, Antalya and Bodrum (4–5h).',
-        tagline: 'Имперский Стамбул, бирюзовые бухты Бодрума и воздушные шары Каппадокии',
-        taglineEn: 'Imperial Istanbul, Bodrum bays and Cappadocia balloons',
-        seasonSummary: 'Апрель–Ноябрь (Стамбул и Каппадокия), Май–Октябрь (Море)', seasonSummaryEn: 'April–November',
-        seasonBadge: 'Прямой перелет', seasonBadgeEn: 'Direct Flights',
-        bestMonths: [4, 5, 6, 7, 8, 9, 10],
-        temps: [{ region: 'Стамбул / Бодрум', regionEn: 'Istanbul / Bodrum', value: '+18°C...+30°C • Море до ноября', valueEn: '+18°C...+30°C' }],
-        costs: [
-          { item: 'Отели 4★ (Стамбул / Побережье)', itemEn: '4★ Boutique & City Hotels', val: '~ 85 – 160 € / ночь', valEn: '~ 85 – 160 € / night' },
-          { item: 'Резорты 5★ Ultra All Inclusive и Люкс Бодрума', itemEn: '5★ Luxury Resorts (Bodrum / Belek)', val: '~ 240 – 650+ € / ночь', valEn: '~ 240 – 650+ € / night' },
-          { item: 'Питание в кафе и ресторанах вне отелей', itemEn: 'Restaurant dining per person', val: '~ 15 – 45 € за визит', valEn: '~ 15 – 45 € per meal' }
-        ],
-        visaStatus: 'Без визы (60 дней)', visaStatusEn: 'Visa-Free (60 days)',
-        visaDetails: 'Безвизовый въезд для граждан РФ до 60 дней подряд (суммарно не более 90 дней за каждые 180 суток).',
-        visaDetailsEn: 'Visa-free entry for up to 60 consecutive days.',
-        visaPassport: 'От 120 дней с даты въезда', visaPassportEn: '120+ days validity',
-        currencyName: 'Турецкая лира (TRY, ₺) — официальная национальная валюта', currencyNameEn: 'Turkish Lira (TRY, ₺) — official national currency',
-        currencyRate: '1 USD ≈ 34.3 ₺ • 1 ₺ ≈ 2.85 ₽', currencyRateEn: '1 USD ≈ 34.3 TRY',
-        payments: [
-          { label: 'Официальная оплата в магазинах, ресторанах, музеях и транспорте: в Турецких лирах (TRY)', labelEn: 'Official payment in shops, restaurants & transport: Turkish Lira (TRY)', status: 'Выгоднее всего платить именно в лирах', statusEn: 'Pay in TRY for best prices', ok: true },
-          { label: 'Наличные Доллары США и Евро (принимают к обмену в Döviz и в ряде туристических лавок)', labelEn: 'Cash USD & Euro (exchanged at Döviz booths everywhere)', status: 'Свободный обмен на лиры', statusEn: 'Easy exchange to TRY', ok: true },
-          { label: 'Приложение Letim (пополнение по СБП из РФ) и иностранные карты Visa/Mastercard', labelEn: 'Letim QR payment app & International Visa/MC', status: 'Работают повсеместно', statusEn: 'Accepted everywhere', ok: true }
-        ],
-        priorities: [
-          { title: 'Яхтинг, гастрономия и история', titleEn: 'Yachting & Heritage', desc: 'Сочетание исторических дворцов Босфора, полетов над Каппадокией и пятизвездочных марин Эгейского моря.', descEn: 'Bosphorus palaces paired with Aegean luxury marinas.' }
-        ],
-        verdict: 'Максимальная доступность: прямые рейсы, круизы по Босфору, Каппадокия и лучшие резорты Средиземноморья.',
-        verdictEn: 'Effortless access to Bosphorus cruises, Cappadocia and Aegean resorts.'
-      },
-
       italy: {
         id: 'italy', region: 'europe', name: 'Италия', nameEn: 'Italy', flag: '🇮🇹',
         photo: up('1552832230-c0197dd311b5'),
@@ -1763,44 +2208,6 @@
         verdictEn: 'Inca mysticism, luxury Andean trains and world-leading cuisine.'
       },
 
-      uae: {
-        id: 'uae', region: 'mena', name: 'ОАЭ', nameEn: 'UAE (Dubai & Abu Dhabi)', flag: '🇦🇪',
-        photo: up('1512453979798-5ea266f8880c'),
-        photoCaption: 'Дубай • Панорама Бурдж-Халифа и небоскребов Даунтауна',
-        photoCaptionEn: 'Dubai • Burj Khalifa & Downtown skyline',
-        priceLevel: 'Выше среднего (Премиум и Люкс)', priceLevelEn: 'Above Average (Luxury)',
-        flightStatus: 'Прямые рейсы из большинства городов РФ (5 часов)', flightStatusEn: 'Direct Flights (5 hours)',
-        flightDetails: 'Ежедневные прямые рейсы в Дубай, Абу-Даби и Шарджу из Москвы, Санкт-Петербурга, Казани, Екатеринбурга, Сочи, Новосибирска и других городов.',
-        flightDetailsEn: 'Daily direct flights to Dubai and Abu Dhabi from across Russia (5h).',
-        tagline: 'Футуристический оазис роскоши, сервиса и деловой динамики',
-        taglineEn: 'Futuristic oasis of luxury resorts, dining and yacht marinas',
-        seasonSummary: 'Октябрь–Апрель (Идеальный пляжный климат)', seasonSummaryEn: 'October–April (Ideal season)',
-        seasonBadge: 'Идеально сейчас', seasonBadgeEn: 'Peak Season',
-        bestMonths: [1, 2, 3, 4, 10, 11, 12],
-        temps: [{ region: 'Дубай / Абу-Даби', regionEn: 'Dubai / Abu Dhabi', value: '+29°C • Море +27°C', valueEn: '+29°C • Sea +27°C' }],
-        costs: [
-          { item: 'Отели 4★ (Дубай Марина / Даунтаун / Абу-Даби)', itemEn: '4★ Marina & Downtown Hotels', val: '~ $120 – $240 / ночь (в дирхамах)', valEn: '~ $120 – $240 / night' },
-          { item: 'Пляжные резорты 5★ (Пальма Джумейра / Саадият)', itemEn: '5★ Beach Resorts (Palm Jumeirah / Saadiyat)', val: '~ $350 – $950+ / ночь', valEn: '~ $350 – $950+ / night' },
-          { item: 'Питание в кафе и ресторанах (на 1 чел.)', itemEn: 'Dining per person', val: '~ $20 – $65 за визит', valEn: '~ $20 – $65 per meal' }
-        ],
-        visaStatus: 'Без визы (90 дней)', visaStatusEn: 'Visa-Free (90 days)',
-        visaDetails: 'Бесплатный штамп ставится по прибытии в аэропорту для граждан РФ (до 90 дней в течение каждых 180 дней). Каждый ребенок должен иметь собственный загранпаспорт.',
-        visaDetailsEn: 'Free 90-day visa stamp upon arrival.',
-        visaPassport: 'От 6 месяцев с даты въезда (отдельный на детей)', visaPassportEn: '6+ months validity',
-        currencyName: 'Дирхам ОАЭ (AED) — единственная официальная валюта расчетов', currencyNameEn: 'UAE Dirham (AED) — sole legal tender',
-        currencyRate: '1 USD = 3.67 AED (курс жестко фиксирован)', currencyRateEn: '1 USD = 3.67 AED (pegged)',
-        payments: [
-          { label: 'Официальная оплата во всех моллах, ресторанах, такси и отелях: строго в Дирхамах ОАЭ (AED)', labelEn: 'Official payment in malls, restaurants & taxis: strictly in UAE Dirham (AED)', status: 'Основное законное средство платежа', statusEn: 'AED only at checkout', ok: true },
-          { label: 'Какую валюту брать для обмена: наличные Доллары США (от 2013 года) или Евро', labelEn: 'Currency to bring for exchange: Cash USD or Euro', status: 'Обмен на дирхамы в Al Ansari Exchange в любом молле', statusEn: 'Easy exchange to AED at fixed rate', ok: true },
-          { label: 'Карты иностранных банков Visa/Mastercard и неподсанкционные карты UnionPay (РСХБ, АТБ)', labelEn: 'International Visa/MC & UnionPay cards', status: 'Работают повсеместно', statusEn: 'Accepted everywhere', ok: true }
-        ],
-        priorities: [
-          { title: 'Безупречный сервис и безопасность 24/7', titleEn: 'Safety & 5-Star Service', desc: 'Топ-5 самых безопасных городов мира с лучшей курортной и шопинг-инфраструктурой.', descEn: 'Top global safety paired with premier beach resorts and malls.' }
-        ],
-        verdict: 'Максимальный комфорт без виз: прямые перелеты, теплое море, мировая гастрономия и шопинг.',
-        verdictEn: 'Maximum comfort with direct flights, warm beaches and premier shopping.'
-      },
-
       south_africa: {
         id: 'south_africa', region: 'mena', name: 'ЮАР', nameEn: 'South Africa', flag: '🇿🇦',
         photo: up('1580060839134-75a5edca2e99'),
@@ -1853,15 +2260,6 @@
       'швейцария': { preset: 'schengen_chf', name: 'Швейцария', nameEn: 'Switzerland', flag: '🇨🇭', photo: up('1530122037265-a5f1f91d3b99'), tagline: 'Альпийские пики Церматта и Санкт-Морица, зеркальные озера Женевы и Люцерна и панорамные поезда', verdict: 'Абсолютный мировой эталон приватности, природного совершенства Альп и пятизвездочного гостиничного сервиса.' },
       'кипр': { preset: 'cyprus_euro', name: 'Кипр', nameEn: 'Cyprus', flag: '🇨🇾', photo: up('1507525428034-b723cf961d3e'), tagline: 'Солнечный остров Средиземноморья: бирюзовые бухты Айя-Напы, марина Лимассола и горный Троодос', verdict: 'Более 300 солнечных дней в году, теплое море до глубокой осени и привычная европейская инфраструктура с расчетами в Евро.' },
       'черногория': { preset: 'montenegro_euro', name: 'Черногория', nameEn: 'Montenegro', flag: '🇲🇪', photo: up('1555990538-1e6c0c12db88'), tagline: 'Фьорды Бока-Которского залива, яхтенная марина Porto Montenegro, остров Свети-Стефан и каньоны', verdict: 'Потрясающая адриатическая природа, роскошные яхтенные марины и официальные расчеты в Евро.' },
-      'египет': {
-        preset: 'custom_verified', name: 'Египет', nameEn: 'Egypt', flag: '🇪🇬', photo: up('1539650116574-8efeb43e2750'),
-        currency: 'Египетский фунт (EGP, LE) — официальная национальная валюта', rate: '1 USD ≈ 49 EGP',
-        visaStatus: 'Виза по прилете в аэропорту ($25 на 30 дней) / Синайский штамп',
-        visaDetails: 'Виза оформляется прямо в аэропорту по прилете перед паспортным контролем (вклеивается марка за $25 наличными на 30 дней) либо заранее онлайн. При прилете в Шарм-эль-Шейх можно бесплатно поставить «Синайский штамп» на 15 дней (для отдыха только на Синае).',
-        payNote: 'Официальная валюта расчетов в магазинах и кафе — Египетский фунт (EGP). В туристических зонах и отелях охотно принимают наличные Доллары США и Евро.',
-        tagline: 'Коралловые рифы Красного моря, курорты Эль-Гуны и Шарм-эль-Шейха и великие пирамиды Гизы',
-        verdict: 'Кратчайший прямой перелет к теплому Красному морю с богатейшим подводным миром и памятниками древнейшей цивилизации.'
-      },
       'марокко': {
         preset: 'custom_verified', name: 'Марокко', nameEn: 'Morocco', flag: '🇲🇦', photo: up('1539020140153-e479b8c22e70'),
         currency: 'Марокканский дирхам (MAD) — единственная валюта расчетов', rate: '1 USD ≈ 9.9 MAD • 1 EUR ≈ 10.6 MAD',
@@ -1947,69 +2345,80 @@
     let currentCountry = null;
     let currentCityKey = null;
     let currentRegionFilter = 'all';
-    let favorites = ['russia', 'vietnam', 'china'];
+    let favorites = ['russia', 'turkey', 'vietnam', 'egypt'];
 
     function applyLanguageUI() {
       const t = UI_TEXT[currentLang];
-      document.getElementById('lang-btn').textContent = t.langCode;
-      document.getElementById('gate-lang-btn').textContent = t.langCode;
-      document.getElementById('ui-gate-title').innerHTML = t.gateTitle;
-      document.getElementById('ui-gate-desc').innerHTML = t.gateDesc;
-      document.getElementById('invite-input').placeholder = t.gatePlaceholder;
-      document.getElementById('ui-gate-btn').textContent = t.gateBtn;
-      document.getElementById('ui-gate-copy').textContent = t.gateCopy;
-      document.getElementById('ui-gate-owner').textContent = t.gateOwner;
-      document.getElementById('ui-gate-privacy-btn').textContent = t.gatePrivacyBtn;
-      document.getElementById('ui-footer-privacy-link').textContent = t.gatePrivacyBtn;
-      document.getElementById('ui-consent-text').innerHTML = t.consentText;
-      document.getElementById('ui-privacy-modal-title').textContent = t.privacyModalTitle;
-      document.getElementById('ui-privacy-accept-btn').textContent = t.privacyAcceptBtn;
-      document.getElementById('ui-back-top').textContent = t.backTop;
-      document.getElementById('ui-hero-title').innerHTML = t.heroTitle;
-      document.getElementById('ui-hero-desc').textContent = t.heroDesc;
-      document.getElementById('search-input').placeholder = t.searchPlaceholder;
-      document.getElementById('ui-back-photo').textContent = t.backPhoto;
-      document.getElementById('ui-choose-city').textContent = t.chooseCity;
-      document.getElementById('ui-dossier-btn-title').textContent = t.dossierBtnTitle;
-      document.getElementById('ui-dossier-btn-sub').textContent = t.dossierBtnSub;
-      document.getElementById('ui-summary-heading').textContent = t.summaryHeading;
-      document.getElementById('ui-budget-label').textContent = t.budgetLabel;
-      document.getElementById('ui-flight-title').textContent = t.flightTitle;
-      document.getElementById('ui-climate-title').textContent = t.climateTitle;
-      document.getElementById('ui-comfort-map').textContent = t.comfortMap;
-      document.getElementById('ui-best-months').textContent = t.bestMonths;
-      document.getElementById('ui-costs-title').textContent = t.costsTitle;
-      document.getElementById('ui-costs-disclaimer').textContent = t.costsDisclaimer;
-      document.getElementById('ui-finance-title').textContent = t.financeTitle;
-      document.getElementById('ui-visa-title').textContent = t.visaTitle;
-      document.getElementById('ui-passport-req').textContent = t.passportReq;
-      document.getElementById('ui-priorities-title').textContent = t.prioritiesTitle;
-      document.getElementById('ui-priorities-sub').textContent = t.prioritiesSub;
-      document.getElementById('ui-verdict-label').textContent = t.verdictLabel;
-      document.getElementById('ui-back-bottom').textContent = t.backBottom;
-      document.getElementById('ui-shortlist-title').textContent = t.shortlistTitle;
-      document.getElementById('ui-footer-owner').textContent = t.footerOwner;
-      document.getElementById('ui-footer-count').textContent = t.footerCount;
+      setText('lang-btn', t.langCode);
+      setText('ui-pwa-btn-text', t.pwaBtnText);
+      setText('ui-pwa-modal-title', t.pwaModalTitle);
+      setText('ui-pwa-close-btn', t.pwaCloseBtn);
+      setHtml('ui-cookie-text', t.cookieText);
+      setText('ui-cookie-btn', t.cookieBtn);
+      setText('ui-paywall-title', t.paywallTitle);
+      setText('ui-paywall-desc', t.paywallDesc);
+      setText('ui-pw-feat-1', t.pwFeat1);
+      setText('ui-pw-feat-2', t.pwFeat2);
+      setText('ui-pw-feat-3', t.pwFeat3);
+      setText('ui-paywall-buy-btn', t.paywallBuyBtn);
+      setHtml('ui-paywall-consent', t.paywallConsent);
+      setText('ui-paywall-key-label', t.paywallKeyLabel);
+      const vipInp = document.getElementById('vip-key-input');
+      if (vipInp) vipInp.placeholder = t.paywallKeyPlaceholder;
+      setText('ui-paywall-activate-btn', t.paywallActivateBtn);
+      setText('ui-vip-active-desc', t.vipActiveDesc);
+      setText('ui-footer-privacy-link', t.gatePrivacyBtn);
+      setText('ui-privacy-modal-title', t.privacyModalTitle);
+      setText('ui-privacy-accept-btn', t.privacyAcceptBtn);
+      setText('ui-back-top', t.backTop);
+      setHtml('ui-hero-title', t.heroTitle);
+      setText('ui-hero-desc', t.heroDesc);
+      const searchInp = document.getElementById('search-input');
+      if (searchInp) searchInp.placeholder = t.searchPlaceholder;
+      setText('ui-back-photo', t.backPhoto);
+      setText('ui-choose-city', t.chooseCity);
+      setText('ui-dossier-btn-title', t.dossierBtnTitle);
+      setText('ui-dossier-btn-sub', t.dossierBtnSub);
+      setText('ui-summary-heading', t.summaryHeading);
+      setText('ui-budget-label', t.budgetLabel);
+      setText('ui-flight-title', t.flightTitle);
+      setText('ui-climate-title', t.climateTitle);
+      setText('ui-comfort-map', t.comfortMap);
+      setText('ui-best-months', t.bestMonths);
+      setText('ui-costs-title', t.costsTitle);
+      setText('ui-costs-disclaimer', t.costsDisclaimer);
+      setText('ui-finance-title', t.financeTitle);
+      setText('ui-visa-title', t.visaTitle);
+      setText('ui-passport-req', t.passportReq);
+      setText('ui-priorities-title', t.prioritiesTitle);
+      setText('ui-priorities-sub', t.prioritiesSub);
+      setText('ui-verdict-label', t.verdictLabel);
+      setText('ui-back-bottom', t.backBottom);
+      setText('ui-shortlist-title', t.shortlistTitle);
+      setText('ui-footer-owner', t.footerOwner);
+      setText('ui-footer-count', t.footerCount);
 
-      document.getElementById('ui-btn-aviasales').textContent = t.btnAviasales;
-      document.getElementById('ui-btn-tutu').textContent = t.btnTutu;
-      document.getElementById('ui-btn-transfer').textContent = t.btnTransfer;
-      document.getElementById('ui-btn-yandex').textContent = t.btnYandex;
-      document.getElementById('ui-btn-sutochno').textContent = t.btnSutochno;
-      document.getElementById('ui-btn-avito').textContent = t.btnAvito;
-      document.getElementById('ui-concierge-services-title').textContent = t.conciergeSrvTitle;
-      document.getElementById('ui-concierge-services-sub').textContent = t.conciergeSrvSub;
-      document.getElementById('ui-srv-yesim-title').textContent = t.srvYesimTitle;
-      document.getElementById('ui-srv-yesim-desc').textContent = t.srvYesimDesc;
-      document.getElementById('ui-srv-tripster-title').textContent = t.srvTripsterTitle;
-      document.getElementById('ui-srv-tripster-desc').textContent = t.srvTripsterDesc;
-      document.getElementById('ui-btn-localrent').textContent = t.btnLocalrent;
-      document.getElementById('ui-btn-getrentacar').textContent = t.btnGetrentacar;
-      document.getElementById('ui-ad-disclosure').textContent = t.adDisclosure;
+      setText('ui-btn-aviasales', t.btnAviasales);
+      setText('ui-btn-tutu', t.btnTutu);
+      setText('ui-btn-transfer', t.btnTransfer);
+      setText('ui-btn-yandex', t.btnYandex);
+      setText('ui-btn-sutochno', t.btnSutochno);
+      setText('ui-btn-avito', t.btnAvito);
+      setText('ui-concierge-services-title', t.conciergeSrvTitle);
+      setText('ui-concierge-services-sub', t.conciergeSrvSub);
+      setText('ui-srv-yesim-title', t.srvYesimTitle);
+      setText('ui-srv-yesim-desc', t.srvYesimDesc);
+      setText('ui-srv-tripster-title', t.srvTripsterTitle);
+      setText('ui-srv-tripster-desc', t.srvTripsterDesc);
+      setText('ui-btn-localrent', t.btnLocalrent);
+      setText('ui-btn-getrentacar', t.btnGetrentacar);
+      setText('ui-ad-disclosure', t.adDisclosure);
 
+      setText('fav-badge', favorites.length);
+      updateVipHeaderBadge();
       renderRegionTabs();
       renderCatalogGrid(currentRegionFilter);
-      if (currentCountry) selectCountry(currentCountry.id, currentCityKey);
+      if (currentCountry) selectCountry(currentCountry.id, currentCityKey, true);
     }
 
     function toggleLanguage() {
@@ -2035,22 +2444,40 @@
 
     function renderCatalogGrid(region) {
       const grid = document.getElementById('country-catalog-grid');
-      const list = Object.values(COUNTRIES).filter(c => !c.isCustom && (region === 'all' || c.region === region));
+      const list = Object.values(COUNTRIES).filter(c => {
+        if (c.isCustom) return false;
+        if (region === 'all') return true;
+        if (region === 'free') return FREE_COUNTRIES.includes(c.id);
+        return c.region === region;
+      });
 
-      grid.innerHTML = list.map(c => {
+      grid.innerHTML = list.map((c, index) => {
         const displayName = tr(c, 'name');
         const visaText = tr(c, 'visaStatus');
-        const shortBadge = c.id === 'russia'
-          ? (currentLang === 'en' ? 'Cities' : 'Города РФ')
-          : (visaText.includes('Без визы') || visaText.includes('Visa-Free') ? (currentLang === 'en' ? 'Visa-Free' : 'Без визы') : visaText.split(' ')[0]);
+        const unlocked = isDestinationFree(c.id);
+        const isFreeDemo = FREE_COUNTRIES.includes(c.id);
+
+        let badgeHtml = '';
+        if (!unlocked) {
+          badgeHtml = `<span class="visa-mini-pill lock-pill">🔒 VIP</span>`;
+        } else if (isFreeDemo && !isVipUnlocked) {
+          badgeHtml = `<span class="visa-mini-pill free-pill">${currentLang === 'en' ? '✓ Free' : '✓ Открыто'}</span>`;
+        } else {
+          const shortBadge = c.id === 'russia'
+            ? (currentLang === 'en' ? 'Cities' : 'Города РФ')
+            : (visaText.includes('Без визы') || visaText.includes('Visa-Free') ? (currentLang === 'en' ? 'Visa-Free' : 'Без визы') : visaText.split(' ')[0]);
+          badgeHtml = `<span class="visa-mini-pill">${shortBadge}</span>`;
+        }
+
+        const loadingMode = index < 4 ? 'eager' : 'lazy';
 
         return `
-          <button type="button" onclick="selectCountry('${c.id}')" class="country-card">
-            <img src="${c.photo || FALLBACK_SVG}" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" alt="${displayName}">
+          <button type="button" onclick="selectCountry('${c.id}')" class="country-card ${isFreeDemo && !isVipUnlocked ? 'is-free' : ''}">
+            <img src="${c.photo || FALLBACK_SVG}" referrerpolicy="no-referrer" loading="${loadingMode}" decoding="async" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" alt="${displayName}">
             <div class="country-card-overlay"></div>
             <div class="card-top">
               <span style="font-size:1.3rem;">${c.flag}</span>
-              <span class="visa-mini-pill">${shortBadge}</span>
+              ${badgeHtml}
             </div>
             <div class="card-bottom">
               <div style="font-weight:700; font-size:0.98rem; color:var(--white);">${displayName}</div>
@@ -2077,6 +2504,7 @@
 
         const matches = [];
         Object.values(COUNTRIES).forEach(c => {
+          if (c.isCustom) return;
           if (c.name.toLowerCase().includes(val) || (c.nameEn && c.nameEn.toLowerCase().includes(val))) {
             matches.push({ type: 'country', country: c });
           }
@@ -2103,34 +2531,37 @@
       const dropdown = document.getElementById('search-dropdown');
       let html = list.map(item => {
         if (item.type === 'city') {
+          const unlocked = isDestinationFree(item.country.id);
           return `
             <button type="button" onclick="selectCountry('${item.country.id}', '${item.cityKey}')" style="width:100%; padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
               <div>
                 <div style="font-weight:700; color:var(--gold);">${item.country.flag} ${tr(item.city, 'name')}</div>
                 <div style="font-size:0.78rem; color:var(--platinum);">${tr(item.city, 'season')}</div>
               </div>
-              <span style="color:var(--gold);">→</span>
+              <span style="color:var(--gold);">${unlocked ? '→' : '🔒'}</span>
             </button>
           `;
         } else if (item.type === 'world') {
+          const disp = currentLang === 'en' ? item.worldObj.nameEn : item.worldObj.name;
           return `
             <button type="button" onclick="generateDynamicCountry('${item.worldObj.name}')" style="width:100%; padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
               <div>
-                <div style="font-weight:700; color:var(--white);">${item.worldObj.flag} ${currentLang === 'en' ? item.worldObj.nameEn : item.worldObj.name}</div>
-                <div style="font-size:0.78rem; color:var(--gold);">${item.worldObj.tagline.slice(0, 58)}...</div>
+                <div style="font-weight:700; color:var(--white);">${item.worldObj.flag} ${disp}</div>
+                <div style="font-size:0.78rem; color:var(--gold);">${item.worldObj.tagline.slice(0, 56)}...</div>
               </div>
-              <span style="color:var(--gold);">→</span>
+              <span style="color:var(--gold);">${isVipUnlocked ? '→' : '🔒 VIP'}</span>
             </button>
           `;
         } else {
           const c = item.country;
+          const unlocked = isDestinationFree(c.id);
           return `
             <button type="button" onclick="selectCountry('${c.id}')" style="width:100%; padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
               <div>
                 <div style="font-weight:700; color:var(--white);">${c.flag} ${tr(c, 'name')}</div>
                 <div style="font-size:0.78rem; color:var(--platinum);">${tr(c, 'visaStatus')}</div>
               </div>
-              <span style="color:var(--gold);">→</span>
+              <span style="color:var(--gold);">${unlocked ? '→' : '🔒 VIP'}</span>
             </button>
           `;
         }
@@ -2140,7 +2571,7 @@
         const safeName = rawQuery.replace(/['"<>]/g, '');
         html += `
           <button type="button" onclick="generateDynamicCountry('${safeName}')" style="width:100%; padding:14px; text-align:left; color:var(--gold); font-weight:700; background:rgba(212,175,55,0.12);">
-            ✦ Открыть полное досье направления: «${safeName}» →
+            ${isVipUnlocked ? '✦' : '🔒'} ${currentLang === 'en' ? `Open full dossier: «${safeName}»` : `Открыть полное досье направления: «${safeName}»`} →
           </button>
         `;
       }
@@ -2151,6 +2582,22 @@
     function generateDynamicCountry(countryTitle) {
       const cleanQuery = countryTitle.trim();
       const lower = cleanQuery.toLowerCase();
+
+      // Если пользователь ввел одну из основных стран вручную
+      for (const c of Object.values(COUNTRIES)) {
+        if (!c.isCustom && (c.name.toLowerCase() === lower || (c.nameEn && c.nameEn.toLowerCase() === lower))) {
+          selectCountry(c.id);
+          return;
+        }
+      }
+
+      if (!isVipUnlocked) {
+        document.getElementById('search-dropdown').classList.add('hidden');
+        const formattedTitle = cleanQuery.charAt(0).toUpperCase() + cleanQuery.slice(1);
+        openPaywallModal(formattedTitle, () => generateDynamicCountry(countryTitle));
+        return;
+      }
+
       const formattedName = cleanQuery.charAt(0).toUpperCase() + cleanQuery.slice(1);
       const dynamicId = 'world_' + lower.replace(/\s+/g, '_');
 
@@ -2356,22 +2803,35 @@
     }
 
     function clearSearch() {
-      document.getElementById('search-input').value = '';
+      const inp = document.getElementById('search-input');
+      if (inp) inp.value = '';
       document.getElementById('clear-search').classList.add('hidden');
       document.getElementById('search-dropdown').classList.add('hidden');
     }
 
-    function selectCountry(id, cityKey = null) {
+    function selectCountry(id, cityKey = null, isLangRefresh = false) {
       const data = COUNTRIES[id];
       if (!data) return;
+
+      if (!isDestinationFree(id)) {
+        document.getElementById('search-dropdown').classList.add('hidden');
+        openPaywallModal(tr(data, 'name'), () => selectCountry(id, cityKey));
+        return;
+      }
+
+      const wasOnHome = !currentCountry;
       currentCountry = data;
       currentCityKey = cityKey;
+
+      if (wasOnHome && !isLangRefresh) {
+        try { history.pushState({ view: 'country', id, cityKey }, ''); } catch (e) {}
+      }
 
       document.getElementById('search-dropdown').classList.add('hidden');
       document.getElementById('screen-home').classList.add('hidden');
       document.getElementById('top-back-btn').classList.remove('hidden');
       document.getElementById('screen-country').classList.remove('hidden');
-      window.scrollTo(0, 0);
+      if (!isLangRefresh) window.scrollTo(0, 0);
 
       const cityBox = document.getElementById('city-selector-box');
       const cityPills = document.getElementById('city-pills');
@@ -2389,23 +2849,23 @@
       }
 
       const activeCity = (data.cities && cityKey && data.cities[cityKey]) ? data.cities[cityKey] : null;
-      document.getElementById('country-name').textContent = activeCity ? tr(activeCity, 'name') : tr(data, 'name');
-      document.getElementById('country-flag').textContent = data.flag;
-      document.getElementById('country-tagline').textContent = activeCity ? tr(activeCity, 'tagline') : tr(data, 'tagline');
-      document.getElementById('country-price-level').textContent = tr(data, 'priceLevel');
+      setText('country-name', activeCity ? tr(activeCity, 'name') : tr(data, 'name'));
+      setText('country-flag', data.flag);
+      setText('country-tagline', activeCity ? tr(activeCity, 'tagline') : tr(data, 'tagline'));
+      setText('country-price-level', tr(data, 'priceLevel'));
 
-      document.getElementById('flight-status').textContent = activeCity ? tr(activeCity, 'name') : tr(data, 'flightStatus');
-      document.getElementById('flight-details').textContent = activeCity ? tr(activeCity, 'flight') : tr(data, 'flightDetails');
+      setText('flight-status', activeCity ? tr(activeCity, 'name') : tr(data, 'flightStatus'));
+      setText('flight-details', activeCity ? tr(activeCity, 'flight') : tr(data, 'flightDetails'));
 
       const imgEl = document.getElementById('country-hero-img');
       imgEl.onerror = function() { this.onerror = null; this.src = FALLBACK_SVG; };
       imgEl.src = (activeCity && activeCity.photo) ? activeCity.photo : (data.photo || FALLBACK_SVG);
 
       const captionText = activeCity ? tr(activeCity, 'caption') : tr(data, 'photoCaption');
-      document.getElementById('photo-caption').textContent = captionText;
+      setText('photo-caption', captionText);
 
-      document.getElementById('season-summary').textContent = activeCity ? tr(activeCity, 'season') : tr(data, 'seasonSummary');
-      document.getElementById('season-badge').textContent = activeCity ? tr(activeCity, 'name') : tr(data, 'seasonBadge');
+      setText('season-summary', activeCity ? tr(activeCity, 'season') : tr(data, 'seasonSummary'));
+      setText('season-badge', activeCity ? tr(activeCity, 'name') : tr(data, 'seasonBadge'));
 
       const tempsList = activeCity ? activeCity.temps : data.temps;
       document.getElementById('temp-grid').innerHTML = tempsList.map(t => `
@@ -2434,11 +2894,11 @@
         </div>
       `).join('');
 
-      document.getElementById('visa-status').textContent = tr(data, 'visaStatus');
-      document.getElementById('visa-details').textContent = tr(data, 'visaDetails');
-      document.getElementById('visa-passport').textContent = tr(data, 'visaPassport');
-      document.getElementById('currency-name').textContent = tr(data, 'currencyName');
-      document.getElementById('currency-rate').textContent = tr(data, 'currencyRate');
+      setText('visa-status', tr(data, 'visaStatus'));
+      setText('visa-details', tr(data, 'visaDetails'));
+      setText('visa-passport', tr(data, 'visaPassport'));
+      setText('currency-name', tr(data, 'currencyName'));
+      setText('currency-rate', tr(data, 'currencyRate'));
 
       document.getElementById('payment-methods').innerHTML = data.payments.map(p => `
         <div class="list-item-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -2454,7 +2914,7 @@
         </div>
       `).join('');
 
-      document.getElementById('concierge-verdict').textContent = tr(data, 'verdict');
+      setText('concierge-verdict', tr(data, 'verdict'));
       updateFavButtonState();
     }
 
@@ -2468,6 +2928,12 @@
       window.scrollTo(0, 0);
     }
 
+    window.addEventListener('popstate', () => {
+      if (currentCountry) {
+        showHome();
+      }
+    });
+
     function toggleFavorite() {
       if (!currentCountry) return;
       const id = currentCountry.id;
@@ -2479,33 +2945,37 @@
         favorites.splice(idx, 1);
         showToast(currentLang === 'en' ? 'Removed' : 'Удалено из списка');
       }
-      document.getElementById('fav-badge').textContent = favorites.length;
+      setText('fav-badge', favorites.length);
       updateFavButtonState();
     }
 
     function updateFavButtonState() {
+      if (!currentCountry) return;
       const isFav = favorites.includes(currentCountry.id);
       const btnText = document.getElementById('fav-btn-text');
-      btnText.textContent = isFav
-        ? (currentLang === 'en' ? 'In Shortlist (Remove)' : 'В шорт-листе (Убрать)')
-        : (currentLang === 'en' ? 'Add to Shortlist' : 'В шорт-лист для сравнения');
+      if (btnText) {
+        btnText.textContent = isFav
+          ? (currentLang === 'en' ? 'In Shortlist (Remove)' : 'В шорт-листе (Убрать)')
+          : (currentLang === 'en' ? 'Add to Shortlist' : 'В шорт-лист для сравнения');
+      }
     }
 
     function openCompareModal() {
       const listEl = document.getElementById('compare-list');
       if (favorites.length === 0) {
-        listEl.innerHTML = `<div style="padding:24px; text-align:center; color:var(--platinum);">Шорт-лист пуст</div>`;
+        listEl.innerHTML = `<div style="padding:24px; text-align:center; color:var(--platinum);">${currentLang === 'en' ? 'Shortlist is empty' : 'Шорт-лист пуст'}</div>`;
       } else {
         listEl.innerHTML = favorites.map(id => {
           const c = COUNTRIES[id];
           if (!c) return '';
+          const unlocked = isDestinationFree(c.id);
           return `
             <button type="button" onclick="closeCompareModal(); selectCountry('${c.id}')" class="list-item-box" style="width:100%; display:flex; justify-content:space-between; align-items:center; text-align:left;">
               <div>
                 <div style="font-weight:700; font-size:1rem; color:var(--white);">${c.flag} ${tr(c, 'name')}</div>
                 <div style="font-size:0.8rem; color:var(--gold); margin-top:2px;">${tr(c, 'flightStatus')} • ${tr(c, 'visaStatus')}</div>
               </div>
-              <span style="color:var(--gold); font-size:1.2rem;">→</span>
+              <span style="color:var(--gold); font-size:1.1rem;">${unlocked ? '→' : '🔒'}</span>
             </button>
           `;
         }).join('');
@@ -2524,11 +2994,13 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
+      setText('toast-text', msg);
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2200);
+      setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
+    initPWA();
+    initCookieBanner();
     applyLanguageUI();
     setupSearch();
   </script>
